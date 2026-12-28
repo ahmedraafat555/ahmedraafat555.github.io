@@ -311,3 +311,11 @@ tbody tr:nth-child(even){background:#FAFBFD}
 .quick p{margin:0;font-size:14.5px;color:#14532D}
 
 .article ol{list-style-type:arabic-indic}
+
+/* ===== فهرس «في الصفحة دي»: رقم واحد لكل درس + عمودين على الشاشات الكبيرة ===== */
+.article .toc ol{list-style:none;padding-inline-start:0}
+.toc li::marker{content:none}
+@media(min-width:700px){
+  .toc ol{columns:2;column-gap:34px}
+  .toc li{break-inside:avoid;margin-bottom:6px}
+}

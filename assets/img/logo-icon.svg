@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="شعار ملخصاتي">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16296B"/>
+      <stop offset="0.5" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.15" cy="0.05" r="0.85">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCD34D"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="sh" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#04091A" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="118" fill="url(#glow)"/>
+
+  <g opacity="0.38" transform="rotate(-9 262 250)">
+    <rect x="196" y="110" width="182" height="250" rx="26" fill="#ffffff"/>
+  </g>
+
+  <g filter="url(#sh)">
+    <rect x="144" y="148" width="206" height="264" rx="28" fill="#ffffff"/>
+  </g>
+
+  <path d="M292 148 h42 v108 l-21 -18 -21 18 z" fill="url(#rib)"/>
+
+  <g fill="#CBD5F5">
+    <rect x="174" y="278" width="146" height="17" rx="8.5"/>
+    <rect x="174" y="316" width="106" height="17" rx="8.5"/>
+    <rect x="174" y="354" width="126" height="17" rx="8.5"/>
+  </g>
+  <g fill="#7DD3FC">
+    <rect x="174" y="216" width="88" height="17" rx="8.5"/>
+  </g>
+  <circle cx="96" cy="416" r="50" fill="#1D4ED8" stroke="#ffffff" stroke-width="9"/>
+  <path d="M74 416 l15 15 l27 -29" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

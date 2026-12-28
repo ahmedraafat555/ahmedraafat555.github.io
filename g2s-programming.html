@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أساسيات البرمجة ومقدمة في الذكاء الاصطناعي — برمجة وذكاء اصطناعي تانية ثانوي | ملخصاتي</title>
+<meta name="description" content="ملخص أساسيات البرمجة ومقدمة في الذكاء الاصطناعي لمادة برمجة وذكاء اصطناعي — تانية ثانوي: شرح مبسط ونقط مهمة وأسئلة اختبر نفسك.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="أساسيات البرمجة ومقدمة في الذكاء الاصطناعي — برمجة وذكاء اصطناعي تانية ثانوي | ملخصاتي">
+<meta property="og:description" content="ملخص أساسيات البرمجة ومقدمة في الذكاء الاصطناعي لمادة برمجة وذكاء اصطناعي — تانية ثانوي: شرح مبسط ونقط مهمة وأسئلة اختبر نفسك.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/logo-icon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-icon.png" alt="شعار ملخصاتي" width="40" height="40">
+      <span class="brand-text"><strong>ملخصاتي</strong><small>ملخصات ومراجعات</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html#grades">الصفوف</a>
+      <a href="index.html#ready">اللي متاح</a>
+      <a href="index.html#how">إزاي تذاكر</a>
+      <a href="index.html#dev">المطور</a>
+    </nav>
+  </div>
+</header>
+
+
+<div class="wrap">
+  <nav class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="g2s.html">تانية ثانوي</a><span>/</span>برمجة وذكاء اصطناعي</nav>
+  <div class="page-head" style="--c1:#1D4ED8;--c2:#0EA5E9">
+    <span class="stage">برمجة وذكاء اصطناعي</span>
+    <h1>أساسيات البرمجة ومقدمة في الذكاء الاصطناعي</h1>
+    <div class="chips"><span class="chip">تانية ثانوي</span><span class="chip">برمجة وذكاء اصطناعي</span><span class="chip">هندسة وعلوم الحاسب</span><span class="chip">آخر تحديث: ٢٩ ديسمبر ٢٠٢٦</span></div>
+  </div>
+</div>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <article class="article">
+<div class="toc"><strong>في الصفحة دي</strong><ol><li><a href="#sec-1">١ البرمجة يعني إيه</a></li><li><a href="#sec-2">٢ الخوارزمية</a></li><li><a href="#sec-3">٣ المتغيرات وأنواع البيانات</a></li><li><a href="#sec-4">٤ الشروط (if)</a></li><li><a href="#sec-5">٥ الحلقات (for / while)</a></li><li><a href="#sec-6">٦ الدوال</a></li><li><a href="#sec-7">٧ إزاي تختبر الكود</a></li><li><a href="#sec-8">٨ الذكاء الاصطناعي ببساطة</a></li><li><a href="#sec-9">٩ إزاي تذاكر برمجة</a></li><li><a href="#sec-10">١٠ خلاصة سريعة</a></li><li><a href="#sec-11">١١ اختبر نفسك</a></li></ol></div><h2 id="sec-1"><span class="n">١</span> البرمجة يعني إيه</h2>
+<p>البرمجة إنك تكتب تعليمات مرتبة، والكمبيوتر ينفذها بالترتيب. الكمبيوتر مابيفهمش النية، بيفهم الأمر بالحرف.</p>
+<p>عشان كده أي خطوة ناقصة، أو في مكان غلط، النتيجة بتطلع غلط.</p>
+<div class="note note-tip"><strong>قاعدة ذهبية</strong>قبل ما تكتب أي سطر كود، اكتب الخطوات بالعربي على ورقة. لو عرفت تشرحها لحد، تقدر تبرمجها.</div>
+
+<h2 id="sec-2"><span class="n">٢</span> الخوارزمية</h2>
+<p>الخوارزمية خطوات محددة ومرتبة لحل مشكلة. مثال: إيجاد أكبر رقم في قائمة.</p>
+<ol>
+<li>خُد أول رقم، واعتبره الأكبر.</li>
+<li>مر على كل رقم في القائمة.</li>
+<li>لو الرقم الحالي أكبر من الأكبر، خليه هو الأكبر.</li>
+<li>في الآخر، الأكبر هو الإجابة.</li>
+</ol>
+
+<h2 id="sec-3"><span class="n">٣</span> المتغيرات وأنواع البيانات</h2>
+<p>المتغير اسم بنحفظ فيه قيمة، ونقدر نغيّرها بعدين.</p>
+<div class="table-scroll">
+<table>
+<tr><th>النوع</th><th>معناه</th><th>مثال</th></tr>
+<tr><td>int</td><td>عدد صحيح</td><td>16</td></tr>
+<tr><td>float</td><td>عدد عشري</td><td>3.5</td></tr>
+<tr><td>str</td><td>نص</td><td>"أحمد"</td></tr>
+<tr><td>bool</td><td>صح أو خطأ</td><td>True / False</td></tr>
+</table>
+</div>
+<div class="code">name = "أحمد"
+age = 16
+average = 87.5
+passed = True
+
+print(name, age)</div>
+
+<h2 id="sec-4"><span class="n">٤</span> الشروط (if)</h2>
+<p>الشرط بيخلي الكود ياخد طريق مختلف حسب الحالة.</p>
+<div class="code">score = 75
+
+if score &gt;= 50:
+    print("ناجح")
+else:
+    print("راسب")</div>
+<div class="note note-warn"><strong>خد بالك</strong>المسافة اللي قبل السطر (indentation) مش تزيين، دي جزء من اللغة. السطر اللي جوه الشرط لازم يكون مزحزح 4 مسافات.</div>
+
+<h2 id="sec-5"><span class="n">٥</span> الحلقات (for / while)</h2>
+<p><b>for</b> لما تعرف عدد التكرارات. <b>while</b> لما تكرر لحد ما شرط يتحقق.</p>
+<div class="code">total = 0
+for i in range(1, 11):
+    total = total + i
+
+print(total)   # 55</div>
+<div class="code">count = 1
+while count &lt;= 5:
+    print(count)
+    count = count + 1</div>
+<div class="note note-warn"><strong>أشهر غلطة</strong>حلقة while من غير ما تغيّر المتغير اللي في الشرط = حلقة لا نهائية. دايمًا اتأكد إن فيه سطر بيقرّبك من نهاية الشرط.</div>
+
+<h2 id="sec-6"><span class="n">٦</span> الدوال</h2>
+<p>الدالة بتجمع كود له وظيفة واحدة. بتنادي عليها بالاسم بدل ما تكرر الكود.</p>
+<div class="code">def biggest(numbers):
+    max_num = numbers[0]
+    for n in numbers:
+        if n &gt; max_num:
+            max_num = n
+    return max_num
+
+print(biggest([3, 9, 2]))   # 9</div>
+
+<h2 id="sec-7"><span class="n">٧</span> إزاي تختبر الكود</h2>
+<ul>
+<li>جرّب حالة عادية الأول.</li>
+<li>جرّب الحالات الحدّية: صفر، قائمة فاضية، عدد سالب.</li>
+<li>اكتب النتيجة المتوقعة على ورقة قبل ما تشغل الكود، وبعدين قارن.</li>
+<li>لو النتيجة غلط، اطبع القيم في النص (print) وشوف فين القيمة بتبوظ.</li>
+</ul>
+
+<h2 id="sec-8"><span class="n">٨</span> الذكاء الاصطناعي ببساطة</h2>
+<p>الذكاء الاصطناعي برامج بتعمل مهام كانت محتاجة ذكاء بشري: ترجمة، تعرف على الصور، توصيات.</p>
+<ul>
+<li><b>تعلّم الآلة:</b> بدل ما نكتب قاعدة لكل حالة، بندّي البرنامج بيانات وهو يستخرج القواعد.</li>
+<li><b>التعلّم العميق:</b> نوع من تعلّم الآلة بيستخدم شبكات عصبية بطبقات كتير، وبيشتغل حلو مع الصور والصوت.</li>
+<li>الترتيب: الذكاء الاصطناعي هو المجال، تعلّم الآلة فرع منه، والتعلّم العميق فرع من تعلّم الآلة.</li>
+</ul>
+<p><b>دورة أي نموذج:</b></p>
+<ol>
+<li>بيانات: أمثلة كتير مع الإجابة الصح.</li>
+<li>تدريب: النموذج بيعدّل نفسه لحد ما الغلط يقل.</li>
+<li>اختبار على بيانات جديدة ما شافهاش.</li>
+<li>استخدام، ومتابعة لو النتائج بقت غلط.</li>
+</ol>
+<div class="note note-warn"><strong>نقطة مهمة</strong>النموذج بيقلّد البيانات اللي اتدرب عليها. لو البيانات فيها تحيّز أو غلط، النتيجة هتطلع متحيّزة أو غلط. عشان كده أخلاقيات الذكاء الاصطناعي جزء من الموضوع مش زيادة.</div>
+
+<h2 id="sec-9"><span class="n">٩</span> إزاي تذاكر برمجة</h2>
+<ol>
+<li>اكتب الكود بإيدك. ما تنقلوش.</li>
+<li>غيّر مثال واحد في الكود، وشوف النتيجة اتغيرت إزاي.</li>
+<li>مسألة صغيرة كل يوم، أحسن من مسألة كبيرة كل أسبوع.</li>
+<li>لما تغلط، اقرأ رسالة الخطأ كلمة كلمة. بايثون بتقولك رقم السطر ونوع الغلط.</li>
+</ol>
+
+<h2 id="sec-10"><span class="n">١٠</span> خلاصة سريعة</h2>
+<div class="quick">
+<ul>
+<li>خوارزمية = خطوات مرتبة. اكتبها بالعربي الأول.</li>
+<li>متغير = اسم لقيمة. النوع بيحدد العمليات المسموحة.</li>
+<li>if للقرار، for لعدد تكرارات معروف، while لشرط.</li>
+<li>دالة = كود له وظيفة واحدة، وبترجع قيمة بـ return.</li>
+<li>الذكاء الاصطناعي = بيانات + تدريب + اختبار، والبيانات الغلط بتطلع نتيجة غلط.</li>
+</ul>
+</div>
+
+<div class="note note-teacher"><strong>راجع مع مدرسك</strong>المنهج بيحدد اللغة (بايثون أو غيرها) وترتيب الدروس. الأمثلة هنا ببايثون لأنها الأشهر في المدارس، ولو منهجك بلغة تانية الفكرة نفسها بتتطبق.</div>
+
+<h2 id="sec-11"><span class="n">١١</span> اختبر نفسك</h2>
+<div class="quiz">
+<details><summary>إيه الفرق بين for و while؟</summary><div class="ans">for لما عدد التكرارات معروف. while لما التكرار مستمر لحد ما شرط يتحقق.</div></details>
+<details><summary>إيه اللي بيطبعه: <span class="en">for i in range(1, 4): print(i)</span>؟</summary><div class="ans">1 ثم 2 ثم 3. النهاية 4 مش بتتطبع، لأن range بيوقف قبلها.</div></details>
+<details><summary>ليه بنقسم البيانات لتدريب واختبار؟</summary><div class="ans">عشان نتأكد إن النموذج اتعلم القاعدة مش حفظ الأمثلة. لو اختبرناه على نفس بيانات التدريب، ممكن يبان شاطر وهو مش فاهم.</div></details>
+<details><summary>إيه أخطر غلطة في حلقة while؟</summary><div class="ans">إنك ماتغيّرش المتغير اللي في الشرط جواها، فتبقى حلقة لا نهائية.</div></details>
+</div>
+
+    </article>
+    <div class="pager">
+      <a href="g2s-track-eng.html"><small>رجوع</small><strong>مواد مسار هندسة وعلوم الحاسب</strong></a>
+      <a href="index.html#grades"><small>الصفوف</small><strong>اختار صف تاني</strong></a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/img/logo-icon.png" alt="" width="34" height="34">
+      <div><strong>ملخصاتي</strong><span>ملخصات ومراجعات — من أولى إعدادي لثالثة ثانوي</span></div>
+    </div>
+    <p class="footer-note">الملخصات دي للمراجعة السريعة، مش بديل عن الكتاب ولا عن شرح المدرس. أي حاجة عليها «راجع مع مدرسك» اتأكد منها قبل الامتحان.</p>
+    <p class="credit">تطوير: أحمد رأفت</p>
+    <div class="footer-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#grades">الصفوف</a>
+      <a href="index.html#how">إزاي تذاكر</a>
+      <a href="index.html#dev">المطور</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

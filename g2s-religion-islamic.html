@@ -25,6 +25,7 @@
     <nav class="nav">
       <a href="index.html#grades">الصفوف</a>
       <a href="index.html#ready">اللي متاح</a>
+      <a href="plan.html">نظّم يومك</a>
       <a href="index.html#dev">المطور</a>
     </nav>
   </div>
@@ -41,8 +42,9 @@
 </div>
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <article class="article">
-<div class="toc"><strong>في الصفحة دي</strong><ol><li><a href="#sec-1">١ المادة دي إيه</a></li><li><a href="#sec-2">٢ القرآن الكريم</a></li><li><a href="#sec-3">٣ الحديث والسيرة</a></li><li><a href="#sec-4">٤ العقيدة</a></li><li><a href="#sec-5">٥ الفقه والعبادات</a></li><li><a href="#sec-6">٦ الأخلاق والقيم</a></li><li><a href="#sec-7">٧ قضايا معاصرة</a></li><li><a href="#sec-8">٨ اختبر نفسك</a></li></ol></div><h2 id="sec-1"><span class="n">١</span> المادة دي إيه</h2>
+    <article class="article" id="top">
+<div class="lesson-wrap"><aside class="lesson-nav"><strong>دروس المادة</strong><ol><li><a href="#sec-1">المادة دي إيه</a></li><li><a href="#sec-2">القرآن الكريم</a></li><li><a href="#sec-3">الحديث والسيرة</a></li><li><a href="#sec-4">العقيدة</a></li><li><a href="#sec-5">الفقه والعبادات</a></li><li><a href="#sec-6">الأخلاق والقيم</a></li><li><a href="#sec-7">قضايا معاصرة</a></li><li><a href="#sec-8">اختبر نفسك</a></li></ol><a class="lesson-top" href="#top">↑ أول الصفحة</a></aside><div class="lesson-body">
+<h2 id="sec-1"><span class="n">١</span> المادة دي إيه</h2>
 <p>التربية الدينية الإسلامية مادة أساسية لكل الطلبة في البكالوريا، بس درجاتها مش بتتضاف للمجموع. لازم تنجح فيها، ومجموع النجاح فيها ٧٠٪ من الدرجة الكلية.</p>
 <p>المنهج مش كتاب واحد ثابت لكل المدارس، فالصفحة دي بتقول لك <b>المحاور الكبيرة</b> اللي المادة بتدور حولها، مش تفاصيل الدروس. التفاصيل في كتاب مدرستك.</p>
 
@@ -90,7 +92,8 @@
 <details><summary>إيه الفرق بين التلاوة والتفسير؟</summary><div class="ans">التلاوة قراءة سليمة بأحكام التجويد، والتفسير فهم معاني الآيات وأسباب نزولها والدروس المستفادة.</div></details>
 <details><summary>اذكر تلات محاور أساسية في المادة.</summary><div class="ans">القرآن الكريم (تلاوة وتفسير)، الحديث والسيرة، العقيدة، الفقه والعبادات، والأخلاق.</div></details>
 </div>
-
+<div class="lesson-next"><button type="button" class="btn btn-ghost" id="prevLesson">‹ الدرس السابق</button><button type="button" class="btn btn-primary" id="nextLesson">الدرس التالي ›</button></div><script>(function(){var hs=[].slice.call(document.querySelectorAll(".lesson-body h2"));if(hs.length<2)return;function cur(){var y=window.scrollY+140,idx=0;hs.forEach(function(h,i){if(h.offsetTop<=y)idx=i;});return idx;}document.getElementById("prevLesson").onclick=function(){var i=cur();if(i>0)hs[i-1].scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});};document.getElementById("nextLesson").onclick=function(){var i=cur();if(i<hs.length-1)hs[i+1].scrollIntoView({behavior:"smooth"});};})();</script>
+</div></div>
     </article>
     <div class="pager">
       <a href="g2s.html"><small>رجوع</small><strong>كل مواد تانية ثانوي</strong></a>
@@ -111,6 +114,7 @@
     <div class="footer-links">
       <a href="index.html">الرئيسية</a>
       <a href="index.html#grades">الصفوف</a>
+      <a href="plan.html">نظّم يومك</a>
       <a href="index.html#dev">المطور</a>
     </div>
   </div>

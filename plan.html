@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظّم يومك — خطة مراجعة بسيطة | ملخصاتي</title>
+<meta name="description" content="أداة بسيطة تنظّم يوم المذاكرة: تكتب الدروس والمدة، وهي ترتبها بالوقت وتحفظها على جهازك.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="نظّم يومك — خطة مراجعة بسيطة | ملخصاتي">
+<meta property="og:description" content="أداة بسيطة تنظّم يوم المذاكرة: تكتب الدروس والمدة، وهي ترتبها بالوقت وتحفظها على جهازك.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/logo-icon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-icon.png" alt="شعار ملخصاتي" width="40" height="40">
+      <span class="brand-text"><strong>ملخصاتي</strong><small>ملخصات ومراجعات</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html#grades">الصفوف</a>
+      <a href="index.html#ready">اللي متاح</a>
+      <a href="plan.html">نظّم يومك</a>
+      <a href="index.html#dev">المطور</a>
+    </nav>
+  </div>
+</header>
+
+
+<div class="wrap">
+  <nav class="crumbs"><a href="index.html">الرئيسية</a><span>/</span>نظّم يومك</nav>
+  <div class="page-head" style="--c1:#0B1220;--c2:#334155">
+    <span class="stage">أداة</span>
+    <h1>نظّم يومك</h1>
+    <div class="chips"><span class="chip">خطة مراجعة بسيطة</span><span class="chip">بتتحفظ على جهازك</span></div>
+  </div>
+</div>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <article class="article">
+      <p>اكتب الدروس اللي عايز تذاكرها النهاردة والمدة اللي محتاجها لكل درس، والأداة هترتبهالك بالوقت من أول ما تبدأ.</p>
+      <div class="note note-tip"><strong>نصيحة</strong>خلي المدة من ٢٥ لـ ٤٥ دقيقة للدرس، وبينهم راحة ٥ أو ١٠ دقايق. المراجعة على فترات أقوى من مرة واحدة طويلة.</div>
+
+      <h2 id="sec-1"><span class="n">١</span> إعدادات اليوم</h2>
+      <div class="plan-setup">
+        <label>هتبدأ الساعة
+          <input type="time" id="planStart" value="18:00">
+        </label>
+        <label>راحة بين الدروس (دقايق)
+          <input type="number" id="planBreak" value="10" min="0" max="60" step="5">
+        </label>
+      </div>
+
+      <h2 id="sec-2"><span class="n">٢</span> ضيف درس</h2>
+      <div class="plan-add">
+        <input type="text" id="planTitle" placeholder="مثال: رياضيات — الدرس التاني" maxlength="80">
+        <select id="planMins">
+          <option value="20">٢٠ دقيقة</option>
+          <option value="30" selected>٣٠ دقيقة</option>
+          <option value="45">٤٥ دقيقة</option>
+          <option value="60">ساعة</option>
+          <option value="90">ساعة ونص</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="planAdd">ضيف</button>
+      </div>
+
+      <h2 id="sec-3"><span class="n">٣</span> خطة اليوم</h2>
+      <div id="planList" class="plan-list"></div>
+      <p class="plan-total" id="planTotal"></p>
+      <div class="plan-actions">
+        <button type="button" class="btn btn-ghost" id="planClear">امسح الخطة</button>
+      </div>
+      <div class="note note-warn"><strong>خد بالك</strong>الخطة بتتحفظ في المتصفح على جهازك بس، فلو مسحت بيانات المتصفح أو فتحت من جهاز تاني مش هتلاقيها.</div>
+    </article>
+  </div>
+</section>
+<script>
+(function(){
+  var KEY='mlk_plan_v1';
+  var items=[];
+  try{ items=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ items=[]; }
+  var startEl=document.getElementById('planStart');
+  var brkEl=document.getElementById('planBreak');
+  var titleEl=document.getElementById('planTitle');
+  var minsEl=document.getElementById('planMins');
+  var listEl=document.getElementById('planList');
+  var totalEl=document.getElementById('planTotal');
+
+  var cfg={};
+  try{ cfg=JSON.parse(localStorage.getItem(KEY+'_cfg')||'{}')||{}; }catch(e){ cfg={}; }
+  if(cfg.start) startEl.value=cfg.start;
+  if(typeof cfg.brk==='number') brkEl.value=cfg.brk;
+
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify(items));
+      localStorage.setItem(KEY+'_cfg', JSON.stringify({start:startEl.value, brk:Number(brkEl.value)||0}));
+    }catch(e){}
+  }
+  function toMin(t){ var p=(t||'18:00').split(':'); return (Number(p[0])||0)*60+(Number(p[1])||0); }
+  function fmt(m){ m=((m%1440)+1440)%1440; var h=Math.floor(m/60), mm=m%60; return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm; }
+  function render(){
+    listEl.innerHTML='';
+    var t=toMin(startEl.value), brk=Number(brkEl.value)||0, total=0;
+    if(!items.length){
+      listEl.innerHTML='<p class="plan-empty">مفيش دروس في الخطة لسه. اكتب درس فوق واضغط «ضيف».</p>';
+    }
+    items.forEach(function(it,i){
+      total+=it.m;
+      var row=document.createElement('div');
+      row.className='plan-row'+(it.d?' done':'');
+      var time='<span class="plan-time">'+fmt(t)+' — '+fmt(t+it.m)+'</span>';
+      var name='<span class="plan-name">'+it.t.replace(/[<>&]/g,'')+'</span>';
+      var mins='<span class="plan-mins">'+it.m+' د</span>';
+      var done=document.createElement('button');
+      done.type='button'; done.className='plan-done'; done.textContent=it.d?'رجّع':'خلصت';
+      done.onclick=function(){ it.d=!it.d; save(); render(); };
+      var del=document.createElement('button');
+      del.type='button'; del.className='plan-del'; del.textContent='حذف';
+      del.onclick=function(){ items.splice(i,1); save(); render(); };
+      row.innerHTML=time+name+mins;
+      row.appendChild(done); row.appendChild(del);
+      listEl.appendChild(row);
+      t+=it.m+brk;
+    });
+    var left=items.filter(function(x){return !x.d;});
+    totalEl.textContent = items.length
+      ? 'المجموع: '+total+' دقيقة — هتخلص حوالي الساعة '+fmt(t-brk)+(left.length?(' · فاضل '+left.length+' درس'):' · خلصت كل حاجة 🎉')
+      : '';
+  }
+  document.getElementById('planAdd').onclick=function(){
+    var v=titleEl.value.trim();
+    if(!v){ titleEl.focus(); return; }
+    items.push({t:v, m:Number(minsEl.value)||30, d:false});
+    titleEl.value=''; save(); render();
+  };
+  titleEl.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('planAdd').click(); } });
+  startEl.addEventListener('change',function(){ save(); render(); });
+  brkEl.addEventListener('change',function(){ save(); render(); });
+  document.getElementById('planClear').onclick=function(){
+    if(!items.length) return;
+    if(confirm('تمسح كل الخطة؟')){ items=[]; save(); render(); }
+  };
+  render();
+})();
+</script>
+
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/img/logo-icon.png" alt="" width="34" height="34">
+      <div><strong>ملخصاتي</strong><span>ملخصات ومراجعات — من أولى إعدادي لثالثة ثانوي</span></div>
+    </div>
+    <p class="footer-note">الملخصات دي للمراجعة السريعة، مش بديل عن الكتاب ولا عن شرح المدرس. أي حاجة عليها «راجع مع مدرسك» اتأكد منها قبل الامتحان.</p>
+    <p class="credit">تطوير: أحمد رأفت</p>
+    <div class="footer-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#grades">الصفوف</a>
+      <a href="plan.html">نظّم يومك</a>
+      <a href="index.html#dev">المطور</a>
+    </div>
+  </div>
+</footer>
+
+
+<div class="gate" id="subGate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">قبل ما تبدأ</h2>
+    <p>الموقع مجاني بالكامل. اشترك في قناة ملخصاتي على واتساب عشان تعرف أول ما ننزّل ملخصات ومواد جديدة.</p>
+    <a class="gate-btn gate-wa" href="https://whatsapp.com/channel/0029VbE3Z30GE56nyLFzd93w" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.6 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2z"/></svg>
+      اشترك في قناة ملخصاتي على واتساب
+    </a>
+    <button class="btn btn-primary gate-open" id="gateOpen" type="button">افتح الموقع</button>
+    <p class="gate-note">إحنا مش بنتحقق من الاشتراك — الموقع ملفات ثابتة، والزرار بيفتح لك الموقع على طول. الاشتراك اختيارك.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'mlk_sub_v1';
+  var gate = document.getElementById('subGate');
+  if (!gate) return;
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { gate.hidden = true; return; }
+  gate.hidden = false;
+  document.body.style.overflow = 'hidden';
+  var btn = document.getElementById('gateOpen');
+  function close() {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    gate.hidden = true;
+    document.body.style.overflow = '';
+  }
+  btn.addEventListener('click', close);
+  gate.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+</body>
+</html>

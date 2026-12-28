@@ -25,6 +25,7 @@
     <nav class="nav">
       <a href="index.html#grades">الصفوف</a>
       <a href="index.html#ready">اللي متاح</a>
+      <a href="plan.html">نظّم يومك</a>
       <a href="index.html#dev">المطور</a>
     </nav>
   </div>
@@ -41,8 +42,9 @@
 </div>
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <article class="article">
-<div class="toc"><strong>في الصفحة دي</strong><ol><li><a href="#sec-1">١ البرمجة يعني إيه</a></li><li><a href="#sec-2">٢ الخوارزمية</a></li><li><a href="#sec-3">٣ المتغيرات وأنواع البيانات</a></li><li><a href="#sec-4">٤ الشروط (if)</a></li><li><a href="#sec-5">٥ الحلقات (for / while)</a></li><li><a href="#sec-6">٦ الدوال</a></li><li><a href="#sec-7">٧ إزاي تختبر الكود</a></li><li><a href="#sec-8">٨ الذكاء الاصطناعي ببساطة</a></li><li><a href="#sec-9">٩ القوائم (Lists)</a></li><li><a href="#sec-10">١٠ خلاصة سريعة</a></li><li><a href="#sec-11">١١ اختبر نفسك</a></li></ol></div><h2 id="sec-1"><span class="n">١</span> البرمجة يعني إيه</h2>
+    <article class="article" id="top">
+<div class="lesson-wrap"><aside class="lesson-nav"><strong>دروس المادة</strong><ol><li><a href="#sec-1">البرمجة يعني إيه</a></li><li><a href="#sec-2">الخوارزمية</a></li><li><a href="#sec-3">المتغيرات وأنواع البيانات</a></li><li><a href="#sec-4">الشروط (if)</a></li><li><a href="#sec-5">الحلقات (for / while)</a></li><li><a href="#sec-6">الدوال</a></li><li><a href="#sec-7">إزاي تختبر الكود</a></li><li><a href="#sec-8">الذكاء الاصطناعي ببساطة</a></li><li><a href="#sec-9">القوائم (Lists)</a></li><li><a href="#sec-10">خلاصة سريعة</a></li><li><a href="#sec-11">اختبر نفسك</a></li></ol><a class="lesson-top" href="#top">↑ أول الصفحة</a></aside><div class="lesson-body">
+<h2 id="sec-1"><span class="n">١</span> البرمجة يعني إيه</h2>
 <p>البرمجة إنك تكتب تعليمات مرتبة، والكمبيوتر ينفذها بالترتيب. الكمبيوتر مابيفهمش النية، بيفهم الأمر بالحرف.</p>
 <p>عشان كده أي خطوة ناقصة، أو في مكان غلط، النتيجة بتطلع غلط.</p>
 <div class="note note-tip"><strong>قاعدة ذهبية</strong>قبل ما تكتب أي سطر كود، اكتب الخطوات بالعربي على ورقة. لو عرفت تشرحها لحد، تقدر تبرمجها.</div>
@@ -175,7 +177,8 @@ print(max(scores)) # 20</div>
 <details><summary>ليه بنقسم البيانات لتدريب واختبار؟</summary><div class="ans">عشان نتأكد إن النموذج اتعلم القاعدة مش حفظ الأمثلة. لو اختبرناه على نفس بيانات التدريب، ممكن يبان شاطر وهو مش فاهم.</div></details>
 <details><summary>إيه أخطر غلطة في حلقة while؟</summary><div class="ans">إنك ماتغيّرش المتغير اللي في الشرط جواها، فتبقى حلقة لا نهائية.</div></details>
 </div>
-
+<div class="lesson-next"><button type="button" class="btn btn-ghost" id="prevLesson">‹ الدرس السابق</button><button type="button" class="btn btn-primary" id="nextLesson">الدرس التالي ›</button></div><script>(function(){var hs=[].slice.call(document.querySelectorAll(".lesson-body h2"));if(hs.length<2)return;function cur(){var y=window.scrollY+140,idx=0;hs.forEach(function(h,i){if(h.offsetTop<=y)idx=i;});return idx;}document.getElementById("prevLesson").onclick=function(){var i=cur();if(i>0)hs[i-1].scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});};document.getElementById("nextLesson").onclick=function(){var i=cur();if(i<hs.length-1)hs[i+1].scrollIntoView({behavior:"smooth"});};})();</script>
+</div></div>
     </article>
     <div class="pager">
       <a href="g2s-track-eng.html"><small>رجوع</small><strong>مواد مسار هندسة وعلوم الحاسب</strong></a>
@@ -196,6 +199,7 @@ print(max(scores)) # 20</div>
     <div class="footer-links">
       <a href="index.html">الرئيسية</a>
       <a href="index.html#grades">الصفوف</a>
+      <a href="plan.html">نظّم يومك</a>
       <a href="index.html#dev">المطور</a>
     </div>
   </div>

@@ -25,7 +25,6 @@
     <nav class="nav">
       <a href="index.html#grades">الصفوف</a>
       <a href="index.html#ready">اللي متاح</a>
-      <a href="index.html#how">إزاي تذاكر</a>
       <a href="index.html#dev">المطور</a>
     </nav>
   </div>
@@ -43,7 +42,7 @@
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <article class="article">
-<div class="toc"><strong>في الصفحة دي</strong><ol><li><a href="#sec-1">١ البرمجة يعني إيه</a></li><li><a href="#sec-2">٢ الخوارزمية</a></li><li><a href="#sec-3">٣ المتغيرات وأنواع البيانات</a></li><li><a href="#sec-4">٤ الشروط (if)</a></li><li><a href="#sec-5">٥ الحلقات (for / while)</a></li><li><a href="#sec-6">٦ الدوال</a></li><li><a href="#sec-7">٧ إزاي تختبر الكود</a></li><li><a href="#sec-8">٨ الذكاء الاصطناعي ببساطة</a></li><li><a href="#sec-9">٩ إزاي تذاكر برمجة</a></li><li><a href="#sec-10">١٠ خلاصة سريعة</a></li><li><a href="#sec-11">١١ اختبر نفسك</a></li></ol></div><h2 id="sec-1"><span class="n">١</span> البرمجة يعني إيه</h2>
+<div class="toc"><strong>في الصفحة دي</strong><ol><li><a href="#sec-1">١ البرمجة يعني إيه</a></li><li><a href="#sec-2">٢ الخوارزمية</a></li><li><a href="#sec-3">٣ المتغيرات وأنواع البيانات</a></li><li><a href="#sec-4">٤ الشروط (if)</a></li><li><a href="#sec-5">٥ الحلقات (for / while)</a></li><li><a href="#sec-6">٦ الدوال</a></li><li><a href="#sec-7">٧ إزاي تختبر الكود</a></li><li><a href="#sec-8">٨ الذكاء الاصطناعي ببساطة</a></li><li><a href="#sec-9">٩ القوائم (Lists)</a></li><li><a href="#sec-10">١٠ خلاصة سريعة</a></li><li><a href="#sec-11">١١ اختبر نفسك</a></li></ol></div><h2 id="sec-1"><span class="n">١</span> البرمجة يعني إيه</h2>
 <p>البرمجة إنك تكتب تعليمات مرتبة، والكمبيوتر ينفذها بالترتيب. الكمبيوتر مابيفهمش النية، بيفهم الأمر بالحرف.</p>
 <p>عشان كده أي خطوة ناقصة، أو في مكان غلط، النتيجة بتطلع غلط.</p>
 <div class="note note-tip"><strong>قاعدة ذهبية</strong>قبل ما تكتب أي سطر كود، اكتب الخطوات بالعربي على ورقة. لو عرفت تشرحها لحد، تقدر تبرمجها.</div>
@@ -133,14 +132,29 @@ print(biggest([3, 9, 2]))   # 9</div>
 </ol>
 <div class="note note-warn"><strong>نقطة مهمة</strong>النموذج بيقلّد البيانات اللي اتدرب عليها. لو البيانات فيها تحيّز أو غلط، النتيجة هتطلع متحيّزة أو غلط. عشان كده أخلاقيات الذكاء الاصطناعي جزء من الموضوع مش زيادة.</div>
 
-<h2 id="sec-9"><span class="n">٩</span> إزاي تذاكر برمجة</h2>
-<ol>
-<li>اكتب الكود بإيدك. ما تنقلوش.</li>
-<li>غيّر مثال واحد في الكود، وشوف النتيجة اتغيرت إزاي.</li>
-<li>مسألة صغيرة كل يوم، أحسن من مسألة كبيرة كل أسبوع.</li>
-<li>لما تغلط، اقرأ رسالة الخطأ كلمة كلمة. بايثون بتقولك رقم السطر ونوع الغلط.</li>
-</ol>
-
+<h2 id="sec-9"><span class="n">٩</span> القوائم (Lists)</h2>
+<p>القائمة بتشيل أكتر من قيمة في متغير واحد، بالترتيب.</p>
+<div class="code">scores = [15, 20, 9, 17]
+print(scores[0])   # 15
+print(len(scores)) # 4</div>
+<p>الترقيم في البرمجة بيبدأ من <b>صفر</b>، مش من واحد. أول عنصر رقمه 0، والتاني 1.</p>
+<ul>
+<li><span class="en">append</span> بتضيف في الآخر: <span class="en">scores.append(12)</span></li>
+<li><span class="en">remove</span> بتشيل قيمة: <span class="en">scores.remove(9)</span></li>
+<li><span class="en">sort</span> بترتب: <span class="en">scores.sort()</span></li>
+</ul>
+<div class="example">
+<div class="label">مثال محلول</div>
+<p>عايز مجموع الدرجات وأعلى درجة.</p>
+<div class="code">scores = [15, 20, 9, 17]
+total = 0
+for s in scores:
+    total = total + s
+print(total)      # 61
+print(max(scores)) # 20</div>
+</div>
+<p>الحلقة <span class="en">for s in scores</span> بتلف على كل عنصر لوحده، وده أنضف من إنك تكتب <span class="en">scores[0]</span> و<span class="en">scores[1]</span> بإيدك.</p>
+<div class="note note-warn"><strong>أشهر غلطة</strong>لو القائمة فيها ٤ عناصر، آخر عنصر رقمه 3 مش 4. محاولة تقرأ <span class="en">scores[4]</span> بتطلع خطأ <span class="en">IndexError</span>.</div>
 <h2 id="sec-10"><span class="n">١٠</span> خلاصة سريعة</h2>
 <div class="quick">
 <ul>
@@ -182,7 +196,6 @@ print(biggest([3, 9, 2]))   # 9</div>
     <div class="footer-links">
       <a href="index.html">الرئيسية</a>
       <a href="index.html#grades">الصفوف</a>
-      <a href="index.html#how">إزاي تذاكر</a>
       <a href="index.html#dev">المطور</a>
     </div>
   </div>

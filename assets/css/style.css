@@ -332,9 +332,10 @@ table a:hover{text-decoration:underline}
 .gate-card{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:24px 20px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);text-align:center}
 .gate-card h2{margin:0 0 8px;font-size:20px;font-weight:800}
 .gate-card p{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.85}
-.gate-links{display:grid;gap:8px;margin-bottom:14px}
-.gate-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:14px;border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--ink);background:#F8FAFF}
-.gate-btn:hover{border-color:#C7D2FE;background:#EEF4FF}
+.gate-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 16px;border-radius:14px;background:#229ED9;color:#fff;font-weight:800;font-size:15px;text-decoration:none;margin:0 0 10px}
+.gate-btn svg{width:20px;height:20px;flex:none}
+.gate-sub{margin-top:16px}
+.gate-btn:hover{background:#1b8ec4;color:#fff}
 .gate-btn svg{width:18px;height:18px;flex:0 0 18px}
 .gate-open{width:100%}
-.gate-note{font-size:11.5px;color:#94A3B8;margin:14px 4px 0;line-height:1.7}
+.gate-note{font-size:11.5px;color:#94A3B8;margin:18px 4px 0;line-height:1.7}

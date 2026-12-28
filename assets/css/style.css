@@ -318,3 +318,10 @@ tbody tr:nth-child(even){background:#FAFBFD}
   .toc ol{columns:2;column-gap:34px}
   .toc li{break-inside:avoid;margin-bottom:6px}
 }
+
+/* ===== لينك «اقرأ الدرس» في كروت الرئيسية + لينكات الجداول ===== */
+.feature .more{display:inline-block;margin-top:10px;font-weight:800;font-size:13.5px;color:var(--brand)}
+.feature .more::after{content:" ‹";font-weight:800}
+.feature .more:hover{text-decoration:underline}
+table a{color:var(--brand);font-weight:700;text-decoration:none}
+table a:hover{text-decoration:underline}

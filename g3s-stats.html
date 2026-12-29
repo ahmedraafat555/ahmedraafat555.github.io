@@ -26,7 +26,7 @@
       <a href="index.html#grades">الصفوف</a>
       <a href="index.html#ready">اللي متاح</a>
       <a href="plan.html">نظّم يومك</a>
-      <a href="dev.html">المطور</a>
+      <a href="dev/">عن الموقع</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -45,13 +45,13 @@
 </div>
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <article class="article" id="top">
-<div class="lesson-wrap"><aside class="lesson-nav"><strong>دروس المادة</strong><ol><li><a href="#sec-1">الوحدة الأولى: الارتباط والانحدار</a></li><li><a href="#sec-2">الوحدة الثانية: مقاييس متقدمة في الإحصاء</a></li><li><a href="#sec-3">الوحدة الثالثة: الاحتمال</a></li><li><a href="#sec-4">الوحدة الرابعة: المتغيرات العشوائية والتوزيعات الاحتمالية</a></li><li><a href="#sec-5">الوحدة الخامسة: التوزيع الطبيعي</a></li></ol><a class="lesson-top" href="#top">↑ أول الصفحة</a></aside><div class="lesson-body">
-<p class="src-line">المصدر: كتاب الوزارة — الإحصاء، الصف الثالث الثانوي، الفصل الدراسي الأول.</p>
+    <article class="article article-reader" id="top">
+<div class="lesson-wrap"><aside class="lesson-nav"><strong>دروس المادة</strong><ol class="ln-list"><li><a href="#sec-1" data-i="0" data-sec="sec-1"><span class="ln-n">١</span>الوحدة الأولى: الارتباط والانحدار</a></li><li><a href="#sec-2" data-i="1" data-sec="sec-2"><span class="ln-n">٢</span>الوحدة الثانية: مقاييس متقدمة في الإحصاء</a></li><li><a href="#sec-3" data-i="2" data-sec="sec-3"><span class="ln-n">٣</span>الوحدة الثالثة: الاحتمال</a></li><li><a href="#sec-4" data-i="3" data-sec="sec-4"><span class="ln-n">٤</span>الوحدة الرابعة: المتغيرات العشوائية والتوزيعات الاحتمالية</a></li><li><a href="#sec-5" data-i="4" data-sec="sec-5"><span class="ln-n">٥</span>الوحدة الخامسة: التوزيع الطبيعي</a></li></ol><div class="ln-prog" id="lnProg">صفحة ١ من ٥</div><a class="lesson-top" href="#top">↑ أول الصفحة</a></aside><div class="lesson-body">
+<div id="reader" class="reader"><section class="pg" id="pg-1" data-i="0" data-sec="sec-1" data-lesson="1"><p class="src-line">المصدر: كتاب الوزارة — الإحصاء، الصف الثالث الثانوي، الفصل الدراسي الأول.</p>
 
 <p>كتاب الإحصاء فيه <b>٥ وحدات</b>: الارتباط والانحدار، مقاييس متقدمة في الإحصاء، الاحتمال، المتغيرات العشوائية والتوزيعات الاحتمالية، والتوزيع الطبيعي.</p>
+<h2 id="sec-1"><span class="n">١</span>الوحدة الأولى: الارتباط والانحدار</h2>
 
-<h2 id="sec-1"><span class="n">١</span> الوحدة الأولى: الارتباط والانحدار</h2>
 <p><b>الارتباط</b> بيدرس قوة واتجاه العلاقة بين متغيرين، لكنه ما بيثبتش السببية. وأنواعه: طردي، وعكسي، ومنعدم.</p>
 <p><b>معامل ارتباط بيرسون</b> للمتغيرين <span dir="ltr">x, y</span>:</p>
 <p dir="ltr">r = [nΣxy − Σx Σy] / √([nΣx² − (Σx)²][nΣy² − (Σy)²])</p>
@@ -61,17 +61,15 @@
 <p><b>الانحدار الخطي البسيط</b> بيقدّر شكل العلاقة ويتنبأ بقيمة المتغير التابع. معادلة خط الانحدار بطريقة المربعات الصغرى:</p>
 <p dir="ltr">y = a + b x ، b = [nΣxy − Σx Σy] / [nΣx² − (Σx)²]</p>
 <p>وخط الانحدار بيمر بنقطة متوسطات المتغيرين.</p>
-<div class="note note-tip">الارتباط مش معناه السببية: ممكن متغيرين مرتبطين لأن في متغير تالت مؤثر فيهم الاتنين.</div>
+<div class="note note-tip">الارتباط مش معناه السببية: ممكن متغيرين مرتبطين لأن في متغير تالت مؤثر فيهم الاتنين.</div><p class="pg-foot"><span>١</span></p></section><section class="pg" id="pg-2" data-i="1" data-sec="sec-2" data-lesson="2"><h2 id="sec-2"><span class="n">٢</span>الوحدة الثانية: مقاييس متقدمة في الإحصاء</h2>
 
-<h2 id="sec-2"><span class="n">٢</span> الوحدة الثانية: مقاييس متقدمة في الإحصاء</h2>
 <p><b>طريقة الساق والأوراق:</b> طريقة لعرض البيانات بتحافظ على القيم الأصلية. بنقسم كل قيمة لساق (الرقم أو الأرقام الأولى) وورقة (الرقم الأخير)، ونرتب الأوراق تصاعديًا في كل ساق.</p>
 <p><b>الرباعيات:</b> بعد ترتيب البيانات، <b>الربيع الأول</b> <span dir="ltr">Q1</span> بيقسم النصف الأدنى، و<b>الوسيط</b> <span dir="ltr">Q2</span> بيقسم البيانات نصين، و<b>الربيع الثالث</b> <span dir="ltr">Q3</span> بيقسم النصف الأعلى. وبنمثلهم بـ <b>صندوق وطرفين</b> (Box plot).</p>
 <p><b>نصف المدى الربيعي:</b></p>
 <p dir="ltr">IQR = Q3 − Q1 ، Semi-IQR = (Q3 − Q1) / 2</p>
 <p>والقيم الشاذة هي اللي بتقع خارج المدى:</p>
-<p dir="ltr">[Q1 − 1.5 IQR , Q3 + 1.5 IQR]</p>
+<p dir="ltr">[Q1 − 1.5 IQR , Q3 + 1.5 IQR]</p><p class="pg-foot"><span>٢</span></p></section><section class="pg" id="pg-3" data-i="2" data-sec="sec-3" data-lesson="3"><h2 id="sec-3"><span class="n">٣</span>الوحدة الثالثة: الاحتمال</h2>
 
-<h2 id="sec-3"><span class="n">٣</span> الوحدة الثالثة: الاحتمال</h2>
 <p><b>حساب الاحتمال:</b> لو فضاء العينة <span dir="ltr">S</span> أحداثه متساوية الاحتمال:</p>
 <p dir="ltr">P(A) = n(A) / n(S)</p>
 <p>و<span dir="ltr">0 ≤ P(A) ≤ 1</span>، واحتمال الحدث المؤكد ١، والمستحيل صفر، ومجموع احتمالات الأحداث المتنافية ١.</p>
@@ -82,18 +80,16 @@
 <p dir="ltr">P(A ∩ B) = P(A) × P(B)</p>
 <div class="example"><div class="label">مثال محلول</div>
 <p>لو <span dir="ltr">P(A) = 0.5</span> و<span dir="ltr">P(B) = 0.4</span> والحدثين مستقلين، يبقى <span dir="ltr">P(A ∩ B) = 0.2</span>، و<span dir="ltr">P(A ∪ B) = 0.5 + 0.4 − 0.2 = 0.7</span>.</p>
-</div>
+</div><p class="pg-foot"><span>٣</span></p></section><section class="pg" id="pg-4" data-i="3" data-sec="sec-4" data-lesson="4"><h2 id="sec-4"><span class="n">٤</span>الوحدة الرابعة: المتغيرات العشوائية والتوزيعات الاحتمالية</h2>
 
-<h2 id="sec-4"><span class="n">٤</span> الوحدة الرابعة: المتغيرات العشوائية والتوزيعات الاحتمالية</h2>
 <p><b>المتغير العشوائي المتقطع</b> بياخد قيم منفصلة، وليه <b>دالة احتمال</b> مجموع قيمها ١.</p>
 <p><b>التوقع (المتوسط)</b> والتباين:</p>
 <p dir="ltr">E(X) = Σ x P(x) ، Var(X) = Σ x² P(x) − [E(X)]²</p>
 <p><b>التوزيع الهندسي:</b> بيحسب احتمال أول نجاح بعد عدد من المحاولات، و<b>توزيع ذي الحدين</b> لعدد النجاحات في <span dir="ltr">n</span> محاولة مستقلة:</p>
 <p dir="ltr">P(X = r) = nCr p^r q^(n−r) ، E(X) = np ، Var(X) = npq</p>
 <p><b>المتغير العشوائي المتصل:</b> ليه <b>دالة كثافة احتمال</b>، والمساحة تحت منحناها بتساوي ١، والاحتمال بين قيمتين هو المساحة بينهم:</p>
-<p dir="ltr">P(a ≤ X ≤ b) = ∫[a→b] f(x) dx</p>
+<p dir="ltr">P(a ≤ X ≤ b) = ∫[a→b] f(x) dx</p><p class="pg-foot"><span>٤</span></p></section><section class="pg" id="pg-5" data-i="4" data-sec="sec-5" data-lesson="5"><h2 id="sec-5"><span class="n">٥</span>الوحدة الخامسة: التوزيع الطبيعي</h2>
 
-<h2 id="sec-5"><span class="n">٥</span> الوحدة الخامسة: التوزيع الطبيعي</h2>
 <p><b>التوزيع الطبيعي</b> منحنى جرسي متماثل حوالين المتوسط، وبيتحدد بالمتوسط <span dir="ltr">μ</span> والانحراف المعياري <span dir="ltr">σ</span>. والمساحة الكلية تحت المنحنى ١.</p>
 <p>وبنحوّل أي قيمة لدرجة معيارية:</p>
 <p dir="ltr">Z = (X − μ) / σ</p>
@@ -109,8 +105,82 @@
 <details><summary>معامل ارتباط = 0.9، يعني إيه؟</summary><div class="ans">ارتباط طردي قوي جدًا بين المتغيرين، بس مش معناه إن واحد سبب التاني.</div></details>
 <details><summary>إيه فايدة تحويل القيمة لدرجة Z؟</summary><div class="ans">بيخليك تقارن قيم من توزيعات مختلفة، وبتحدد موقع القيمة بالنسبة للمتوسط بوحدات الانحراف المعياري.</div></details>
 <details><summary>إمتى الحدثين مستقلين؟</summary><div class="ans">لما احتمال حدوثهم مع بعض يساوي حاصل ضرب احتمالاتهم، أو احتمال أحدهما ما يتأثرش بحدوث التاني.</div></details>
-</div>
-<div class="lesson-next"><button type="button" class="btn btn-ghost" id="prevLesson">‹ الدرس السابق</button><button type="button" class="btn btn-primary" id="nextLesson">الدرس التالي ›</button></div><script>(function(){var hs=[].slice.call(document.querySelectorAll(".lesson-body h2"));if(hs.length<2)return;function cur(){var y=window.scrollY+140,idx=0;hs.forEach(function(h,i){if(h.offsetTop<=y)idx=i;});return idx;}document.getElementById("prevLesson").onclick=function(){var i=cur();if(i>0)hs[i-1].scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});};document.getElementById("nextLesson").onclick=function(){var i=cur();if(i<hs.length-1)hs[i+1].scrollIntoView({behavior:"smooth"});};})();</script>
+</div><p class="pg-foot"><span>٥</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info"><b id="pgNow">١</b> / <span id="pgAll">٥</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+<script>(function(){
+var root=document.getElementById('reader');
+if(!root)return;
+var pgs=[].slice.call(root.querySelectorAll('.pg'));
+if(pgs.length<2)return;
+document.documentElement.classList.add('js-paged');
+var links=[].slice.call(document.querySelectorAll('.ln-list a[data-i]'));
+var prev=document.getElementById('pgPrev'),next=document.getElementById('pgNext');
+var nowEl=document.getElementById('pgNow'),allEl=document.getElementById('pgAll');
+var prog=document.getElementById('lnProg');
+var head=document.querySelector('.site-header');
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).split('').map(function(d){return AR[+d]||d;}).join('');}
+function idxFromHash(){
+  var h=(location.hash||'').replace('#','');
+  if(!h)return 0;
+  for(var k=0;k<pgs.length;k++){
+    if(pgs[k].id===h||pgs[k].getAttribute('data-sec')===h)return k;
+  }
+  return 0;
+}
+function readerTop(){
+  var r=root.getBoundingClientRect();
+  var hh=head?head.getBoundingClientRect().height:0;
+  var navEl=document.querySelector('.lesson-nav');
+  if(navEl&&navEl.getBoundingClientRect().top<hh+4){hh+=navEl.getBoundingClientRect().height;}
+  return Math.max(0,Math.round(r.top+window.scrollY-hh-12));
+}
+var idx=0;
+function render(push){
+  pgs.forEach(function(p,k){p.classList.toggle('is-on',k===idx);});
+  if(prev)prev.disabled=(idx===0);
+  if(next)next.disabled=(idx===pgs.length-1);
+  if(nowEl)nowEl.textContent=ar(idx+1);
+  if(allEl)allEl.textContent=ar(pgs.length);
+  if(prog)prog.textContent='صفحة '+ar(idx+1)+' من '+ar(pgs.length);
+  var sec=pgs[idx].getAttribute('data-sec');
+  links.forEach(function(a){
+    var on=a.getAttribute('data-sec')===sec;
+    a.classList.toggle('is-current',on);
+    if(on&&a.parentNode&&a.parentNode.scrollIntoView&&window.matchMedia('(max-width:900px)').matches){
+      a.parentNode.scrollIntoView({block:'nearest',inline:'center'});
+    }
+  });
+  if(push){try{history.pushState({i:idx},'','#'+sec);}catch(e){location.hash=sec;}}
+}
+function go(n){
+  var t=Math.max(0,Math.min(pgs.length-1,n));
+  var moved=(t!==idx);
+  idx=t;
+  render(true);
+  if(moved)window.scrollTo(0,readerTop());
+}
+if(prev)prev.addEventListener('click',function(){go(idx-1);});
+if(next)next.addEventListener('click',function(){go(idx+1);});
+links.forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    go(parseInt(a.getAttribute('data-i'),10)||0);
+  });
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target||{};
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''))return;
+  if(e.key==='ArrowLeft'){go(idx+1);}
+  else if(e.key==='ArrowRight'){go(idx-1);}
+});
+window.addEventListener('popstate',function(){
+  idx=idxFromHash();render(false);window.scrollTo(0,readerTop());
+});
+idx=idxFromHash();
+render(false);
+if(idx>0)window.scrollTo(0,readerTop());
+})();</script>
+
 </div></div>
     </article>
     <div class="pager">
@@ -133,7 +203,7 @@
       <a href="index.html">الرئيسية</a>
       <a href="index.html#grades">الصفوف</a>
       <a href="plan.html">نظّم يومك</a>
-      <a href="dev.html">المطور</a>
+      <a href="dev/">عن الموقع</a>
     </div>
   </div>
 </footer>

@@ -432,3 +432,130 @@ table a:hover{text-decoration:underline}
 
 /* منع خروج الأكواد والأبيات عن عرض الشاشة */
 .example pre{overflow-x:auto;max-width:100%;margin:0}
+
+/* ==========================================================================
+   قارئ الدروس — صفحة صفحة زي كتاب الوزارة (٢٩ ديسمبر ٢٠٢٦)
+   ========================================================================== */
+.article-reader{background:transparent;border:0;box-shadow:none;padding:0}
+.article-reader h2{border-top:0;padding-top:0}
+
+.lesson-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.lesson-body{min-width:0;max-width:790px}
+.reader{min-width:0}
+
+/* الصفحة */
+.pg{
+  background:#fff;border:1px solid #E6EAF2;border-radius:20px;max-width:100%;overflow-wrap:break-word;
+  padding:22px 18px 14px;margin:0 0 14px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 16px 34px -28px rgba(16,24,40,.45);
+  scroll-margin-top:84px;
+}
+@media(min-width:768px){.pg{padding:34px 40px 22px}}
+.js-paged .pg{display:none}
+.js-paged .pg.is-on{display:block}
+
+.pg h2{
+  display:flex;align-items:center;gap:11px;margin:0 0 16px;padding:0;border:0;
+  font-size:clamp(19px,4.6vw,23px);font-weight:800;line-height:1.45;
+}
+.pg h2 .n{
+  flex:0 0 34px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#1D4ED8,#0EA5E9);color:#fff;font-size:15px;font-weight:800;
+  box-shadow:0 8px 18px -12px rgba(29,78,216,.9);
+}
+.pg h3{font-size:18px;font-weight:800;margin:24px 0 8px;padding-inline-start:11px;border-inline-start:4px solid #BFDBFE;border-radius:2px}
+.pg h4{font-size:16px;font-weight:800;margin:18px 0 6px;color:#1E3A8A}
+.pg p{font-size:17px;line-height:2.05;color:#1F2937;margin:0 0 14px}
+.pg ul,.pg ol{font-size:16.5px;line-height:2;margin:0 0 16px;padding-inline-start:22px;color:#1F2937}
+.pg li{margin-bottom:9px}
+.pg > *:last-child{margin-bottom:0}
+@media(max-width:600px){
+  .pg{padding:18px 15px 12px;border-radius:16px}
+  .pg p{font-size:16.5px;line-height:2}
+  .pg ul,.pg ol{font-size:16px;line-height:1.95}
+  .pg h3{font-size:17px}
+}
+
+/* أول سطر: مصدر المحتوى */
+.src-line{
+  display:inline-flex;align-items:center;gap:7px;margin:0 0 16px!important;
+  font-size:12px!important;font-weight:700;color:#1D4ED8!important;
+  background:#EEF4FF;border:1px solid #DBEAFE;border-radius:999px;padding:5px 12px;
+  line-height:1.6!important;
+}
+
+/* تكملة الدرس + رقم الصفحة */
+.pg-cont{margin:0 0 14px!important;font-size:12.5px!important;font-weight:700;color:#64748B!important;line-height:1.7!important}
+.pg-cont b{color:#1D4ED8}
+.pg-foot{display:flex;justify-content:center;margin:18px 0 0!important}
+.pg-foot span{font-size:12px;font-weight:800;color:#94A3B8;border:1px solid #E6EAF2;border-radius:999px;padding:2px 14px;line-height:1.8}
+
+/* أزرار التنقل بين الصفحات */
+.reader-nav{
+  position:sticky;bottom:8px;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+  border:1px solid #E2E8F0;border-radius:16px;padding:8px;margin:4px 0 0;
+  box-shadow:0 18px 34px -26px rgba(15,23,42,.6);
+}
+.rn-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  padding:10px 18px;border-radius:12px;border:1px solid #E2E8F0;background:#F8FAFF;
+  color:#0F172A;font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.rn-btn:active{transform:scale(.98)}
+.rn-btn:disabled{opacity:.38;cursor:default;box-shadow:none}
+.rn-next{background:linear-gradient(135deg,#1D4ED8,#0EA5E9);color:#fff;border-color:transparent;box-shadow:0 12px 24px -16px rgba(29,78,216,.95)}
+.rn-info{font-size:13px;font-weight:800;color:#334155;white-space:nowrap}
+.rn-info b{color:#1D4ED8}
+@media(max-width:600px){
+  .reader-nav{padding:7px;bottom:6px}
+  .rn-btn{min-height:48px;padding:10px 15px;font-size:14.5px}
+  .rn-info{font-size:12.5px}
+}
+
+/* قايمة الدروس */
+.lesson-nav{position:sticky;top:88px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px 12px 12px;max-height:calc(100vh - 120px);overflow:auto}
+.lesson-nav strong{display:block;font-size:12.5px;color:#64748B;margin-bottom:10px;font-weight:800}
+.lesson-nav .ln-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lesson-nav .ln-list a{
+  display:flex;align-items:flex-start;gap:8px;padding:8px 9px;border-radius:11px;
+  font-size:13px;line-height:1.6;color:#334155;text-decoration:none;font-weight:600;
+}
+.lesson-nav .ln-list a:hover{background:#F5F8FF;color:#1D4ED8}
+.lesson-nav .ln-list a.is-current{background:#EEF4FF;color:#1D4ED8;font-weight:800}
+.ln-n{
+  flex:0 0 22px;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  background:#F1F5F9;color:#64748B;font-size:11.5px;font-weight:800;margin-top:1px;
+}
+.lesson-nav .ln-list a.is-current .ln-n{background:#1D4ED8;color:#fff}
+.ln-prog{margin-top:12px;font-size:12px;font-weight:700;color:#64748B;background:#F8FAFF;border:1px solid #E8EEF9;border-radius:10px;padding:6px 10px;text-align:center}
+.lesson-top{display:inline-block;margin-top:10px;font-size:12px;color:#64748B;text-decoration:none}
+
+/* الموبايل: قايمة الدروس شريط أفقي ثابت تحت الهيدر */
+@media(max-width:900px){
+  .lesson-wrap{grid-template-columns:minmax(0,1fr);gap:12px}
+  .lesson-nav{
+    position:sticky;top:66px;z-index:45;order:-1;max-height:none;overflow:visible;
+    padding:7px 8px;border-radius:14px;
+    box-shadow:0 12px 26px -22px rgba(15,23,42,.6);
+  }
+  .lesson-nav strong,.lesson-nav .lesson-top,.ln-prog{display:none}
+  .lesson-nav .ln-list{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:0 0 1px}
+  .lesson-nav .ln-list::-webkit-scrollbar{display:none}
+  .lesson-nav .ln-list li{flex:0 0 auto}
+  .lesson-nav .ln-list a{padding:6px 11px;border-radius:999px;background:#F1F5F9;white-space:nowrap;font-size:12px;gap:6px;align-items:center}
+  .lesson-nav .ln-list a.is-current{background:#1D4ED8;color:#fff}
+  .lesson-nav .ln-list a.is-current .ln-n{background:rgba(255,255,255,.22);color:#fff}
+  .ln-n{width:19px;height:19px;font-size:10.5px;flex-basis:19px}
+}
+
+/* قراءة أريح في صفحات المحتوى التانية */
+.article > p,.article > ul,.article > ol{font-size:16.5px;line-height:2}
+.article table{font-size:13.5px}
+.article th,.article td{padding:9px 11px}
+.note{border-inline-start-width:4px}
+
+/* منع أي عنصر عريض (جدول/كود) من تكبير عمود القراءة على الموبايل */
+.pg img,.pg table,.pg pre,.pg .code{max-width:100%}
+.pg .table-scroll{max-width:100%}

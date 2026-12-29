@@ -26,7 +26,7 @@
       <a href="index.html#grades">الصفوف</a>
       <a href="index.html#ready">اللي متاح</a>
       <a href="plan.html">نظّم يومك</a>
-      <a href="dev.html">المطور</a>
+      <a href="dev/">عن الموقع</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -45,13 +45,13 @@
 </div>
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <article class="article" id="top">
-<div class="lesson-wrap"><aside class="lesson-nav"><strong>دروس المادة</strong><ol><li><a href="#sec-1">الوحدة الأولى: أساسيات تصميم مواقع الويب</a></li><li><a href="#sec-2">الوحدة الثانية: متطلبات ومراحل إنتاج المشروع</a></li><li><a href="#sec-3">الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</a></li></ol><a class="lesson-top" href="#top">↑ أول الصفحة</a></aside><div class="lesson-body">
-<p class="src-line">المصدر: كتاب الوزارة — تكنولوجيا المعلومات والاتصالات (ICT)، الصف الثاني الثانوي، الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧.</p>
+    <article class="article article-reader" id="top">
+<div class="lesson-wrap"><aside class="lesson-nav"><strong>دروس المادة</strong><ol class="ln-list"><li><a href="#sec-1" data-i="0" data-sec="sec-1"><span class="ln-n">١</span>الوحدة الأولى: أساسيات تصميم مواقع الويب</a></li><li><a href="#sec-2" data-i="2" data-sec="sec-2"><span class="ln-n">٢</span>الوحدة الثانية: متطلبات ومراحل إنتاج المشروع</a></li><li><a href="#sec-3" data-i="4" data-sec="sec-3"><span class="ln-n">٣</span>الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</a></li></ol><div class="ln-prog" id="lnProg">صفحة ١ من ٨</div><a class="lesson-top" href="#top">↑ أول الصفحة</a></aside><div class="lesson-body">
+<div id="reader" class="reader"><section class="pg" id="pg-1" data-i="0" data-sec="sec-1" data-lesson="1"><p class="src-line">المصدر: كتاب الوزارة — تكنولوجيا المعلومات والاتصالات (ICT)، الصف الثاني الثانوي، الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧.</p>
 
 <p>الكتاب تلات وحدات وسبع موضوعات، وكلهم بيدوروا حول مشروع واحد: موقع <b>قاموس مصطلحات الكمبيوتر المصور</b> بلغة <span class="en">PHP</span> وقاعدة بيانات <span class="en">MySQL</span>. يعني هتتعلم تصميم موقع وقاعدة بيانات وبرمجة صفحة إدخال، كله على مشروع حقيقي.</p>
+<h2 id="sec-1"><span class="n">١</span>الوحدة الأولى: أساسيات تصميم مواقع الويب</h2>
 
-<h2 id="sec-1"><span class="n">١</span> الوحدة الأولى: أساسيات تصميم مواقع الويب</h2>
 
 <h3>الموضوع الأول: مدخل معرفي للمشروع</h3>
 <p>قبل ما تبدأ أي مشروع ويب، لازم تعرف نوع البرمجيات اللي هتشتغل بيها ونوع الموقع اللي هتعمله.</p>
@@ -68,7 +68,8 @@
 <tr><td>مناسب للصفحات التعريفية البسيطة</td><td>مناسب للقاموس والبحث والإضافة والحذف والتعديل</td></tr>
 </tbody>
 </table></div>
-<p>وعشان الموقع الديناميكي يشتغل، لازم <b>سيرفر</b> (<span class="en">Server</span>) يكون مثبت عليه حزمة تطبيقات الويب اللي بتجمع خادم الويب ولغة البرمجة وقاعدة البيانات في حزمة واحدة، وأشهرها <span class="en">XAMPP</span>.</p>
+<p>وعشان الموقع الديناميكي يشتغل، لازم <b>سيرفر</b> (<span class="en">Server</span>) يكون مثبت عليه حزمة تطبيقات الويب اللي بتجمع خادم الويب ولغة البرمجة وقاعدة البيانات في حزمة واحدة، وأشهرها <span class="en">XAMPP</span>.</p><p class="pg-foot"><span>١</span></p></section><section class="pg" id="pg-2" data-i="1" data-sec="sec-1" data-lesson="1"><p class="pg-cont">تكملة درس: <b>الوحدة الأولى: أساسيات تصميم مواقع الويب</b></p>
+
 
 <h3>الموضوع الثاني: تخطيط مشروع موقع قاموس مصطلحات الكمبيوتر المصور</h3>
 <p><b>هدف المشروع:</b> عمل موقع على الإنترنت يكون قاموس لمصطلحات الكمبيوتر، بيعرض المصطلح بالعربي والإنجليزي ومعاه صورة توضيحية ووصف للمصطلح، ويسمح بالإضافة والبحث والحذف والتعديل.</p>
@@ -83,9 +84,8 @@
 <li>عمل صفحة لحذف مصطلح.</li>
 <li>عمل صفحة لتعديل مصطلح.</li>
 <li>عمل صفحة مساعدة (<span class="en">Help</span>) بتشرح استخدام الموقع.</li>
-</ol>
+</ol><p class="pg-foot"><span>٢</span></p></section><section class="pg" id="pg-3" data-i="2" data-sec="sec-2" data-lesson="2"><h2 id="sec-2"><span class="n">٢</span>الوحدة الثانية: متطلبات ومراحل إنتاج المشروع</h2>
 
-<h2 id="sec-2"><span class="n">٢</span> الوحدة الثانية: متطلبات ومراحل إنتاج المشروع</h2>
 
 <h3>الموضوع الأول: تصميم صفحات الموقع</h3>
 <p>تصميم الصفحات هو <b>المرحلة الأولى</b> في إنتاج المشروع، وقبل ما تكتب أي كود لازم تحدد كل صفحة: اسمها، وغرضها، ومحتواها.</p>
@@ -102,7 +102,8 @@
 <tr><td><span class="en">Search_Term.php</span></td><td>البحث عن مصطلح</td></tr>
 <tr><td><span class="en">Help.php</span></td><td>صفحة المساعدة وشرح استخدام الموقع</td></tr>
 </tbody>
-</table></div>
+</table></div><p class="pg-foot"><span>٣</span></p></section><section class="pg" id="pg-4" data-i="3" data-sec="sec-2" data-lesson="2"><p class="pg-cont">تكملة درس: <b>الوحدة الثانية: متطلبات ومراحل إنتاج المشروع</b></p>
+
 
 <h3>الموضوع الثاني: إنشاء قاعدة البيانات</h3>
 <p><b>قاعدة البيانات <span class="en">Database</span>:</b> مجموعة من البيانات المنظمة والمترابطة المتخزنة إلكترونيًا، وبتقدر تسترجعها وتعدلها بسهولة.</p>
@@ -123,9 +124,8 @@
 <tr><td><span class="en">Field Size</span></td><td>حجم الحقل: عدد صحيح <span class="en">Integer</span> أو عشري <span class="en">Decimal</span> في الحقول الرقمية، وطول النص في الحقول النصية</td></tr>
 </tbody>
 </table></div>
-<p><b>الجدول المسطح <span class="en">Flat Table</span>:</b> جدول واحد بيحتوي كل البيانات، وبيتكرر فيه نفس المعلومات كتير. <b>قاعدة البيانات العلائقية</b> بتقسم البيانات على جداول مترابطة، فبتقلل التكرار والأخطاء وبتسهل التعديل.</p>
+<p><b>الجدول المسطح <span class="en">Flat Table</span>:</b> جدول واحد بيحتوي كل البيانات، وبيتكرر فيه نفس المعلومات كتير. <b>قاعدة البيانات العلائقية</b> بتقسم البيانات على جداول مترابطة، فبتقلل التكرار والأخطاء وبتسهل التعديل.</p><p class="pg-foot"><span>٤</span></p></section><section class="pg" id="pg-5" data-i="4" data-sec="sec-3" data-lesson="3"><h2 id="sec-3"><span class="n">٣</span>الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</h2>
 
-<h2 id="sec-3"><span class="n">٣</span> الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</h2>
 
 <h3>الموضوع الأول: لغة PHP و HTML وتطبيقات تصميم مواقع الويب</h3>
 <p><b>مجموعة المشروع:</b> مجلد المشروع بيتحط جوه مجلد السيرفر، ولو شغال على <span class="en">XAMPP</span> بيكون مساره:</p>
@@ -151,7 +151,8 @@
     محتوى الصفحة الظاهر للمستخدم
   &lt;/body&gt;
 &lt;/html&gt;</div>
-<p><b>PHP:</b> لغة برمجة بتشتغل على السيرفر، وبتتعرض صفحتها للمستخدم بعد التنفيذ، وعشان كده بنستخدمها مع قاعدة البيانات في الإضافة والبحث والحذف والتعديل.</p>
+<p><b>PHP:</b> لغة برمجة بتشتغل على السيرفر، وبتتعرض صفحتها للمستخدم بعد التنفيذ، وعشان كده بنستخدمها مع قاعدة البيانات في الإضافة والبحث والحذف والتعديل.</p><p class="pg-foot"><span>٥</span></p></section><section class="pg" id="pg-6" data-i="5" data-sec="sec-3" data-lesson="3"><p class="pg-cont">تكملة درس: <b>الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</b></p>
+
 
 <h3>الموضوع الثاني: المعاملات والجمل الشرطية في لغة PHP</h3>
 <p><b>المعاملات الحسابية:</b></p>
@@ -184,7 +185,8 @@
 <div class="code">Age &lt; 6
 Degree &gt; 50
 Name == "Administrator"</div>
-<div class="note note-tip"><b>خد بالك:</b> <span class="en">==</span> للمقارنة بين قيمتين، و<span class="en">=</span> للإسناد. لو كتبت <span class="en">=</span> جوه شرط، الكود مش هيعمل اللي إنت عايزه.</div>
+<div class="note note-tip"><b>خد بالك:</b> <span class="en">==</span> للمقارنة بين قيمتين، و<span class="en">=</span> للإسناد. لو كتبت <span class="en">=</span> جوه شرط، الكود مش هيعمل اللي إنت عايزه.</div><p class="pg-foot"><span>٦</span></p></section><section class="pg" id="pg-7" data-i="6" data-sec="sec-3" data-lesson="3"><p class="pg-cont">تكملة درس: <b>الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</b></p>
+
 
 <h3>الموضوع الثالث: صفحة إدخال مصطلح Add_Term.php</h3>
 <p>بنصمم واجهة الصفحة الأول في برنامج <span class="en">Expression Web</span>، ومن صندوق الأدوات (<span class="en">Toolbox</span>) بنسحب عنصر <span class="en">div</span> للتصميم، وعنصر <span class="en">Form</span> (نموذج) اللي بيحتوي الحقول والزر.</p>
@@ -213,7 +215,8 @@ Name == "Administrator"</div>
 <tr><td>زر الإرسال</td><td><span class="en">Submit</span> مكتوب عليه «إضافة»</td></tr>
 </tbody>
 </table></div>
-<div class="note note-teacher"><b>سؤال متكرر:</b> ليه بنستخدم <span class="en">POST</span> مش <span class="en">GET</span> في صفحة الإضافة؟ لأن البيانات كبيرة وفيها صورة، و<span class="en">GET</span> حجمه محدود وبيظهر البيانات في العنوان.</div>
+<div class="note note-teacher"><b>سؤال متكرر:</b> ليه بنستخدم <span class="en">POST</span> مش <span class="en">GET</span> في صفحة الإضافة؟ لأن البيانات كبيرة وفيها صورة، و<span class="en">GET</span> حجمه محدود وبيظهر البيانات في العنوان.</div><p class="pg-foot"><span>٧</span></p></section><section class="pg" id="pg-8" data-i="7" data-sec="sec-3" data-lesson="3"><p class="pg-cont">تكملة درس: <b>الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</b></p>
+
 
 <div class="quick">
 <b>خلاصة المادة</b>
@@ -232,8 +235,82 @@ Name == "Administrator"</div>
 <details><summary>س٣: إيه وظيفة ملف Connection.php؟</summary><div class="ans">إنه بيعمل الاتصال بقاعدة البيانات، وبيتضاف في كل صفحة محتاجة تتعامل مع القاعدة.</div></details>
 <details><summary>س٤: اكتب شرط في PHP يتحقق لو الدرجة أكبر من ٥٠.</summary><div class="ans">If (Degree &gt; 50) { ... }</div></details>
 <details><summary>س٥: ليه بنستخدم enctype="multipart/form-data" في صفحة إضافة مصطلح؟</summary><div class="ans">عشان الفورم بيرفع صورة مع البيانات، والنوع ده بيسمح بإرسال الملفات مع باقي الحقول.</div></details>
-</div>
-<div class="lesson-next"><button type="button" class="btn btn-ghost" id="prevLesson">‹ الدرس السابق</button><button type="button" class="btn btn-primary" id="nextLesson">الدرس التالي ›</button></div><script>(function(){var hs=[].slice.call(document.querySelectorAll(".lesson-body h2"));if(hs.length<2)return;function cur(){var y=window.scrollY+140,idx=0;hs.forEach(function(h,i){if(h.offsetTop<=y)idx=i;});return idx;}document.getElementById("prevLesson").onclick=function(){var i=cur();if(i>0)hs[i-1].scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});};document.getElementById("nextLesson").onclick=function(){var i=cur();if(i<hs.length-1)hs[i+1].scrollIntoView({behavior:"smooth"});};})();</script>
+</div><p class="pg-foot"><span>٨</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info"><b id="pgNow">١</b> / <span id="pgAll">٨</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+<script>(function(){
+var root=document.getElementById('reader');
+if(!root)return;
+var pgs=[].slice.call(root.querySelectorAll('.pg'));
+if(pgs.length<2)return;
+document.documentElement.classList.add('js-paged');
+var links=[].slice.call(document.querySelectorAll('.ln-list a[data-i]'));
+var prev=document.getElementById('pgPrev'),next=document.getElementById('pgNext');
+var nowEl=document.getElementById('pgNow'),allEl=document.getElementById('pgAll');
+var prog=document.getElementById('lnProg');
+var head=document.querySelector('.site-header');
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n).split('').map(function(d){return AR[+d]||d;}).join('');}
+function idxFromHash(){
+  var h=(location.hash||'').replace('#','');
+  if(!h)return 0;
+  for(var k=0;k<pgs.length;k++){
+    if(pgs[k].id===h||pgs[k].getAttribute('data-sec')===h)return k;
+  }
+  return 0;
+}
+function readerTop(){
+  var r=root.getBoundingClientRect();
+  var hh=head?head.getBoundingClientRect().height:0;
+  var navEl=document.querySelector('.lesson-nav');
+  if(navEl&&navEl.getBoundingClientRect().top<hh+4){hh+=navEl.getBoundingClientRect().height;}
+  return Math.max(0,Math.round(r.top+window.scrollY-hh-12));
+}
+var idx=0;
+function render(push){
+  pgs.forEach(function(p,k){p.classList.toggle('is-on',k===idx);});
+  if(prev)prev.disabled=(idx===0);
+  if(next)next.disabled=(idx===pgs.length-1);
+  if(nowEl)nowEl.textContent=ar(idx+1);
+  if(allEl)allEl.textContent=ar(pgs.length);
+  if(prog)prog.textContent='صفحة '+ar(idx+1)+' من '+ar(pgs.length);
+  var sec=pgs[idx].getAttribute('data-sec');
+  links.forEach(function(a){
+    var on=a.getAttribute('data-sec')===sec;
+    a.classList.toggle('is-current',on);
+    if(on&&a.parentNode&&a.parentNode.scrollIntoView&&window.matchMedia('(max-width:900px)').matches){
+      a.parentNode.scrollIntoView({block:'nearest',inline:'center'});
+    }
+  });
+  if(push){try{history.pushState({i:idx},'','#'+sec);}catch(e){location.hash=sec;}}
+}
+function go(n){
+  var t=Math.max(0,Math.min(pgs.length-1,n));
+  var moved=(t!==idx);
+  idx=t;
+  render(true);
+  if(moved)window.scrollTo(0,readerTop());
+}
+if(prev)prev.addEventListener('click',function(){go(idx-1);});
+if(next)next.addEventListener('click',function(){go(idx+1);});
+links.forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    go(parseInt(a.getAttribute('data-i'),10)||0);
+  });
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target||{};
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''))return;
+  if(e.key==='ArrowLeft'){go(idx+1);}
+  else if(e.key==='ArrowRight'){go(idx-1);}
+});
+window.addEventListener('popstate',function(){
+  idx=idxFromHash();render(false);window.scrollTo(0,readerTop());
+});
+idx=idxFromHash();
+render(false);
+if(idx>0)window.scrollTo(0,readerTop());
+})();</script>
+
 </div></div>
     </article>
     <div class="pager">
@@ -256,7 +333,7 @@ Name == "Administrator"</div>
       <a href="index.html">الرئيسية</a>
       <a href="index.html#grades">الصفوف</a>
       <a href="plan.html">نظّم يومك</a>
-      <a href="dev.html">المطور</a>
+      <a href="dev/">عن الموقع</a>
     </div>
   </div>
 </footer>

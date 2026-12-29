@@ -1020,3 +1020,7 @@ td{border-color:#DCE4F3}
 /* عنوان صفحة المادة: خط Cairo بيمدّ فوق وتحت الصندوق، فبنوسّع السطر عشان ما يتقطعش */
 .page-head h1{line-height:1.78;padding-bottom:5px}
 @media(max-width:900px){.page-head h1{line-height:1.72;padding-bottom:4px}}
+
+/* تدريب سريع جوه الدرس بعد الجزء اللي بيخصه */
+.q-inline{margin:14px 0 6px;padding:10px 12px;border:1px dashed #C9D8F5;border-radius:12px;background:#F7FAFF}
+.q-inline>details{margin:6px 0}

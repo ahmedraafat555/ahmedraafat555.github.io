@@ -1016,3 +1016,7 @@ td{border-color:#DCE4F3}
   .page-head{padding-top:10px}
   .page-head h1{margin-top:0}
 }
+
+/* عنوان صفحة المادة: خط Cairo بيمدّ فوق وتحت الصندوق، فبنوسّع السطر عشان ما يتقطعش */
+.page-head h1{line-height:1.78;padding-bottom:5px}
+@media(max-width:900px){.page-head h1{line-height:1.72;padding-bottom:4px}}

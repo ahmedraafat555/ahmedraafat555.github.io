@@ -853,3 +853,10 @@ td{border-color:#DCE4F3}
 @media(max-width:420px){
   .pg h2{padding:8px 10px;border-radius:11px}
 }
+
+/* ===== شريط الدروس: عنوان الدرس الطويل يتقصّر بنقط بدل ما يتقطع ===== */
+@media(max-width:900px){
+  .lesson-nav .ln-list a{max-width:min(80vw,340px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex}
+  .lesson-nav .ln-list a .ln-n{flex:0 0 18px}
+  .ln-now{max-width:100%}
+}

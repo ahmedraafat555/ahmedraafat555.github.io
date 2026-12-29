@@ -1024,3 +1024,8 @@ td{border-color:#DCE4F3}
 /* تدريب سريع جوه الدرس بعد الجزء اللي بيخصه */
 .q-inline{margin:14px 0 6px;padding:10px 12px;border:1px dashed #C9D8F5;border-radius:12px;background:#F7FAFF}
 .q-inline>details{margin:6px 0}
+
+/* عدّاد الصفحات: أرقام لاتينية واضحة عشان «٥» ما تتقريش «٠» في خط Cairo */
+.rn-info b,.rn-info span{font-variant-numeric:tabular-nums;font-weight:800}
+.rn-info{font-size:13.5px}
+@media(max-width:420px){.rn-info{font-size:13px}}

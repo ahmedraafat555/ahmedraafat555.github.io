@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261231g">
-<link rel="stylesheet" href="assets/css/style.css?v=20261231g">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261231h">
+<link rel="stylesheet" href="assets/css/style.css?v=20261231h">
 </head>
 <body>
 
@@ -143,7 +143,7 @@
 <details><summary>حكم صلاة الجماعة، وأقل عدد بتنعقد بيه؟</summary><div class="ans">سنة مؤكدة في حق كل مسلم ما يمنعهوش عذر، وأقل عدد فيها اثنان: إمام ومعه واحد.</div></details>
 <details><summary>مين دليل الهجرة؟</summary><div class="ans">عبد الله بن أريقط، وأبو بكر الصديق كان رفيقه في الغار.</div></details>
 <details><summary>إيه أهم دروس التخطيط للهجرة؟</summary><div class="ans">الأخذ بالأسباب مع التوكل، وحفظ الأمانات، وحسن اختيار الرفيق.</div></details>
-</div><button type="button" class="ln-finish" id="finish-13">إنهاء الدرس ← رجوع لدروس الوحدة</button></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info">صفحة <b id="pgNow">١</b> من <span id="pgAll">١٦</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+</div><button type="button" class="ln-finish" id="finish-13">إنهاء الدرس ← رجوع لدروس الوحدة</button></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info">صفحة <b id="pgNow">1</b> من <span id="pgAll">١٦</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
 <script>(function(){
 var root=document.getElementById('reader');
 if(!root)return;
@@ -182,17 +182,18 @@ function lessonSpan(i){
   var L=pgs[i].getAttribute('data-lesson'),s=i,e=i;
   while(s>0&&pgs[s-1].getAttribute('data-lesson')===L)s--;
   while(e<pgs.length-1&&pgs[e+1].getAttribute('data-lesson')===L)e++;
-  return [i-s+1,e-s+1];
+  return [i-s+1,e-s+1,s,e];
 }
 var idx=0;
 function render(push){
   pgs.forEach(function(p,k){p.classList.toggle('is-on',k===idx);});
-  if(prev)prev.disabled=(idx===0);
-  if(next)next.disabled=(idx===pgs.length-1);
+  var sp=lessonSpan(idx);
+  if(prev)prev.disabled=(idx===sp[2]);
+  if(next)next.disabled=(idx===sp[3]);
   var span=lessonSpan(idx);
-  if(nowEl)nowEl.textContent=ar(span[0]);
-  if(allEl)allEl.textContent=ar(span[1]);
-  if(prog)prog.textContent='صفحة '+ar(span[0])+' من '+ar(span[1])+' في الدرس';
+  if(nowEl)nowEl.textContent=String(span[0]);
+  if(allEl)allEl.textContent=String(span[1]);
+  if(prog)prog.textContent='صفحة '+span[0]+' من '+span[1]+' في الدرس';
   var cur=pgs[idx];
   var u=cur.getAttribute('data-unit'),ut=cur.getAttribute('data-utitle')||'';
   var L=cur.getAttribute('data-lesson');

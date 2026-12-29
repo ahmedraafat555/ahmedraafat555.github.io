@@ -429,3 +429,6 @@ table a:hover{text-decoration:underline}
 
 /* عزل النصوص اللاتينية جوه الجملة العربية */
 [dir="ltr"], .ltr { unicode-bidi: isolate; }
+
+/* منع خروج الأكواد والأبيات عن عرض الشاشة */
+.example pre{overflow-x:auto;max-width:100%;margin:0}

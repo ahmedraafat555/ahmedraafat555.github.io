@@ -1000,12 +1000,12 @@ td{border-color:#DCE4F3}
 /* مفيش عدّاد تاني جوه الكارت — العدّاد الوحيد هو شريط القراءة */
 .pg-foot{display:none!important}
 /* مساحة تحت القراءة بقدر ارتفاع شريط التنقل: مفيش حاجة بتتغطى */
-.article-reader{padding-bottom:calc(var(--reader-h) + 26px)}
+.article-reader{padding-bottom:calc(var(--reader-h) + 8px)}
 .reader-nav{padding:8px 10px;margin-top:14px}
 .rn-next{margin-inline-start:2px}
 @media(max-width:600px){
   :root{--reader-h:72px}
-  .article-reader{padding-bottom:calc(var(--reader-h) + 20px)}
+  .article-reader{padding-bottom:calc(var(--reader-h) + 6px)}
   .reader-nav{padding:8px 9px;margin-top:14px}
   .rn-btn{padding-inline:13px}
 }

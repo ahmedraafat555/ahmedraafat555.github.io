@@ -860,3 +860,9 @@ td{border-color:#DCE4F3}
   .lesson-nav .ln-list a .ln-n{flex:0 0 18px}
   .ln-now{max-width:100%}
 }
+
+/* ===== الهبوط على أول صفحة الدرس: تفضل تحت الهيدر وشريط الدروس ===== */
+@media(max-width:900px){
+  .pg{scroll-margin-top:calc(var(--header-h) + 76px)}
+  .lesson-nav{background:#fff;box-shadow:0 10px 20px -20px rgba(11,18,32,.85),0 1px 0 #E7EEFB}
+}

@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261229f">
-<link rel="stylesheet" href="assets/css/style.css?v=20261229f">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230a">
 </head>
 <body>
 
@@ -222,8 +222,8 @@ function readerTop(){
   var r=root.getBoundingClientRect();
   var hh=head?head.getBoundingClientRect().height:0;
   var navEl=document.querySelector('.lesson-nav');
-  if(navEl&&navEl.getBoundingClientRect().top<hh+4){hh+=navEl.getBoundingClientRect().height;}
-  return Math.max(0,Math.round(r.top+window.scrollY-hh-12));
+  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+12;}
+  return Math.max(0,Math.round(r.top+window.scrollY-hh-8));
 }
 function lessonSpan(i){
   var L=pgs[i].getAttribute('data-lesson'),s=i,e=i;

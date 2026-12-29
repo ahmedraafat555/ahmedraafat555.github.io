@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261230a">
-<link rel="stylesheet" href="assets/css/style.css?v=20261230a">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230b">
 </head>
 <body>
 
@@ -304,7 +304,11 @@ window.addEventListener('popstate',function(){
 });
 idx=idxFromHash();
 render(false);
-if(idx>0)window.scrollTo(0,readerTop());
+if(location.hash){
+  window.scrollTo(0,readerTop());
+  window.addEventListener('load',function(){window.scrollTo(0,readerTop());});
+  setTimeout(function(){window.scrollTo(0,readerTop());},120);
+}
 })();</script>
 
 

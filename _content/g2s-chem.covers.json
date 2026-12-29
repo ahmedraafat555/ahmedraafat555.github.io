@@ -13,5 +13,15 @@
   "src": "assets/img/lessons/bohr-model.png",
   "alt": "نموذج بور لذرة الهيدروجين: مستويات الطاقة",
   "credit": "نموذج بور — ويكيميديا كومنز، رخصة CC BY-SA 3.0"
+ },
+ "أعداد الكم الأربعة": {
+  "src": "assets/img/lessons/electron-orbitals.png",
+  "alt": "أشكال الأوربيتالات الإلكترونية",
+  "credit": "أشكال الأوربيتالات — ويكيميديا كومنز، ملكية عامة (Public domain)"
+ },
+ "التوزيع الإلكتروني": {
+  "src": "assets/img/lessons/electron-orbitals.png",
+  "alt": "أشكال الأوربيتالات الإلكترونية",
+  "credit": "أشكال الأوربيتالات — ويكيميديا كومنز، ملكية عامة (Public domain)"
  }
 }

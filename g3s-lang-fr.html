@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261230c">
-<link rel="stylesheet" href="assets/css/style.css?v=20261230c">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230d">
 </head>
 <body>
 
@@ -147,7 +147,7 @@ Relatifs: le livre qui est sur la table / le film que j'ai vu / la raison dont j
 <details><summary>٤) إيه الفرق بين y وen؟</summary><div class="ans">y بيعوّض مكان أو شيء مسبوق بـ à (Je vais à Paris → J'y vais)، وen بيعوّض شيء مسبوق بـ de أو كمية (J'ai besoin d'aide → J'en ai besoin).</div></details>
 <details><summary>٥) صحّح: C'est lui que a raison.</summary><div class="ans">C'est lui qui a raison. (qui = فاعل، que = مفعول به)</div></details>
 <details><summary>٦) مين بطل رواية Le Comte de Monte-Cristo وإيه حكايته؟</summary><div class="ans">Edmond Dantès، بحّار اتسجن ظلم في قلعة If، هرب ولقى كنز وبقى الكونت Monte-Cristo وانتقم من اللي ظلموه.</div></details>
-</div><p class="pg-foot"><span>صفحة ١٥ من ٧</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info"><b id="pgNow">١</b> / <span id="pgAll">٧</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+</div><p class="pg-foot"><span>صفحة ١٥ من ٧</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info">صفحة <b id="pgNow">١</b> من <span id="pgAll">٧</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
 <script>(function(){
 var root=document.getElementById('reader');
 if(!root)return;
@@ -175,7 +175,7 @@ function readerTop(){
   var r=root.getBoundingClientRect();
   var hh=head?head.getBoundingClientRect().height:0;
   var navEl=document.querySelector('.lesson-nav');
-  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+12;}
+  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+22;}
   return Math.max(0,Math.round(r.top+window.scrollY-hh-8));
 }
 function lessonSpan(i){

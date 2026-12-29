@@ -919,3 +919,8 @@ td{border-color:#DCE4F3}
   .pg ul,.pg ol{font-size:16.5px}
   .pg-cover{padding:16px 14px 12px}
 }
+
+/* عدّاد أوضح: «صفحة ٢ من ٤» */
+.rn-info{font-size:12.5px}
+@media(max-width:420px){.rn-info{font-size:12px;padding:4px 10px}}
+@media(max-width:900px){.pg{scroll-margin-top:calc(var(--header-h) + 96px)}}

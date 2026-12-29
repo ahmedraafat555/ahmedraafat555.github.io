@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261230c">
-<link rel="stylesheet" href="assets/css/style.css?v=20261230c">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230d">
 </head>
 <body>
 
@@ -304,7 +304,7 @@
 <details><summary>اختبر نفسك ١٠: إيه الخطر الحقيقي اللي حذر منه د. نبيل علي؟</summary><div class="ans">احتكار صناعة البرمجيات والتبعية التكنولوجية، مش التكنولوجيا نفسها.</div></details>
 <details><summary>اختبر نفسك ١١: ليه الصور قليلة في شعر الحكمة؟</summary><div class="ans">لأن الشاعر بيعتمد على الإقناع العقلي مش الشحن العاطفي.</div></details>
 <details><summary>اختبر نفسك ١٢: إيه شروط إعمال اسم المفعول المجرد من «ال»؟</summary><div class="ans">أن يدل على الحال أو الاستقبال، وأن يُعتمد على نفي أو استفهام أو خبر أو وصف أو حال.</div></details>
-</div><p class="pg-foot"><span>صفحة ٢٨ من ١٨</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info"><b id="pgNow">١</b> / <span id="pgAll">١٨</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+</div><p class="pg-foot"><span>صفحة ٢٨ من ١٨</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info">صفحة <b id="pgNow">١</b> من <span id="pgAll">١٨</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
 <script>(function(){
 var root=document.getElementById('reader');
 if(!root)return;
@@ -332,7 +332,7 @@ function readerTop(){
   var r=root.getBoundingClientRect();
   var hh=head?head.getBoundingClientRect().height:0;
   var navEl=document.querySelector('.lesson-nav');
-  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+12;}
+  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+22;}
   return Math.max(0,Math.round(r.top+window.scrollY-hh-8));
 }
 function lessonSpan(i){

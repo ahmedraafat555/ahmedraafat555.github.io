@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261230c">
-<link rel="stylesheet" href="assets/css/style.css?v=20261230c">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230d">
 </head>
 <body>
 
@@ -128,7 +128,7 @@
 <details><summary>فايدة بسيطة على ٥٠٠٠ جنيه بنسبة ٨% لمدة ٣ سنين؟</summary><div class="ans">٥٠٠٠ × ٠.٠٨ × ٣ = ١٢٠٠ جنيه.</div></details>
 <details><summary>إيه الفرق بين بطاقة الخصم وبطاقة الائتمان؟</summary><div class="ans">الخصم بتسحب من فلوسك الموجودة، والائتمان بتستلف وتدفع فايدة لو اتأخرت.</div></details>
 <details><summary>واحد بيقولك «استثمار مضمون ٣٠% في شهر». تعمل إيه؟</summary><div class="ans">ترفض وتبلّغ. الربح المضمون العالي مش موجود، وده شكل كلاسيكي من النصب.</div></details>
-</div><p class="pg-foot"><span>صفحة ١٩ من ٩</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info"><b id="pgNow">١</b> / <span id="pgAll">٩</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+</div><p class="pg-foot"><span>صفحة ١٩ من ٩</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info">صفحة <b id="pgNow">١</b> من <span id="pgAll">٩</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
 <script>(function(){
 var root=document.getElementById('reader');
 if(!root)return;
@@ -156,7 +156,7 @@ function readerTop(){
   var r=root.getBoundingClientRect();
   var hh=head?head.getBoundingClientRect().height:0;
   var navEl=document.querySelector('.lesson-nav');
-  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+12;}
+  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+22;}
   return Math.max(0,Math.round(r.top+window.scrollY-hh-8));
 }
 function lessonSpan(i){

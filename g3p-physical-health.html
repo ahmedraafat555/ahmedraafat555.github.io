@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261230c">
-<link rel="stylesheet" href="assets/css/style.css?v=20261230c">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230d">
 </head>
 <body>
 
@@ -289,7 +289,7 @@
 <details><summary>اختبر نفسك ١٠: إيه ترتيب الوثب الثلاثي؟</summary><div class="ans">حجلة على نفس الرجل، ثم خطوة على الرجل التانية، ثم وثبة نهائية على القدمين.</div></details>
 <details><summary>اختبر نفسك ١١: إيه فايدة الدفاع <span dir="ltr">6-0</span> في كرة اليد؟</summary><div class="ans">بيقفل المساحات القريبة من المرمى وبيجبر المنافس على التسديد من بعيد.</div></details>
 <details><summary>اختبر نفسك ١٢: إيه الفرق بين الهجوم السريع والهجوم المنظم؟</summary><div class="ans">السريع بيستغل الكرة قبل ما الدفاع يتمركز، والمنظم بيبني بالتمرير والتحرك لحد ما تفتح ثغرة.</div></details>
-</div><p class="pg-foot"><span>صفحة ٢٩ من ١٥</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info"><b id="pgNow">١</b> / <span id="pgAll">١٥</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+</div><p class="pg-foot"><span>صفحة ٢٩ من ١٥</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info">صفحة <b id="pgNow">١</b> من <span id="pgAll">١٥</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
 <script>(function(){
 var root=document.getElementById('reader');
 if(!root)return;
@@ -317,7 +317,7 @@ function readerTop(){
   var r=root.getBoundingClientRect();
   var hh=head?head.getBoundingClientRect().height:0;
   var navEl=document.querySelector('.lesson-nav');
-  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+12;}
+  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+22;}
   return Math.max(0,Math.round(r.top+window.scrollY-hh-8));
 }
 function lessonSpan(i){

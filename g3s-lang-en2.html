@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261230c">
-<link rel="stylesheet" href="assets/css/style.css?v=20261230c">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261230d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230d">
 </head>
 <body>
 
@@ -127,7 +127,7 @@ You shouldn't waste time at work.</div><p class="pg-foot"><span>صفحة ٨ من
 <details><summary>٣) إيه الفرق بين can و should؟</summary><div class="ans">can للقدرة على عمل حاجة، وshould للنصيحة. مثال: She can use a computer. / You should study earlier.</div></details>
 <details><summary>٤) اذكر ثلاث قيم حياتية في الوحدة ٢.</summary><div class="ans">روح الفريق، والاحترام، والمسؤولية المجتمعية (والتطوّع والمشاركة المدنية).</div></details>
 <details><summary>٥) اكتب فقرة قصيرة عن وظيفة بتحبها وسبب اختيارك.</summary><div class="ans">نموذج: I want to be an engineer because I like solving problems. Engineers use technology to build useful things. I should study maths and science hard, and I can learn some programming skills online.</div></details>
-</div><p class="pg-foot"><span>صفحة ١٦ من ٨</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info"><b id="pgNow">١</b> / <span id="pgAll">٨</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
+</div><p class="pg-foot"><span>صفحة ١٦ من ٨</span></p></section><div class="reader-nav" id="readerNav"><button type="button" class="rn-btn rn-prev" id="pgPrev">السابق ›</button><span class="rn-info">صفحة <b id="pgNow">١</b> من <span id="pgAll">٨</span></span><button type="button" class="rn-btn rn-next" id="pgNext">‹ التالي</button></div></div>
 <script>(function(){
 var root=document.getElementById('reader');
 if(!root)return;
@@ -155,7 +155,7 @@ function readerTop(){
   var r=root.getBoundingClientRect();
   var hh=head?head.getBoundingClientRect().height:0;
   var navEl=document.querySelector('.lesson-nav');
-  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+12;}
+  if(navEl&&window.matchMedia('(max-width:900px)').matches){hh+=navEl.getBoundingClientRect().height+22;}
   return Math.max(0,Math.round(r.top+window.scrollY-hh-8));
 }
 function lessonSpan(i){

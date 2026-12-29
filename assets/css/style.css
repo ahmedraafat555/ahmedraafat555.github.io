@@ -617,3 +617,217 @@ body{background:
   .lesson-nav .ln-list a{min-height:38px;padding:8px 13px;font-size:12.5px}
   .pager a{min-height:46px}
 }
+
+/* ==========================================================================
+   نظام التنسيق الموحّد — دفعة ٢٩ ديسمبر ٢٠٢٦ (تاني)
+   لون واحد للهيكل، سلّم عناوين واحد، وإيقاع رأسى واحد على الموبايل
+   ========================================================================== */
+:root{
+  /* الهوية: كحلي عميق + أزرق + برتقالى */
+  --navy:#0B1220;
+  --navy-2:#14224A;
+  --blue:#1D4ED8;
+  --blue-2:#0EA5E9;
+  --orange:#F97316;
+  --orange-soft:#FFF1E2;
+  --sky-soft:#E7F1FF;
+  --paper:#FBFCFE;          /* الكارت: مش أبيض صريح */
+  --page:#E9EEF9;           /* أرضية الصفحة: مائلة للأزرق */
+  /* مسافات */
+  --header-h:60px;
+  --pad-x:16px;
+  --r-card:16px;
+  --r-pill:999px;
+  /* سلّم العناوين */
+  --h1:clamp(21px,5.4vw,28px);
+  --h2:clamp(17.5px,4.5vw,21px);
+  --h3:16.5px;
+  --h4:15px;
+}
+@media(min-width:768px){
+  :root{--header-h:66px;--pad-x:20px;--r-card:20px}
+}
+
+/* ===== الأرضية والهيدر ===== */
+body{
+  background:
+    radial-gradient(1100px 480px at 88% -10%, #DCE6FF 0%, rgba(220,230,255,0) 62%),
+    radial-gradient(820px 400px at 6% -6%, #FDEBD8 0%, rgba(253,235,216,0) 58%),
+    var(--page);
+}
+.site-header{background:rgba(255,255,255,.94)}
+.header-inner{min-height:var(--header-h);padding:6px var(--pad-x)}
+.wrap{padding:0 var(--pad-x)}
+
+/* ===== الإيقاع الرأسى ===== */
+.crumbs{padding:10px 0 0;font-size:12px;line-height:1.6}
+.page-head{padding:4px 0 14px}
+.page-head .stage{margin-bottom:8px}
+.page-head h1{font-size:var(--h1);line-height:1.35;margin:0 0 6px}
+.page-head p{font-size:14px;line-height:1.8}
+.chips{gap:6px;margin-top:10px}
+.chip{font-size:11.5px;padding:3px 10px;line-height:1.7}
+.section{padding:clamp(16px,4vw,32px) 0}
+.pager{margin-top:14px;gap:8px}
+.pager a{padding:11px 14px;border-radius:14px}
+.pager strong{font-size:14px}
+.site-footer{margin-top:18px;padding:20px 0 calc(20px + env(safe-area-inset-bottom))}
+
+/* ===== سلّم العناوين: واحد على كل الصفحات ===== */
+.article h2,.pg h2{font-size:var(--h2)}
+.pg h3,.article h3{font-size:var(--h3)}
+.pg h4,.article h4{font-size:var(--h4)}
+
+/* ===== كارت القراءة ===== */
+.pg{
+  background:var(--paper);
+  border:1px solid #DCE4F3;
+  border-radius:var(--r-card);
+  padding:16px 14px 12px;
+  margin:0 0 12px;
+  box-shadow:0 1px 2px rgba(16,24,40,.05), 0 18px 34px -30px rgba(11,18,32,.55);
+  scroll-margin-top:calc(var(--header-h) + 62px);
+}
+@media(min-width:768px){
+  .pg{padding:26px 30px 18px;margin-bottom:14px}
+}
+.pg h2{
+  color:var(--navy);
+  gap:10px;
+  margin:0 0 12px;
+  letter-spacing:-.2px;
+}
+.pg h2 .n{
+  flex:0 0 30px;width:30px;height:30px;border-radius:9px;font-size:14px;
+  background:linear-gradient(140deg,var(--navy-2),var(--blue));
+  box-shadow:0 8px 16px -12px rgba(11,18,32,.9);
+}
+.pg h3{
+  color:var(--navy-2);
+  border-inline-start:4px solid var(--blue);
+  padding-inline-start:10px;
+  margin:22px 0 8px;
+}
+.pg h4{color:var(--blue)}
+.pg p,.pg ul,.pg ol,.pg li{color:#1B2432}
+
+/* عنوان الوحدة فوق الدرس */
+.unit-tag{
+  margin:0 0 8px!important;
+  font-size:11.5px!important;
+  font-weight:800!important;
+  color:var(--blue)!important;
+  letter-spacing:.1px;
+  line-height:1.7!important;
+}
+.unit-tag::before{
+  content:"";
+  display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--orange);margin-inline-end:6px;vertical-align:middle;
+}
+
+/* ===== الصناديق: معنى ثابت لكل لون ===== */
+.note{border-radius:12px;padding:11px 13px;margin:14px 0;border:1px solid;border-inline-start-width:4px;line-height:1.85}
+.note strong{font-size:12.5px;margin-bottom:2px}
+.note-tip{background:var(--sky-soft);border-color:#BFDBFE;border-inline-start-color:var(--blue-2);color:#0C3B66}
+.note-warn{background:var(--orange-soft);border-color:#FBD5AE;border-inline-start-color:var(--orange);color:#7C2D12}
+.note-teacher{background:#F2EDFF;border-color:#D8CDFA;border-inline-start-color:#7C3AED;color:#4C1D95}
+.example{background:#EEF3FB;border:1px dashed #BFCFE6;border-radius:12px;padding:12px 13px;margin:14px 0}
+.example .label{color:var(--blue);font-size:11px}
+.toc{background:#E9F0FF;border:1px solid #C9DAFB;border-radius:14px;padding:12px 14px}
+.toc strong{color:var(--blue)}
+.quiz details{background:var(--paper);border-color:#DCE4F3}
+.quiz details[open]{border-color:#BFDBFE;background:#F4F8FF}
+.quiz .ans{background:#EAF7F1;border-color:#B7E4CF;color:#0F5132}
+.formula{background:linear-gradient(135deg,var(--navy-2),var(--navy));color:#E8EEFB}
+table{background:var(--paper)}
+th{background:#E7EEFB;color:var(--navy)}
+td{border-color:#DCE4F3}
+
+/* ===== شريط الدروس (موبايل) ===== */
+.lesson-nav{
+  border-color:#DCE4F3;border-radius:14px;
+  top:calc(var(--header-h) + 2px);
+}
+.lesson-nav .ln-list a{color:#33415C}
+.lesson-nav .ln-list a:hover{background:#EAF1FF;color:var(--blue)}
+.lesson-nav .ln-list a.is-current{background:linear-gradient(135deg,var(--navy-2),var(--blue));color:#fff}
+.lesson-nav .ln-list a.is-current .ln-n{background:rgba(255,255,255,.24);color:#fff}
+.ln-n{background:#E7EEFB;color:#41537A}
+.ln-now{display:none}
+.ln-unit{display:block;font-size:11px;font-weight:800;color:#64748B;padding:9px 9px 3px;margin-top:6px;border-top:1px solid #E7EEFB;list-style:none}
+.lesson-nav .ln-list li.ln-unit:first-child{border-top:0;margin-top:0;padding-top:2px}
+.ln-prog{background:#EAF1FF;border-color:#C9DAFB;color:var(--blue);border-radius:10px}
+.lesson-top{color:#5A6B8C}
+
+@media(max-width:900px){
+  .lesson-wrap{gap:10px}
+  .lesson-nav{
+    padding:6px;border-radius:12px;
+    box-shadow:0 10px 22px -20px rgba(11,18,32,.75);
+  }
+  .ln-now{
+    display:block;font-size:10.5px;font-weight:800;color:var(--blue);
+    padding:1px 6px 5px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ln-unit{display:none}
+  .lesson-nav .ln-list li.is-off{display:none}
+  .lesson-nav .ln-list{gap:6px;padding:0}
+  .lesson-nav .ln-list a{
+    padding:7px 12px;font-size:12px;border-radius:var(--r-pill);
+    background:#E7EEFB;color:#2C3A55;
+  }
+  .lesson-nav .ln-list a.is-current{background:linear-gradient(135deg,var(--navy-2),var(--blue));color:#fff}
+  .ln-n{width:18px;height:18px;flex-basis:18px;font-size:10px}
+}
+@media(min-width:901px){
+  .lesson-nav .ln-list li.is-off{display:block}
+}
+
+/* ===== أزرار التنقل والعدّاد ===== */
+.reader-nav{
+  background:rgba(251,252,254,.97);
+  border:1px solid #DCE4F3;
+  border-radius:14px;
+  padding:7px;
+  bottom:calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 16px 30px -24px rgba(11,18,32,.7);
+}
+.rn-btn{border-radius:11px;border-color:#D7E1F5;background:#EAF1FF;color:var(--navy-2);min-height:46px;font-size:14px;padding:9px 16px}
+.rn-next{background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff}
+.rn-info{
+  font-size:12.5px;color:var(--navy-2);background:var(--orange-soft);
+  border:1px solid #FBD5AE;border-radius:var(--r-pill);padding:5px 12px;line-height:1.7;
+}
+.rn-info b{color:#B45309}
+.pg-foot{border-top:1px solid #E7EEFB;padding-top:10px;margin-top:18px!important}
+.pg-foot span{color:#7C8AA5}
+.pg-cont{color:#7C8AA5!important}
+.pg-cont b{color:var(--blue)}
+.src-line{background:#EAF1FF;border-color:#C9DAFB;color:var(--blue)!important}
+
+/* ===== كروت الصفحة الرئيسية: نفس العائلة اللونية ===== */
+.grade-card,.subject-card,.track-card,.feature,.pager a{background:var(--paper);border-color:#DCE4F3}
+.grade-card:hover,.subject-card:hover,.track-card:hover,.pager a:hover{border-color:#B9CBF2}
+.subject-icon{background:linear-gradient(160deg,#E9F0FF,#DDE9FF);color:var(--blue)}
+.feature .ico{background:#E9F0FF;color:var(--blue)}
+.tag-ready{background:#EAF7F1;color:#0F5132;border-color:#B7E4CF}
+.tag-soon{background:var(--orange-soft);color:#9A3412;border-color:#FBD5AE}
+.chips a.chip{color:var(--blue);border-color:#C9DAFB;background:#EAF1FF}
+.credit{background:#E7EEFB;border-color:#DCE4F3}
+.btn-primary{background:linear-gradient(135deg,#FBBF24,var(--orange))}
+
+/* ===== منع أى عنصر من لمس حرف الشاشة أو تكسير العرض على ٣٦٠px ===== */
+@media(max-width:420px){
+  .wrap{padding:0 14px}
+  .pg{padding:15px 13px 11px}
+  .page-head h1{font-size:clamp(20px,6vw,26px)}
+  .pg h2{font-size:17.5px;gap:8px}
+  .pg h2 .n{flex-basis:27px;width:27px;height:27px;font-size:13px}
+  .rn-btn{padding:8px 12px;font-size:13.5px}
+  .rn-info{padding:4px 9px;font-size:11.5px}
+  .chip{font-size:11px}
+}
+.pg,.pg *{min-width:0}
+.pg table{display:table}
+.pg .table-scroll{overflow-x:auto}

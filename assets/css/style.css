@@ -559,3 +559,11 @@ table a:hover{text-decoration:underline}
 /* منع أي عنصر عريض (جدول/كود) من تكبير عمود القراءة على الموبايل */
 .pg img,.pg table,.pg pre,.pg .code{max-width:100%}
 .pg .table-scroll{max-width:100%}
+
+/* ===== مرساة العناوين: تفتح الصفحة تحت الهيدر وشريط الدروس ===== */
+/* الديسكتوب: الهيدر ٦٧px + مسافة */
+.article h2,.pg,.pg h2{scroll-margin-top:96px}
+/* الموبايل: الهيدر ٦٧px + شريط الدروس اللاصق (٥٧px عند top:66) + مسافة */
+@media(max-width:900px){
+  .article h2,.pg,.pg h2{scroll-margin-top:134px}
+}

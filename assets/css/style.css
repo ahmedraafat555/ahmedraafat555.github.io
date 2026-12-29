@@ -487,8 +487,8 @@ table a:hover{text-decoration:underline}
 /* تكملة الدرس + رقم الصفحة */
 .pg-cont{margin:0 0 14px!important;font-size:12.5px!important;font-weight:700;color:#64748B!important;line-height:1.7!important}
 .pg-cont b{color:#1D4ED8}
-.pg-foot{display:flex;justify-content:center;margin:18px 0 0!important}
-.pg-foot span{font-size:12px;font-weight:800;color:#94A3B8;border:1px solid #E6EAF2;border-radius:999px;padding:2px 14px;line-height:1.8}
+.pg-foot{display:flex;justify-content:flex-start;margin:22px 0 0!important;padding-top:12px;border-top:1px solid #EEF2F7}
+.pg-foot span{font-size:11.5px;font-weight:700;color:#94A3B8;background:none;border:0;border-radius:0;padding:0;line-height:1.6}
 
 /* أزرار التنقل بين الصفحات */
 .reader-nav{

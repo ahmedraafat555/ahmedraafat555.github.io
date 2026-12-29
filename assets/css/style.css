@@ -992,3 +992,27 @@ td{border-color:#DCE4F3}
   font:inherit;font-size:14.5px;font-weight:800;line-height:1.6;
 }
 @media(min-width:768px){.ln-finish{width:auto;padding:12px 22px}}
+
+/* ==========================================================================
+   إصلاحات ٢٩ ديسمبر ٢٠٢٦ (٤): عدّاد واحد + مساحة تحت القراءة + عنوان المادة
+   ========================================================================== */
+:root{--reader-h:66px}
+/* مفيش عدّاد تاني جوه الكارت — العدّاد الوحيد هو شريط القراءة */
+.pg-foot{display:none!important}
+/* مساحة تحت القراءة بقدر ارتفاع شريط التنقل: مفيش حاجة بتتغطى */
+.article-reader{padding-bottom:calc(var(--reader-h) + 26px)}
+.reader-nav{padding:8px 10px;margin-top:14px}
+.rn-next{margin-inline-start:2px}
+@media(max-width:600px){
+  :root{--reader-h:72px}
+  .article-reader{padding-bottom:calc(var(--reader-h) + 20px)}
+  .reader-nav{padding:8px 9px;margin-top:14px}
+  .rn-btn{padding-inline:13px}
+}
+/* عنوان صفحة المادة: مسافة تحت الهيدر الثابت */
+.page-head{padding-top:12px}
+.page-head{scroll-margin-top:calc(var(--header-h) + 14px)}
+@media(max-width:900px){
+  .page-head{padding-top:10px}
+  .page-head h1{margin-top:0}
+}

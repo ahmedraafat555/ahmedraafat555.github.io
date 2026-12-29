@@ -1,0 +1,186 @@
+<p class="src-line">المصدر: كتاب الوزارة — تكنولوجيا المعلومات والاتصالات (ICT)، الصف الثاني الثانوي، الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧.</p>
+
+<p>الكتاب تلات وحدات وسبع موضوعات، وكلهم بيدوروا حول مشروع واحد: موقع <b>قاموس مصطلحات الكمبيوتر المصور</b> بلغة <span class="en">PHP</span> وقاعدة بيانات <span class="en">MySQL</span>. يعني هتتعلم تصميم موقع وقاعدة بيانات وبرمجة صفحة إدخال، كله على مشروع حقيقي.</p>
+
+<h2><span class="n">١</span> الوحدة الأولى: أساسيات تصميم مواقع الويب</h2>
+
+<h3>الموضوع الأول: مدخل معرفي للمشروع</h3>
+<p>قبل ما تبدأ أي مشروع ويب، لازم تعرف نوع البرمجيات اللي هتشتغل بيها ونوع الموقع اللي هتعمله.</p>
+<p><b>البرمجيات المجانية <span class="en">Freeware</span>:</b> برامج متاحة مجانًا للمستخدم، بس صاحبها محتفظ بحقوق الملكية، وممكن تمنع التعديل على الكود أو إعادة توزيعه.</p>
+<p><b>البرمجيات مفتوحة المصدر <span class="en">Open Source</span>:</b> برامج الكود المصدري بتاعها متاح للجميع، وتقدر تقرأه وتعدّل فيه وتطوره وتعيد توزيعه. زي <span class="en">PHP</span> و<span class="en">MySQL</span> و<span class="en">Apache</span>.</p>
+<div class="note note-tip"><b>الفرق باختصار:</b> المجاني ممكن يكون مقفول الكود، والمفتوح المصدر بيديك الكود نفسه تعدل فيه. مش كل مجاني مفتوح المصدر، ومش كل مفتوح المصدر معناها بدون ترخيص.</div>
+
+<p><b>أنواع مواقع الويب:</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>الموقع الساكن <span class="en">Static</span></th><th>الموقع الديناميكي <span class="en">Dynamic</span></th></tr></thead>
+<tbody>
+<tr><td>صفحاته متخزنة جاهزة على السيرفر بامتداد <span class="en">.htm</span> أو <span class="en">.html</span>، وبتتعرض زي ما هي من غير ما تتغير</td><td>بيتبني وقت الطلب، ومحتواه بيتغير حسب المدخلات أو قاعدة البيانات</td></tr>
+<tr><td>محتواه ثابت، وتعديله بيحتاج تعديل الملف نفسه</td><td>بيستخدم لغات زي <span class="en">PHP</span> و<span class="en">ASP.net</span> مع قاعدة بيانات</td></tr>
+<tr><td>مناسب للصفحات التعريفية البسيطة</td><td>مناسب للقاموس والبحث والإضافة والحذف والتعديل</td></tr>
+</tbody>
+</table></div>
+<p>وعشان الموقع الديناميكي يشتغل، لازم <b>سيرفر</b> (<span class="en">Server</span>) يكون مثبت عليه حزمة تطبيقات الويب اللي بتجمع خادم الويب ولغة البرمجة وقاعدة البيانات في حزمة واحدة، وأشهرها <span class="en">XAMPP</span>.</p>
+
+<h3>الموضوع الثاني: تخطيط مشروع موقع قاموس مصطلحات الكمبيوتر المصور</h3>
+<p><b>هدف المشروع:</b> عمل موقع على الإنترنت يكون قاموس لمصطلحات الكمبيوتر، بيعرض المصطلح بالعربي والإنجليزي ومعاه صورة توضيحية ووصف للمصطلح، ويسمح بالإضافة والبحث والحذف والتعديل.</p>
+<p><b>أهمية المشروع:</b> بيسهّل على المستخدم إنه يفهم المصطلحات العلمية بالصورة والشرح، وبيتدرب على بناء موقع ديناميكي متكامل بلغة <span class="en">PHP</span> وقاعدة بيانات <span class="en">MySQL</span>.</p>
+<p><b>قائمة مهام المشروع (متطلباته):</b></p>
+<ol>
+<li>تهيئة بيئة العمل وتثبيت حزمة تطبيقات الويب.</li>
+<li>إنشاء قاعدة البيانات والجدول اللي هيخزن المصطلحات.</li>
+<li>تصميم الصفحة الرئيسية للموقع.</li>
+<li>عمل صفحة لإضافة مصطلح جديد بالعربي والإنجليزي مع صورة.</li>
+<li>عمل صفحة للبحث عن مصطلح.</li>
+<li>عمل صفحة لحذف مصطلح.</li>
+<li>عمل صفحة لتعديل مصطلح.</li>
+<li>عمل صفحة مساعدة (<span class="en">Help</span>) بتشرح استخدام الموقع.</li>
+</ol>
+
+<h2><span class="n">٢</span> الوحدة الثانية: متطلبات ومراحل إنتاج المشروع</h2>
+
+<h3>الموضوع الأول: تصميم صفحات الموقع</h3>
+<p>تصميم الصفحات هو <b>المرحلة الأولى</b> في إنتاج المشروع، وقبل ما تكتب أي كود لازم تحدد كل صفحة: اسمها، وغرضها، ومحتواها.</p>
+<p><b>مكونات الصفحة الرئيسية:</b> شعار أو بانر (<span class="en">Banner</span>)، وعنوان الموقع، وروابط تشعبية (<span class="en">Hyperlinks</span>) لكل صفحات الموقع، ومكان لعرض المحتوى.</p>
+<p><b>الروابط التشعبية <span class="en">Hyperlinks</span>:</b> نصوص أو صور بتوديك لصفحة تانية لما تضغط عليها، وهي اللي بتربط صفحات الموقع ببعضها.</p>
+<p>ومخطط صفحات المشروع ستة صفحات:</p>
+<div class="table-scroll"><table>
+<thead><tr><th>الصفحة</th><th>وظيفتها</th></tr></thead>
+<tbody>
+<tr><td><span class="en">Index.php</span></td><td>الصفحة الرئيسية، فيها البانر والروابط ومحتوى الموقع</td></tr>
+<tr><td><span class="en">Add_Term.php</span></td><td>إضافة مصطلح جديد للقاموس</td></tr>
+<tr><td><span class="en">Del_Term.php</span></td><td>حذف مصطلح من القاموس</td></tr>
+<tr><td><span class="en">Edit_Term.php</span></td><td>تعديل بيانات مصطلح موجود</td></tr>
+<tr><td><span class="en">Search_Term.php</span></td><td>البحث عن مصطلح</td></tr>
+<tr><td><span class="en">Help.php</span></td><td>صفحة المساعدة وشرح استخدام الموقع</td></tr>
+</tbody>
+</table></div>
+
+<h3>الموضوع الثاني: إنشاء قاعدة البيانات</h3>
+<p><b>قاعدة البيانات <span class="en">Database</span>:</b> مجموعة من البيانات المنظمة والمترابطة المتخزنة إلكترونيًا، وبتقدر تسترجعها وتعدلها بسهولة.</p>
+<p><b>قاعدة البيانات العلائقية <span class="en">Relational Database</span>:</b> قاعدة بتخزن البيانات في <b>جداول</b> (<span class="en">Tables</span>)، والجداول دي مترابطة ببعضها بمفاتيح مشتركة.</p>
+<p><b>مصطلحات الجدول:</b></p>
+<ul>
+<li><b>الجدول <span class="en">Table</span>:</b> تنظيم للبيانات في صفوف وأعمدة.</li>
+<li><b>السجل <span class="en">Record</span>:</b> الصف الأفقي، وبيمثل عنصر واحد كامل، زي بيانات طالب واحد.</li>
+<li><b>الحقل <span class="en">Field</span>:</b> العمود الرأسي، وبيمثل خاصية واحدة من خصائص السجل، زي الاسم أو رقم الجلوس.</li>
+</ul>
+<p>مثال: جدول الطلاب فيه حقول (رقم الجلوس، الاسم، تاريخ الميلاد، النوع، العنوان)، وكل سجل فيه بيانات طالب واحد.</p>
+<p><b>خصائص الحقل:</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>الخاصية</th><th>معناها</th></tr></thead>
+<tbody>
+<tr><td><span class="en">Field Name</span></td><td>اسم الحقل</td></tr>
+<tr><td><span class="en">Field Data Type</span></td><td>نوع البيانات: نصية <span class="en">String</span>، أو رقمية <span class="en">Numeric</span>، أو تاريخ <span class="en">Date</span></td></tr>
+<tr><td><span class="en">Field Size</span></td><td>حجم الحقل: عدد صحيح <span class="en">Integer</span> أو عشري <span class="en">Decimal</span> في الحقول الرقمية، وطول النص في الحقول النصية</td></tr>
+</tbody>
+</table></div>
+<p><b>الجدول المسطح <span class="en">Flat Table</span>:</b> جدول واحد بيحتوي كل البيانات، وبيتكرر فيه نفس المعلومات كتير. <b>قاعدة البيانات العلائقية</b> بتقسم البيانات على جداول مترابطة، فبتقلل التكرار والأخطاء وبتسهل التعديل.</p>
+
+<h2><span class="n">٣</span> الوحدة الثالثة: إنشاء صفحات موقع قاموس مصطلحات الكمبيوتر المصور</h2>
+
+<h3>الموضوع الأول: لغة PHP و HTML وتطبيقات تصميم مواقع الويب</h3>
+<p><b>مجموعة المشروع:</b> مجلد المشروع بيتحط جوه مجلد السيرفر، ولو شغال على <span class="en">XAMPP</span> بيكون مساره:</p>
+<div class="code">C:\xampp\htdocs\dictionary</div>
+<p>و<span class="en">XAMPP</span> هو مستودع المعلومات (<span class="en">Information Repository</span>) اللي بيستضيف ملفات الموقع وقاعدة البيانات على جهازك، وبيديك سيرفر محلي تشوف عليه صفحاتك قبل ما تنشرها.</p>
+<p><b>ملفات المشروع الأساسية:</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>الملف</th><th>وظيفته</th></tr></thead>
+<tbody>
+<tr><td><span class="en">Help.php</span></td><td>صفحة المساعدة</td></tr>
+<tr><td><span class="en">Connection.php</span></td><td>ملف الاتصال بقاعدة البيانات، وبندخله في كل صفحة محتاجة القاعدة</td></tr>
+<tr><td><span class="en">Header.php</span></td><td>الجزء العلوي المشترك: البانر (<span class="en">Banner</span>) والروابط التشعبية (<span class="en">Hyperlinks</span>)</td></tr>
+<tr><td><span class="en">Index.php</span></td><td>الصفحة الرئيسية</td></tr>
+</tbody>
+</table></div>
+<p><b>لغة HTML:</b> هي لغة توصيف (<span class="en">Hyper Text Markup Language</span>) بتبني هيكل الصفحة وبتحدد عناصرها، وامتداد ملفاتها <span class="en">.htm</span> أو <span class="en">.html</span>. الوسوم (<span class="en">Tags</span>) فيها مش حساسة لحالة الأحرف، يعني <span class="en">BODY</span> زي <span class="en">body</span>.</p>
+<p>وهيكل صفحة HTML بيتكون من:</p>
+<div class="code">&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    محتوى الصفحة الظاهر للمستخدم
+  &lt;/body&gt;
+&lt;/html&gt;</div>
+<p><b>PHP:</b> لغة برمجة بتشتغل على السيرفر، وبتتعرض صفحتها للمستخدم بعد التنفيذ، وعشان كده بنستخدمها مع قاعدة البيانات في الإضافة والبحث والحذف والتعديل.</p>
+
+<h3>الموضوع الثاني: المعاملات والجمل الشرطية في لغة PHP</h3>
+<p><b>المعاملات الحسابية:</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>المعامل</th><th>الوظيفة</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td><span class="en">+</span></td><td>الجمع</td><td><span class="en">10 + 5 = 15</span></td></tr>
+<tr><td><span class="en">-</span></td><td>الطرح</td><td><span class="en">10 - 5 = 5</span></td></tr>
+<tr><td><span class="en">*</span></td><td>الضرب</td><td><span class="en">10 * 5 = 50</span></td></tr>
+<tr><td><span class="en">/</span></td><td>القسمة</td><td><span class="en">10 / 5 = 2</span></td></tr>
+<tr><td><span class="en">%</span></td><td>باقي القسمة</td><td><span class="en">10 % 3 = 1</span></td></tr>
+</tbody>
+</table></div>
+<p><b>الصيغة المختصرة للمعاملات:</b> <span class="en">+=</span> و<span class="en">-=</span> و<span class="en">*=</span> و<span class="en">/=</span> و<span class="en">%=</span> بتضيف أو تطرح أو تضرب أو تقسم القيمة على المتغير نفسه. و<span class="en">++</span> بتزيد واحد، و<span class="en">--</span> بتقلل واحد.</p>
+<p><b>معاملات المقارنة:</b> <span class="en">==</span> (يساوي)، <span class="en">!=</span> (لا يساوي)، <span class="en">&gt;</span> (أكبر من)، <span class="en">&gt;=</span> (أكبر من أو يساوي)، <span class="en">&lt;</span> (أصغر من)، <span class="en">&lt;=</span> (أصغر من أو يساوي).</p>
+<p><b>المعاملات المنطقية:</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>المعامل</th><th>المعنى</th><th>النتيجة</th></tr></thead>
+<tbody>
+<tr><td><span class="en">||</span> أو <span class="en">OR</span></td><td>أو</td><td>صح لو واحد على الأقل من الشرطين صح</td></tr>
+<tr><td><span class="en">&amp;&amp;</span> أو <span class="en">AND</span></td><td>و</td><td>صح لو الشرطين الاتنين صح</td></tr>
+<tr><td><span class="en">!</span> أو <span class="en">NOT</span></td><td>النفي</td><td>بيعكس النتيجة، الصح يبقى خطأ والخطأ يبقى صح</td></tr>
+</tbody>
+</table></div>
+<p><b>الجملة الشرطية:</b> بتستخدمها عشان تنفذ كود معين لو شرط معين تحقق:</p>
+<div class="code">If (Logical Condition) {
+    // الكود اللي هيتنفذ لو الشرط صح
+}</div>
+<p>أمثلة على الشرط:</p>
+<div class="code">Age &lt; 6
+Degree &gt; 50
+Name == "Administrator"</div>
+<div class="note note-tip"><b>خد بالك:</b> <span class="en">==</span> للمقارنة بين قيمتين، و<span class="en">=</span> للإسناد. لو كتبت <span class="en">=</span> جوه شرط، الكود مش هيعمل اللي إنت عايزه.</div>
+
+<h3>الموضوع الثالث: صفحة إدخال مصطلح Add_Term.php</h3>
+<p>بنصمم واجهة الصفحة الأول في برنامج <span class="en">Expression Web</span>، ومن صندوق الأدوات (<span class="en">Toolbox</span>) بنسحب عنصر <span class="en">div</span> للتصميم، وعنصر <span class="en">Form</span> (نموذج) اللي بيحتوي الحقول والزر.</p>
+<p><b>طريقة الإرسال:</b> الفورم بيبعت البيانات بطريقتين:</p>
+<div class="table-scroll"><table>
+<thead><tr><th><span class="en">GET</span></th><th><span class="en">POST</span></th></tr></thead>
+<tbody>
+<tr><td>البيانات بتظهر في عنوان الصفحة (<span class="en">URL</span>)</td><td>البيانات مش بتظهر في العنوان</td></tr>
+<tr><td>مش مناسبة للبيانات السرية زي كلمة السر</td><td>أفضل للبيانات السرية والملفات</td></tr>
+<tr><td>حجم البيانات محدود (حوالي ٧٦٠٧ حرف)</td><td>بتستحمل حجم أكبر بكتير (حوالي ٨ ميجابايت)</td></tr>
+</tbody>
+</table></div>
+<p>وعشان الصفحة بترفع صورة مع المصطلح، لازم نحدد نوع التشفير <span class="en">multipart/form-data</span>:</p>
+<div class="code">&lt;form method="post" action="add_term.php" enctype="multipart/form-data"&gt;</div>
+<p>وحقول الإدخال بتتكتب كده:</p>
+<div class="code">&lt;input name='text_term' type='text' style='width:482px'&gt;</div>
+<p>والكود الكامل للصفحة بيحتوي على عنوان الصفحة «إدخال مصطلح للقاموس»، وعنوان رئيسي «إدخال مصطلح:»، وحقل المصطلح، وحقل الترجمة، ومربع نص للوصف، وحقل لاختيار الصورة، وزر إرسال مكتوب عليه «إضافة».</p>
+<p><b>حقول الصفحة:</b></p>
+<div class="table-scroll"><table>
+<thead><tr><th>الحقل</th><th>النوع</th></tr></thead>
+<tbody>
+<tr><td>المصطلح</td><td>نص (<span class="en">text</span>) باسم <span class="en">text_term</span></td></tr>
+<tr><td>ترجمة المصطلح</td><td>نص (<span class="en">text</span>) باسم <span class="en">trans</span></td></tr>
+<tr><td>وصف المصطلح</td><td>مربع نص (<span class="en">TextArea</span>)</td></tr>
+<tr><td>الصورة</td><td>ملف (<span class="en">File</span>)</td></tr>
+<tr><td>زر الإرسال</td><td><span class="en">Submit</span> مكتوب عليه «إضافة»</td></tr>
+</tbody>
+</table></div>
+<div class="note note-teacher"><b>سؤال متكرر:</b> ليه بنستخدم <span class="en">POST</span> مش <span class="en">GET</span> في صفحة الإضافة؟ لأن البيانات كبيرة وفيها صورة، و<span class="en">GET</span> حجمه محدود وبيظهر البيانات في العنوان.</div>
+
+<div class="quick">
+<b>خلاصة المادة</b>
+<ul>
+<li>الموقع الساكن جاهز على السيرفر، والديناميكي بيتبني بلغة برمجة وقاعدة بيانات.</li>
+<li>المشروع ستة صفحات، وكل صفحة ليها غرض واضح قبل ما تكتب كود.</li>
+<li>قاعدة البيانات = جداول، والجدول = سجلات (صفوف) وحقول (أعمدة).</li>
+<li><span class="en">PHP</span> بتشتغل على السيرفر، و<span class="en">HTML</span> بتبني شكل الصفحة.</li>
+<li>الفورم بيبعت بـ <span class="en">POST</span> لو البيانات كبيرة أو فيها ملفات.</li>
+</ul>
+</div>
+
+<div class="quiz">
+<details><summary>س١: إيه الفرق بين الموقع الساكن والديناميكي؟</summary><div class="ans">الساكن صفحاته جاهزة بامتداد htm/html ومحتواه ثابت، والديناميكي بيتبني وقت الطلب بلغة زي PHP وبيتعامل مع قاعدة بيانات فمحتواه بيتغير.</div></details>
+<details><summary>س٢: عرّف السجل والحقل.</summary><div class="ans">السجل هو الصف الأفقي في الجدول وبيمثل عنصر واحد كامل، والحقل هو العمود الرأسي وبيمثل خاصية واحدة من خصائص السجل.</div></details>
+<details><summary>س٣: إيه وظيفة ملف Connection.php؟</summary><div class="ans">إنه بيعمل الاتصال بقاعدة البيانات، وبيتضاف في كل صفحة محتاجة تتعامل مع القاعدة.</div></details>
+<details><summary>س٤: اكتب شرط في PHP يتحقق لو الدرجة أكبر من ٥٠.</summary><div class="ans">If (Degree &gt; 50) { ... }</div></details>
+<details><summary>س٥: ليه بنستخدم enctype="multipart/form-data" في صفحة إضافة مصطلح؟</summary><div class="ans">عشان الفورم بيرفع صورة مع البيانات، والنوع ده بيسمح بإرسال الملفات مع باقي الحقول.</div></details>
+</div>

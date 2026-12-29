@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تكنولوجيا المعلومات والاتصال تالتة ثانوي — ملخص من كتاب الوزارة | ملخصاتي</title>
+<meta name="description" content="شرح تكنولوجيا المعلومات والاتصال — تالتة ثانوي من كتاب الوزارة: دروس الكتاب بالترتيب، شرح مبسط، أمثلة، وأسئلة اختبر نفسك.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="تكنولوجيا المعلومات والاتصال تالتة ثانوي — ملخص من كتاب الوزارة | ملخصاتي">
+<meta property="og:description" content="شرح تكنولوجيا المعلومات والاتصال — تالتة ثانوي من كتاب الوزارة: دروس الكتاب بالترتيب، شرح مبسط، أمثلة، وأسئلة اختبر نفسك.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/logo-icon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/logo-icon.png" alt="شعار ملخصاتي" width="40" height="40">
+      <span class="brand-text"><strong>ملخصاتي</strong><small>ملخصات ومراجعات</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html#grades">الصفوف</a>
+      <a href="index.html#ready">اللي متاح</a>
+      <a href="plan.html">نظّم يومك</a>
+      <a href="dev.html">المطور</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+
+<div class="wrap">
+  <nav class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="g3s.html">تالتة ثانوي</a><span>/</span>تكنولوجيا المعلومات والاتصال</nav>
+  <div class="page-head" style="--c1:#0B1220;--c2:#334155">
+    <span class="stage">تكنولوجيا المعلومات والاتصال</span>
+    <h1>تكنولوجيا المعلومات والاتصال</h1>
+    <div class="chips"><span class="chip">تالتة ثانوي</span><span class="chip">تكنولوجيا المعلومات والاتصال</span><span class="chip">آخر تحديث: ٢٩ ديسمبر ٢٠٢٦</span></div>
+  </div>
+</div>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <article class="article" id="top">
+<div class="lesson-wrap"><aside class="lesson-nav"><strong>دروس المادة</strong><ol><li><a href="#sec-1">الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية</a></li><li><a href="#sec-2">الوحدة الثانية: البوابات المنطقية</a></li><li><a href="#sec-3">أسئلة على المادة</a></li></ol><a class="lesson-top" href="#top">↑ أول الصفحة</a></aside><div class="lesson-body">
+<p class="src-line">المصدر: كتاب الوزارة — تكنولوجيا المعلومات والاتصالات (مشروعات برمجية)، الصف الثالث الثانوي، الفصل الدراسي الأول ٢٠٢٦/٢٠٢٧.</p>
+
+<p>الكتاب مبني على مشروعات، مش على دروس نظرية: الوحدة الأولى مشروع «تحويل عدد بين النظم العددية» بلغتين (<span dir="ltr">VB.NET</span> و<span dir="ltr">PHP</span>)، والوحدة التانية البوابات المنطقية اللي هي أساس الدوائر الرقمية. يعني بتتعلم التفكير البرمجي وتطبقه على مشروع كامل من أوله لآخره.</p>
+
+<h2 id="sec-1"><span class="n">١</span> الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية</h2>
+
+<h3>الموضوع الأول: النظم العددية <span dir="ltr">Numerical Systems</span></h3>
+<p><b>النظام العددي</b> طريقة لتمثيل الأعداد برموز محدودة، وكل نظام ليه <b>أساس</b> هو عدد الرموز المسموح بيها فيه.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>النظام</th><th>الأساس</th><th>الرموز</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td>العشري <span dir="ltr">Decimal</span></td><td>١٠</td><td>٠ إلى ٩</td><td>٢٧٥</td></tr>
+<tr><td>الثنائي <span dir="ltr">Binary</span></td><td>٢</td><td>٠ و١</td><td>١٠٠١١</td></tr>
+<tr><td>السداسي عشر <span dir="ltr">Hexadecimal</span></td><td>١٦</td><td>٠-٩ و<span dir="ltr">A</span> إلى <span dir="ltr">F</span></td><td><span dir="ltr">1F3</span></td></tr>
+</tbody></table></div>
+<p>والكمبيوتر بيشتغل بالثنائي لأن الترانزستور ليه حالتين: تشغيل أو إيقاف. لكن الثنائي طويل في الكتابة، فبنستخدم السداسي عشر كاختصار: كل رقم سداسي عشر = ٤ بتات ثنائية.</p>
+
+<h3>التحويل من عشري لثنائي (القسمة المتكررة)</h3>
+<p>بنقسم العدد على ٢ وناخد الباقي، وبنكرر لحد ما الناتج يبقى صفر، وبعدها بنقرأ البواقي من تحت لفوق.</p>
+<div class="code" style="direction:rtl;text-align:right">٢٧ ÷ ٢ = ١٣ والباقي ١
+١٣ ÷ ٢ = ٦ والباقي ١
+٦ ÷ ٢ = ٣ والباقي ٠
+٣ ÷ ٢ = ١ والباقي ١
+١ ÷ ٢ = ٠ والباقي ١
+من تحت لفوق: ١١٠١١</div>
+<p>والعكس (من ثنائي لعشري) بنضرب كل رقم في ٢ أس موقعه، بداية من صفر على اليمين:</p>
+<div class="code">1 1 0 1 1
+x2^4  x2^3  x2^2  x2^1  x2^0
+= 16 + 8 + 0 + 2 + 1 = 27</div>
+<p>ونفس الفكرة مع السداسي عشر، بس بأس ١٦، والرموز <span dir="ltr">A</span> إلى <span dir="ltr">F</span> بتساوي ١٠ إلى ١٥.</p>
+<div class="note note-tip"><b>طريقة سريعة للثنائي ↔ السداسي عشر:</b> قسّم البتات مجموعات كل ٤ بتات من اليمين، وحوّل كل مجموعة لرقم سداسي عشر واحد. مثال: <span dir="ltr">0001 1111 0011</span> = <span dir="ltr">1F3</span>.</div>
+
+<h3>الموضوع الثاني: تنفيذ المشروع باستخدام <span dir="ltr">VB.NET</span></h3>
+<p>المشروع بيطلب من المستخدم: الرقم، والنظام المحوّل منه، والنظام المحوّل إليه، وبعدها يعرض الناتج. وده بيتنفذ على أربع خطوات:</p>
+<ol>
+<li>تصميم الواجهة بعناصر التحكم المناسبة.</li>
+<li>قراءة المدخلات والتحقق منها (الرقم بتاع النظام الثنائي لازم يكون ٠ و١ بس).</li>
+<li>التحويل بالدالة المناسبة أو بالكود.</li>
+<li>عرض الناتج ومسح المدخلات.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead><tr><th>عنصر التحكم</th><th>الغرض منه</th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr">TextBox</span></td><td>إدخال الرقم وعرض الناتج</td></tr>
+<tr><td><span dir="ltr">ComboBox</span></td><td>اختيار النظام المحوّل منه أو إليه</td></tr>
+<tr><td><span dir="ltr">RadioButton</span></td><td>اختيار واحد من بدائل (عشري / ثنائي / سداسي عشر)</td></tr>
+<tr><td><span dir="ltr">Button</span></td><td>تنفيذ التحويل أو مسح البيانات</td></tr>
+<tr><td><span dir="ltr">Label</span></td><td>عرض النتيجة أو رسالة خطأ</td></tr>
+</tbody></table></div>
+<div class="code">If rdoBinary.Checked Then
+    result = Convert.ToString(Convert.ToInt32(txtValue.Text), 2)
+ElseIf rdoHex.Checked Then
+    result = Convert.ToString(Convert.ToInt32(txtValue.Text), 16)
+Else
+    result = txtValue.Text
+End If
+lblResult.Text = result</div>
+<div class="note note-warn"><b>خد بالك:</b> الدالة <span dir="ltr">Convert.ToInt32</span> بتحوّل من النظام العشري. لو الرقم داخل بنظام تاني لازم تحدد الأساس، وإلا الناتج هيبقى غلط أو هيرمي خطأ.</div>
+
+<h3>الموضوع الثالث: إنتاج المشروع باستخدام <span dir="ltr">PHP</span></h3>
+<p>هنا المشروع بيبقى صفحة ويب: الفورم بيبعت البيانات للسيرفر، والـ<span dir="ltr">PHP</span> بيحوّل ويعرض النتيجة في نفس الصفحة.</p>
+<div class="code">&lt;form method="post" action=""&gt;
+  &lt;input type="text" name="value"&gt;
+  &lt;select name="from"&gt;
+    &lt;option value="10"&gt;عشري&lt;/option&gt;
+    &lt;option value="2"&gt;ثنائي&lt;/option&gt;
+    &lt;option value="16"&gt;سداسي عشر&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;input type="submit" value="حوّل"&gt;
+&lt;/form&gt;</div>
+<div class="code">&lt;?php
+  $v = $_POST["value"];
+  $f = intval($_POST["from"]);
+  $dec = base_convert($v, $f, 10);   // الأول: للعشري
+  echo base_convert($dec, 10, 2);    // بعدها: للنظام المطلوب
+?&gt;</div>
+<p>ودالة <span dir="ltr">base_convert</span> بتاخد الرقم، والأساس اللي هو منه، والأساس اللي عايز تحوّل له. والفكرة إنك تعدي بالعشري كمرحلة وسيطة لو التحويل بين نظامين مش عشريين.</p>
+<div class="note note-tip"><b>فرق مهم:</b> <span dir="ltr">GET</span> بيبعت البيانات في العنوان وبيبان فيها، فبيستخدم للبحث؛ و<span dir="ltr">POST</span> بيبعتها في جسم الطلب ومش بتبان، فبيستخدم في البيانات الحساسة والملفات الكبيرة.</div>
+
+<h2 id="sec-2"><span class="n">٢</span> الوحدة الثانية: البوابات المنطقية</h2>
+<p><b>البوابة المنطقية</b> دائرة إلكترونية بتاخد مدخل واحد أو أكثر وبتطلع مخرج واحد حسب قاعدة منطقية. وهي اللبنة الأساسية للدوائر الرقمية، وكل قرار في حياتك تقدر تمثله ببوابة.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>البوابة</th><th>القاعدة</th><th>متى المخرج = ١</th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr">AND</span> (و)</td><td>المخرج ١ لو كل المدخلات ١</td><td>لما كل الشروط تتحقق</td></tr>
+<tr><td><span dir="ltr">OR</span> (أو)</td><td>المخرج ١ لو أي مدخل ١</td><td>لما شرط واحد على الأقل يتحقق</td></tr>
+<tr><td><span dir="ltr">NOT</span> (النفي)</td><td>بيعكس المدخل</td><td>لما المدخل ٠</td></tr>
+<tr><td><span dir="ltr">NAND</span></td><td>عكس <span dir="ltr">AND</span></td><td>لما مش كل المدخلات ١</td></tr>
+<tr><td><span dir="ltr">NOR</span></td><td>عكس <span dir="ltr">OR</span></td><td>لما كل المدخلات ٠</td></tr>
+<tr><td><span dir="ltr">XOR</span></td><td>المخرج ١ لو المدخلات مختلفة</td><td>لما مدخل واحد بس يكون ١</td></tr>
+</tbody></table></div>
+<p>والجدول اللي بيوضح كل الاحتمالات اسمه <b>جدول الصدق</b>، وعدد صفوفه = ٢ مرفوعة لعدد المدخلات. فمدخلين = ٤ صفوف، وتلاتة = ٨ صفوف.</p>
+<div class="code">A  B  | A AND B | A OR B | A XOR B
+0  0  |    0    |   0    |    0
+0  1  |    0    |   1    |    1
+1  0  |    0    |   1    |    1
+1  1  |    1    |   1    |    0</div>
+<div class="note note-tip"><b>من الحياة:</b> إنذار الحريق = (دخان <span dir="ltr">OR</span> حرارة) <span dir="ltr">AND</span> النظام شغال. البوابة بتترجم الجملة دي لدائرة بتطلع إنذار في الحالة الصح بس.</div>
+
+<div class="quick">
+<h3>خلاصة سريعة</h3>
+<ul>
+<li>أساس النظام = عدد رموزه: ٢ ثنائي، ١٠ عشري، ١٦ سداسي عشر.</li>
+<li>كل رقم سداسي عشر = ٤ بتات، وده أسرع طريق للتحويل بينهم.</li>
+<li>من عشري لثنائي: قسمة متكررة واقرأ البواقي من تحت لفوق.</li>
+<li>من ثنائي لعشري: اضرب كل بت في ٢ أس موقعه واجمع.</li>
+<li>المشروع في <span dir="ltr">VB.NET</span>: واجهة + تحقق من المدخلات + تحويل + عرض الناتج.</li>
+<li>المشروع في <span dir="ltr">PHP</span>: فورم + <span dir="ltr">base_convert</span> + عرض النتيجة.</li>
+<li><span dir="ltr">GET</span> بياناته في العنوان، و<span dir="ltr">POST</span> في جسم الطلب.</li>
+<li>البوابات: <span dir="ltr">AND</span> كله ١، <span dir="ltr">OR</span> أي واحد ١، <span dir="ltr">NOT</span> بيعكس، <span dir="ltr">XOR</span> مختلفين.</li>
+<li>جدول الصدق: ٢ مرفوعة لعدد المدخلات.</li>
+</ul>
+</div>
+
+<h2 id="sec-3"><span class="n">٣</span> أسئلة على المادة</h2>
+<div class="quiz">
+<details><summary>١) حوّل ٢٥ من العشري للثنائي.</summary><div class="ans">بالقسمة المتكررة على ٢: ١١٠٠١ (٢٥ = ١٦ + ٨ + ١).</div></details>
+<details><summary>٢) ليه بنستخدم السداسي عشر مع إن الكمبيوتر ثنائي؟</summary><div class="ans">لأن كل رقم سداسي عشر بيمثل ٤ بتات، فالكتابة بتقصر والقراءة بتبقى أسهل، والتحويل بينهم مباشر من غير حسابات.</div></details>
+<details><summary>٣) إيه الفرق بين GET وPOST؟</summary><div class="ans">GET بيبعت البيانات في عنوان الصفحة فبتظهر وبتتحفظ في السجل، ومناسب للبحث. POST بيبعتها في جسم الطلب فمش بتبان، ومناسب للبيانات الحساسة والملفات الكبيرة.</div></details>
+<details><summary>٤) مخرج بوابة XOR لما تكون المدخلات ١ و١؟</summary><div class="ans">صفر، لأن XOR بيطلع ١ لما المدخلات تكون مختلفة بس.</div></details>
+<details><summary>٥) عايز تنفيذ شرط «الطالب ناجح لو نجح في العربي والإنجليزي» — أي بوابة؟</summary><div class="ans">بوابة AND، لأن المخرج مش هيبقى ١ غير لما الشرطين يتحققوا مع بعض.</div></details>
+</div>
+<div class="lesson-next"><button type="button" class="btn btn-ghost" id="prevLesson">‹ الدرس السابق</button><button type="button" class="btn btn-primary" id="nextLesson">الدرس التالي ›</button></div><script>(function(){var hs=[].slice.call(document.querySelectorAll(".lesson-body h2"));if(hs.length<2)return;function cur(){var y=window.scrollY+140,idx=0;hs.forEach(function(h,i){if(h.offsetTop<=y)idx=i;});return idx;}document.getElementById("prevLesson").onclick=function(){var i=cur();if(i>0)hs[i-1].scrollIntoView({behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});};document.getElementById("nextLesson").onclick=function(){var i=cur();if(i<hs.length-1)hs[i+1].scrollIntoView({behavior:"smooth"});};})();</script>
+</div></div>
+    </article>
+    <div class="pager">
+      <a href="g3s.html"><small>رجوع</small><strong>كل مواد تالتة ثانوي</strong></a>
+      <a href="index.html#grades"><small>الصفوف</small><strong>اختار صف تاني</strong></a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/img/logo-icon.png" alt="" width="34" height="34">
+      <div><strong>ملخصاتي</strong><span>ملخصات ومراجعات — من أولى إعدادي لثالثة ثانوي</span></div>
+    </div>
+    <p class="footer-note">الملخصات دي للمراجعة السريعة، مش بديل عن الكتاب ولا عن شرح المدرس. أي حاجة عليها «راجع مع مدرسك» اتأكد منها قبل الامتحان.</p>
+    <p class="credit">تطوير: أحمد رأفت</p>
+    <div class="footer-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#grades">الصفوف</a>
+      <a href="plan.html">نظّم يومك</a>
+      <a href="dev.html">المطور</a>
+    </div>
+  </div>
+</footer>
+
+
+<div class="gate" id="subGate" hidden>
+  <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <h2 id="gateTitle">قبل ما تبدأ</h2>
+    <p>الموقع مجاني بالكامل. اشترك في قناة ملخصاتي على واتساب عشان تعرف أول ما ننزّل ملخصات ومواد جديدة.</p>
+    <a class="gate-btn gate-wa" href="https://whatsapp.com/channel/0029VbE3Z30GE56nyLFzd93w" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.8-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.6 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2z"/></svg>
+      اشترك في قناة ملخصاتي على واتساب
+    </a>
+    <button class="btn btn-primary gate-open" id="gateOpen" type="button">افتح الموقع</button>
+    <p class="gate-note">إحنا مش بنتحقق من الاشتراك — الموقع ملفات ثابتة، والزرار بيفتح لك الموقع على طول. الاشتراك اختيارك.</p>
+    <p class="gate-credit">تطوير: <span>أحمد رأفت</span></p>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'mlk_sub_v1';
+  var gate = document.getElementById('subGate');
+  if (!gate) return;
+  var seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (seen) { gate.hidden = true; return; }
+  gate.hidden = false;
+  document.body.style.overflow = 'hidden';
+  var btn = document.getElementById('gateOpen');
+  function close() {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    gate.hidden = true;
+    document.body.style.overflow = '';
+  }
+  btn.addEventListener('click', close);
+  gate.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+<script>
+(function(){
+  var t = document.getElementById('navToggle'), n = document.querySelector('.nav');
+  if (!t || !n) return;
+  t.addEventListener('click', function(){
+    var open = n.classList.toggle('open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    t.classList.toggle('is-open', open);
+  });
+  n.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      n.classList.remove('open');
+      t.setAttribute('aria-expanded', 'false');
+      t.classList.remove('is-open');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -8,5 +8,10 @@
   "src": "assets/img/lessons/hydrogen-spectrum.png",
   "alt": "طيف انبعاث الهيدروجين",
   "credit": "طيف انبعاث الهيدروجين — ويكيميديا كومنز، رخصة CC0"
+ },
+ "نموذج بور للذرة": {
+  "src": "assets/img/lessons/bohr-model.png",
+  "alt": "نموذج بور لذرة الهيدروجين: مستويات الطاقة",
+  "credit": "نموذج بور — ويكيميديا كومنز، رخصة CC BY-SA 3.0"
  }
 }

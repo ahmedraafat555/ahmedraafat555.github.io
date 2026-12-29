@@ -924,3 +924,12 @@ td{border-color:#DCE4F3}
 .rn-info{font-size:12.5px}
 @media(max-width:420px){.rn-info{font-size:12px;padding:4px 10px}}
 @media(max-width:900px){.pg{scroll-margin-top:calc(var(--header-h) + 96px)}}
+
+/* شريط التنقل: العدّاد ما يتداخلش مع الأزرار */
+.reader-nav{gap:8px}
+.rn-info{flex:1 1 auto;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rn-btn{flex:0 0 auto}
+@media(max-width:420px){
+  .rn-btn{padding:8px 11px;font-size:13px}
+  .rn-info{font-size:11px;padding:4px 7px}
+}

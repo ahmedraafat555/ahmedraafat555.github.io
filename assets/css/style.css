@@ -831,3 +831,25 @@ td{border-color:#DCE4F3}
 .pg,.pg *{min-width:0}
 .pg table{display:table}
 .pg .table-scroll{overflow-x:auto}
+
+/* ===== لمعة اللون الأخيرة: شريط عنوان الدرس + كارت أقل بياضًا ===== */
+:root{--paper:#F7FAFE}
+.pg{background:var(--paper);border-color:#D6E1F4}
+.pg h2{
+  background:linear-gradient(135deg,#E8F0FF 0%,#DCE9FF 100%);
+  border:1px solid #CFDFFA;
+  border-radius:12px;
+  padding:9px 11px;
+  margin:0 0 14px;
+  color:var(--navy);
+}
+.pg h2 .n{box-shadow:0 8px 16px -12px rgba(11,18,32,.85)}
+.pg-intro h2{background:linear-gradient(135deg,#FFF1E2 0%,#FFE6CB 100%);border-color:#F7D6B0}
+.pg-intro .unit-tag{color:#9A3412!important}
+.pg-intro .unit-tag::before{background:var(--blue)}
+.unit-tag{color:#25406B!important}
+.page-head h1{color:var(--navy)}
+.page-head .stage{background:linear-gradient(135deg,var(--navy-2),var(--blue))}
+@media(max-width:420px){
+  .pg h2{padding:8px 10px;border-radius:11px}
+}

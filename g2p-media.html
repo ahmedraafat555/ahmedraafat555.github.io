@@ -185,7 +185,7 @@ var unitNow=document.getElementById('lnNow');
 var menu=document.getElementById('lnMenu');
 var menuCur=document.getElementById('lnCur');
 var isMobile=window.matchMedia('(max-width:900px)').matches;
-if(menu&&!isMobile){menu.open=true;}
+if(menu){menu.open=true;}
 var prev=document.getElementById('pgPrev'),next=document.getElementById('pgNext');
 var nowEl=document.getElementById('pgNow'),allEl=document.getElementById('pgAll');
 var prog=document.getElementById('lnProg');
@@ -217,12 +217,14 @@ var idx=0;
 function render(push){
   pgs.forEach(function(p,k){p.classList.toggle('is-on',k===idx);});
   var sp=lessonSpan(idx);
-  if(prev)prev.disabled=(idx===sp[2]);
-  if(next)next.disabled=(idx===sp[3]);
+  if(prev)prev.disabled=(idx===0);
+  if(next)next.disabled=(idx===pgs.length-1);
   var span=lessonSpan(idx);
   if(nowEl)nowEl.textContent=String(span[0]);
   if(allEl)allEl.textContent=String(span[1]);
-  if(prog)prog.textContent='صفحة '+span[0]+' من '+span[1]+' في الدرس';
+  if(prog)prog.textContent=(span[1]===1
+    ? 'صفحة '+ar(idx+1)+' من '+ar(pgs.length)+' في المادة'
+    : 'صفحة '+span[0]+' من '+span[1]+' في الدرس');
   var cur=pgs[idx];
   var u=cur.getAttribute('data-unit'),ut=cur.getAttribute('data-utitle')||'';
   var L=cur.getAttribute('data-lesson');

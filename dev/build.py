@@ -306,8 +306,15 @@ def sid(g, s):
     return f"{g['id']}-{s[0]}"
 
 
+COMPLETE = {"g2s-chem"}  # مواد اتكتبت على القالب المعتمد كامل: شرح + تدريبات + أغلفة
+
+
 def has_content(i):
     return (CONTENT / f"{i}.html").exists()
+
+
+def is_complete(i):
+    return i in COMPLETE
 
 
 def all_subjects(g):
@@ -320,17 +327,21 @@ def all_subjects(g):
 
 def stats(g):
     subs = all_subjects(g)
-    ready = sum(1 for s, _ in subs
-                if has_content((g.get("link_to") or {}).get(s[0]) or sid(g, s)))
-    return ready, len(subs)
+    ids = [(g.get("link_to") or {}).get(s[0]) or sid(g, s) for s, _ in subs]
+    done = sum(1 for i in ids if is_complete(i))
+    wip = sum(1 for i in ids if has_content(i) and not is_complete(i))
+    return done, wip, len(subs)
 
 
 def subject_card(g, s, track=None):
     i = (g.get("link_to") or {}).get(s[0]) or sid(g, s)
     icon = ICONS.get(s[0], "•")
-    tag = ('<span class="tag tag-ready">متاح</span>' if has_content(i)
-           else '<span class="tag tag-soon">قريبًا</span>')
-    cls = "" if has_content(i) else " soon"
+    if is_complete(i):
+        tag, cls = '<span class="tag tag-ready">متاح</span>', ""
+    elif has_content(i):
+        tag, cls = '<span class="tag tag-wip">قيد الإنشاء</span>', ""
+    else:
+        tag, cls = '<span class="tag tag-soon">قريبًا</span>', " soon"
     meta = f"{g['name']}" + (f" · {track}" if track else "")
     return f"""      <a class="subject-card{cls}" href="{i}.html">
         <span class="subject-icon">{icon}</span>
@@ -757,9 +768,13 @@ if(location.hash){
 def build_home():
     cards, ready_cards = [], []
     for g in GRADES:
-        ready, total = stats(g)
-        badge = (f'<span class="tag tag-ready">{ar(ready)} مواد متاحة</span>' if ready
-                 else '<span class="tag tag-soon">قريبًا</span>')
+        done, wip, total = stats(g)
+        if done:
+            badge = f'<span class="tag tag-ready">{ar(done)} مواد جاهزة من {ar(total)}</span>'
+        elif wip:
+            badge = f'<span class="tag tag-wip">{ar(wip)} مواد قيد الإنشاء</span>'
+        else:
+            badge = '<span class="tag tag-soon">قريبًا</span>'
         cards.append(f"""      <a class="grade-card" href="{g['id']}.html" style="--c1:{g['c1']};--c2:{g['c2']}">
         <span class="grade-num">{g['num']}</span>
         <span class="grade-body"><strong>{g['name']}</strong><span>{g['sub']}</span>{badge}</span>
@@ -767,7 +782,7 @@ def build_home():
       </a>""")
         for s, track in all_subjects(g):
             i = sid(g, s)
-            if has_content(i):
+            if is_complete(i):
                 ready_cards.append(f"""      <a class="subject-card" href="{i}.html">
         <span class="subject-icon">{ICONS.get(s[0], '•')}</span>
         <span class="subject-body">
@@ -885,9 +900,14 @@ def build_grade(g):
     if g["tracks"]:
         tcards = []
         for t in g["tracks"]:
-            ready = sum(1 for s in t["subjects"] if has_content(sid(g, s)))
-            badge = (f'<span class="tag tag-ready">{"المادتين متاحة" if ready == len(t["subjects"]) and ready == 2 else ar(ready) + " مواد متاحة"}</span>' if ready
-                     else '<span class="tag tag-soon">قريبًا</span>')
+            done = sum(1 for s in t["subjects"] if is_complete(sid(g, s)))
+            wip = sum(1 for s in t["subjects"] if has_content(sid(g, s)) and not is_complete(sid(g, s)))
+            if done:
+                badge = f'<span class="tag tag-ready">{"المادتين جاهزة" if done == len(t["subjects"]) and done == 2 else ar(done) + " مواد جاهزة"}</span>'
+            elif wip:
+                badge = f'<span class="tag tag-wip">{ar(wip)} مواد قيد الإنشاء</span>'
+            else:
+                badge = '<span class="tag tag-soon">قريبًا</span>'
             tcards.append(f"""      <a class="track-card" href="{g['id']}-track-{t['id']}.html">
         <span class="track-body">
           <strong>{t['name']}</strong>

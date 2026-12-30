@@ -352,6 +352,37 @@ GUARDED_TAGS = {"script", "style", "code", "pre", "svg"}
 TOKEN_RE = re.compile(r"<[^>]+>|[^<]+")
 
 
+# علامة ^ أو _ فضلت في النص معناها تدوين خطي ما اتنضفش: نحوّلها لأس/رمز حقيقي
+CARET = re.compile(r"([A-Za-z0-9\u0660-\u0669\u0621-\u064A\)\]\u2080-\u209C]{1,12})\^([A-Za-z0-9\u0660-\u0669\u0621-\u064A\+\-\u2212\(]{1,6})")
+UNDER = re.compile(r"([A-Za-z\u0621-\u064A]{1,12})_([A-Za-z0-9\u0660-\u0669\u0621-\u064A\+\-]{1,6})")
+UNDER_PAREN = re.compile(r"([A-Za-z\u0621-\u064A]{1,12})_\(([^)<]{1,10})\)")
+
+
+def fix_linear_notation(html):
+    """^ و _ اللي فضلوا في النص بيتحولوا <sup>/<sub> عشان الطالب ما يشوفش علامة تدوين."""
+    out = []
+    guarded = 0
+    for tok in TOKEN_RE.finditer(html):
+        s = tok.group(0)
+        if s.startswith("<"):
+            name = re.match(r"</?\s*([A-Za-z0-9]+)", s)
+            name = name.group(1).lower() if name else ""
+            if s.startswith("</"):
+                guarded = max(0, guarded - 1) if name in GUARDED_TAGS else guarded
+            elif name in GUARDED_TAGS and not s.endswith("/>"):
+                guarded += 1
+            out.append(s)
+            continue
+        if guarded or ("^" not in s and "_" not in s):
+            out.append(s)
+            continue
+        s = CARET.sub(lambda m: f"{m.group(1)}<sup>{m.group(2)}</sup>", s)
+        s = UNDER_PAREN.sub(lambda m: f"{m.group(1)}<sub>{m.group(2)}</sub>", s)
+        s = UNDER.sub(lambda m: f"{m.group(1)}<sub>{m.group(2)}</sub>", s)
+        out.append(s)
+    return "".join(out)
+
+
 def isolate_prose_maths(html):
     """يعزل أي رياضة لاتينية جوه نص عربي (بره .formula وبره أي عنصر dir=ltr)."""
     out = []
@@ -397,7 +428,7 @@ def isolate_prose_maths(html):
 
 
 def write(name, text):
-    (SITE / name).write_text(isolate_prose_maths(fix_formula_dir(text)), encoding="utf-8")
+    (SITE / name).write_text(isolate_prose_maths(fix_linear_notation(fix_formula_dir(text))), encoding="utf-8")
 
 
 def sid(g, s):
@@ -651,9 +682,18 @@ def with_lessons(content, meta=None):
     by_lesson = {}
     for p in pages:
         by_lesson.setdefault(p["lesson"], []).append(p)
-    unit_counts = {}
-    for L in lessons:
+    # صفحة افتتاح الوحدة مش درس: مش بتتحسب في عدّاد الوحدة ولا في ترقيم الدروس
+    def _is_unit_opener(L):
+        return bool(re.match(r"^الوحدة\b", (L["title"] or "").strip()))
+
+    unit_counts, unit_seen = {}, {}
+    lesson_num = {}
+    for li, L in enumerate(lessons):
+        if _is_unit_opener(L):
+            continue
         unit_counts[L["unit"]] = unit_counts.get(L["unit"], 0) + 1
+        unit_seen[L["unit"]] = unit_seen.get(L["unit"], 0) + 1
+        lesson_num[li] = unit_seen[L["unit"]]
 
     meta = meta or {}
     c1 = meta.get("c1", "#14224A")
@@ -686,7 +726,7 @@ def with_lessons(content, meta=None):
                 facts.append(f'<span class="cv-fact">الوحدة فيها {c_unit} دروس</span>')
         else:
             badge = f'<span class="n">{ar(L["num"])}</span>'
-            facts = [f'<span class="cv-fact">الدرس {ar(L["num"])} من {c_unit}</span>',
+            facts = [f'<span class="cv-fact">الدرس {ar(lesson_num.get(li, L["num"]))} من {c_unit}</span>',
                      f'<span class="cv-fact">{total_l} صفحات</span>']
         facts_html = "".join(facts)
         unit_html = f'<p class="cv-unit">{L["unit_title"]}</p>' if L["unit_title"] else ""
@@ -1502,8 +1542,6 @@ def build_books():
 
 # صفحات مش مربوطة بقائمة صف (ورقة أساسيات مثلًا) — بتتبني، ومش بتظهر ككارت
 UNLISTED = [
-    ("g2s", ("lang2", "فرنساوي — نطق وأساسيات", "ورقة من الموقع — مش من كتاب الوزارة",
-             "فرنساوي — نطق وأساسيات | ملخصاتي")),
     ("g2sb", ("lang-choice", "لغة أجنبية تانية", "اختيار تخصصي — ٦ حصص",
               "لغة أجنبية تانية — تانية ثانوي بكالوريا | ملخصاتي")),
 ]

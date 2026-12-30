@@ -806,7 +806,7 @@ def build_home():
     </div>
     <div class="stats">
       <div class="stat"><b>٧ صفوف</b><span>من أولى إعدادي لثالثة ثانوي</span></div>
-      <div class="stat"><b>{ar(n_ready)} مواد</b><span>ملخصات كاملة جاهزة</span></div>
+      <div class="stat"><b>{'مادة واحدة' if n_ready == 1 else ar(n_ready) + ' مواد'}</b><span>ملخصات كاملة جاهزة</span></div>
       <div class="stat"><b>٤ مسارات</b><span>لتانية ثانوي بكالوريا</span></div>
     </div>
   </div>

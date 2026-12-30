@@ -1,148 +1,1560 @@
-<p class="src-line">المصدر: كتاب الوزارة — الرياضيات البحتة وتطبيقات الرياضيات، الصف الثاني الثانوي (علمي) ٢٠٢٦/٢٠٢٧، الفصل الدراسي الأول.</p>
+<p class="src-line">المصدر: كتاب الوزارة — الرياضيات البحتة (علمي)، الصف الثاني الثانوي <span dir="ltr">2026/2027 (</span>الفصل الدراسي الأول) — كتاب الطالب. أمثلة الكتاب محلولة هنا بخطواتها وإعادة حسابها، والتمارين من تقويمات الكتاب.</p>
+
+<p>الكتاب ده أربع وحدات: الدوال الحقيقية ورسم المنحنيات، والأسس واللوغاريتمات، والنهايات والاتصال، وحساب المثلثات. كل درس هنا ماشي بنفس ترتيب الكتاب: الفكرة الأول، وبعدين الأمثلة محلولة خطوة خطوة، وبعد كل جزء تدريب صغير، وفي آخر الصفحة خلاصة وأسئلة على الأربع وحدات.</p>
+<p><b>ملاحظة على الرموز:</b> الكتاب بيكتب الدالة <span dir="ltr">d(x)</span> والمتغير س، وإحنا هنا بنكتبها <span dir="ltr">f(x)</span> وx — نفس الرمز بالظبط ونفس المعنى، بس أوضح على شاشة الموبايل.</p>
 
 <h2><span class="n">١</span> الوحدة الأولى: الدوال الحقيقية ورسم المنحنيات</h2>
-<p>الوحدة دي أساس كل اللي جاي: إيه هي الدالة، وإزاي نرسمها، وإزاي نعرف شكلها من غير ما نرسم.</p>
+<p>الوحدة دي بتعرّفك الدالة الحقيقية، وإزاي تحدد مجالها ومداها من القاعدة أو من الرسم، وإزاي تعرف خواصها (التماثل والاطراد)، وإزاي تحرّك منحناها بالتحويلات الهندسية، وتنتهي بحل معادلات ومتباينات القيمة المطلقة. الدروس الخمسة في الوحدة مبنية على بعضها، فمتعدهاش.</p>
 
 <h2><span class="n">٢</span> الدرس ١-١: الدوال الحقيقية</h2>
-<p><b>الدالة</b> هي علاقة بين مجموعتين، كل عنصر في الأولى ليه عنصر واحد بس في الثانية. بنكتب <span dir="ltr">y = f(x)</span>.</p>
-<p><b>المجال</b> = كل قيم x المسموح بيها. <b>المدى</b> = كل قيم y الناتجة.</p>
-<p>أشهر شرطين للمجال: المقام ما يساويش صفر، واللي تحت الجذر التربيعي يكون أكبر من أو يساوي صفر.</p>
-<div class="example"><div class="label">مثال محلول</div>
-<p>مجال الدالة <span dir="ltr">f(x) = 1/(x − 3)</span> هو كل الأعداد الحقيقية ما عدا ٣، لأن عند ٣ المقام بيبقى صفر.</p>
+<p>الدرس ده هو الأساس اللي الوحدة كلها بتقف عليه: يعني إيه دالة، وإيه الفرق بين العلاقة والدالة، وإزاي تطلع المجال والمدى من الرسم أو من القاعدة، وإزاي تجمع وتضرب وتقسّم دالتين، وإزاي تركّب دالتين في دالة واحدة.</p>
+
+<h3>يعني إيه دالة حقيقية؟</h3>
+<p><b>الدالة الحقيقية</b> هي دالة كل من مجالها ومجالها المقابل مجموعة من الأعداد الحقيقية أو مجموعة جزئية منها.</p>
+<p>ولو f دالة من المجموعة X إلى المجموعة Y، يبقى كل عنصر x في X ليه صورة واحدة بس <span dir="ltr">f(x)</span> في Y:</p>
+<div class="formula">f : X → Y ، f(x) = y</div>
+<p><b>المجال</b> <span dir="ltr">(Domain)</span> هو مجموعة قيم x المسموح بها، و<b>المجال المقابل</b> <span dir="ltr">(Co-domain)</span> هو المجموعة اللي بنختار منها الصور، و<b>المدى</b> <span dir="ltr">(Range)</span> هو مجموعة الصور اللي اتحققت فعلًا:</p>
+<p>المدى هو مجموعة كل الصور:</p><div class="formula">R = { f(x) : x ∈ X }</div>
+<div class="note note-tip"><b>الفرق في سطر:</b> العلاقة بتربط أي عنصرين، والدالة علاقة بشرط زيادة: كل عنصر في المجال ليه صورة واحدة بس. يعني ممنوع عنصر واحد يطلع منه سهمين.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: لو <span dir="ltr">f(x) = 2x + 1</span>، إيه صورة العدد ٣؟</summary><div class="ans"><span dir="ltr">f(3) = 2 × 3 + 1 = 7</span>.</div></details>
+<details><summary>تدريب سريع: المجال المقابل والمدى هما نفس الحاجة؟</summary><div class="ans">لأ. المجال المقابل هو المجموعة اللي بنختار منها، والمدى هو الصور اللي اتحققت فعلًا، فالمدى دايمًا مجموعة جزئية من المجال المقابل.</div></details>
 </div>
-<p><b>اختبار الخط الرأسي:</b> العلاقة تكون دالة لو أي خط رأسي بيقطع منحناها في <b>نقطة واحدة بس</b>. لو خط رأسي قطعه في أكتر من نقطة، يبقى فيه قيمة x واحدة ليها أكتر من y، والعلاقة مش دالة (زي معادلة الدايرة <span dir="ltr">x² + y² = 25</span>).</p>
-<p><b>الدالة المعرّفة بأكثر من قاعدة (piecewise):</b> دالة قاعدتها بتتغير حسب قيمة x، وبنكتبها على شكل حالات:</p>
+
+<h3>اختبار الخط الرأسي</h3>
+<p>من الرسم، بتعرف إذا كان الشكل يمثل دالة في x ولا لأ باختبار بسيط: <b>لو أي خط رأسي بيقطع الشكل في نقطة واحدة بس</b>، يبقى الشكل يمثل دالة. ولو فيه خط رأسي بيقطعه في أكتر من نقطة، يبقى مش دالة، لأن معناها إن قيمة x واحدة ليها أكتر من صورة.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>في كل شكل بيّن إذا كانت العلاقة تمثل دالة في x أم لا.</p>
+<p><b>القطع المكافئ اللي بيفتح لفوق:</b> أي خط رأسي بيقطعه في نقطة واحدة ← يمثل دالة.</p>
+<p><b>المنحنى اللي بيرجع لورا (زي حرف U نايم):</b> الخط الرأسي المار بنقطة زي <span dir="ltr">(0, 1)</span> بيقطعه في أكتر من نقطة ← مش دالة.</p>
+<p><b>منحنى بيسيب فراغ وبيكمل (زي القطع الزائد):</b> كل خط رأسي بيقطعه في نقطة واحدة ← يمثل دالة.</p>
+<p><b>القطع المكافئ اللي بيفتح لجنب:</b> فيه خط رأسي بيقطعه في أكتر من نقطة ← مش دالة.</p>
+</div>
+<div class="note note-warn"><b>خد بالك:</b> الاختبار رأسي مش أفقي. الخط الأفقي هو اللي بيحدد إذا كانت الدالة واحد لواحد (اتكلمنا عنها في الدرس <span dir="ltr">1-2)</span>، لكن كونه دالة أصلًا بيتحدد بالخط الرأسي.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: الدايرة <span dir="ltr">x² + y² = 25</span> تمثل دالة في x؟</summary><div class="ans">لأ. الخط الرأسي <span dir="ltr">x = 0</span> بيقطعها في نقطتين <span dir="ltr">(0, 5)</span> و<span dir="ltr">(0, −5)</span>، فلقيمة واحدة أكتر من صورة.</div></details>
+<details><summary>تدريب سريع: العلاقة <span dir="ltr">y = x²</span> تمثل دالة؟</summary><div class="ans">أيوه، لأن أي خط رأسي بيقطع القطع المكافئ في نقطة واحدة بس.</div></details>
+</div>
+
+<h3>إيجاد المدى من الرسم البياني</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>إذا كانت <span dir="ltr">f : [0, 1] → ℝ</span> حيث <span dir="ltr">f(x) = x + 1</span>، ارسم الشكل البياني للدالة f واستنتج من الرسم مدى الدالة.</p>
+<p><b>الحل:</b> الدالة خطية، فبتمثل بيانيًا بقطعة مستقيمة طرفاها النقطتان <span dir="ltr">(0, 1)</span> و<span dir="ltr">(1, 2)</span>.</p>
+<p>الطرف الأول: <span dir="ltr">f(0) = 0 + 1 = 1</span>، والطرف التاني: <span dir="ltr">f(1) = 1 + 1 = 2</span>.</p>
+<p>مدى الدالة = <span dir="ltr">[1, 2]</span>، وهو مجموعة الإحداثيات الصادية لكل النقط اللي تنتمي لمنحنى الدالة.</p>
+</div>
+<div class="note note-tip"><b>طريقة سريعة للمدى:</b> لو الدالة خطية على فترة مغلقة، المدى هو الفترة بين أصغر قيمة وأكبر قيمة للدالة عند طرفي الفترة. ولو الدالة مش خطية، شوف أقل نقطة وأعلى نقطة على الرسم.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f : [−1, 3] → ℝ</span> و<span dir="ltr">f(x) = 2x</span>. المدى إيه؟</summary><div class="ans"><span dir="ltr">f(−1) = −2</span> و<span dir="ltr">f(3) = 6</span>، فالمدى = <span dir="ltr">[−2, 6]</span>.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x²</span> ومجالها <span dir="ltr">[−2, 2]</span>. المدى إيه؟</summary><div class="ans"><span dir="ltr">[0, 4]</span>، لأن أقل قيمة عند <span dir="ltr">x = 0</span> وهي صفر، وأكبر قيمة عند الطرفين <span dir="ltr">x = ±2</span> وهي ٤.</div></details>
+</div>
+
+<h3>الدالة متعددة التعريف</h3>
+<p><b>الدالة متعددة التعريف</b> هي دالة حقيقية يكون لكل مجموعة جزئية من مجالها قاعدة تعریف مختلفة. وبتتكتب بقوس كبير فيه أكتر من قاعدة، وكل قاعدة جنبها شرطها.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>إذا كانت</p>
+<p>القاعدة الأولى على الفترة <span dir="ltr">]−2, 2[</span>:</p><div class="formula">f(x) = 3 − x</div>
+<p>والقاعدة الثانية على الفترة <span dir="ltr">[2, 5]</span>:</p><div class="formula">f(x) = x</div>
+<p>عين مجال الدالة f ومثلها بيانيًا واستنتج من الرسم المدى.</p>
+<p><b>الحل:</b> الدالة معرفة على فترتين وتتعين بقاعدتين:</p>
+<p><b>القاعدة الأولى:</b> <span dir="ltr">f(x) = 3 − x</span> عندما <span dir="ltr">−2 < x < 2</span>، أي على الفترة <span dir="ltr">]−2, 2[</span>. وهي دالة خطية تمثل بقطعة مستقيمة طرفاها النقطتان <span dir="ltr">(−2, 5)</span> و<span dir="ltr">(2, 1)</span>، مع وضع دائرة مفرغة عند الطرفين لأن الفترة مفتوحة.</p>
+<p><b>القاعدة الثانية:</b> <span dir="ltr">f(x) = x</span> عندما <span dir="ltr">2 ≤ x ≤ 5</span>، أي على الفترة <span dir="ltr">[2, 5]</span>. وهي دالة خطية تمثل بقطعة مستقيمة طرفاها النقطتان <span dir="ltr">(2, 2)</span> و<span dir="ltr">(5, 5)</span>.</p>
+<p><b>المجال:</b> <span dir="ltr">]−2, 2[ ∪ [2, 5] = ]−2, 5]</span>.</p>
+<p><b>المدى:</b> من القاعدة الأولى الصور بين ١ و٥ (والطرفين مش متحققين لأن الفترة مفتوحة)، ومن القاعدة التانية الصور <span dir="ltr">[2, 5]</span>، يبقى المدى = <span dir="ltr">]1, 5]</span>.</p>
+</div>
+<div class="note note-warn"><b>خد بالك:</b> في الدالة متعددة التعريف، المجال هو <b>اتحاد</b> فترات القواعد. أما عند نقطة التقاء القاعدتين فالقيمة بتتحدد من القاعدة اللي شرطها شامل يساوي (≤)، مش من اللي شرطها أصغر من بس.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: في المثال اللي فوق، <span dir="ltr">f(2)</span> بتساوي كام؟</summary><div class="ans"><span dir="ltr">f(2) = 2</span>، لأن القاعدة التانية <span dir="ltr">2 ≤ x ≤ 5</span> هي اللي بتنطبق عند <span dir="ltr">x = 2</span>.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x + 1</span> عندما <span dir="ltr">x < 0</span> و<span dir="ltr">f(x) = x²</span> عندما <span dir="ltr">x ≥ 0</span>. أوجد <span dir="ltr">f(−2)</span> و<span dir="ltr">f(3)</span>.</summary><div class="ans"><span dir="ltr">f(−2) = −2 + 1 = −1</span>، و<span dir="ltr">f(3) = 9</span>.</div></details>
+</div>
+
+<h3>تحديد مجال الدالة من قاعدتها</h3>
+<p>مجال الدالة بيتحدد من قاعدة تعريفها أو من شكلها البياني. وأهم قاعدتين في الكتاب:</p>
+<div class="formula">f(x) = p(x) / q(x)  ⇒  q(x) ≠ 0</div>
+<p>للدليل الزوجي:</p><div class="formula">f(x) = √(r(x))  ⇒  r(x) ≥ 0</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>حدد مجال كل من الدوال الحقيقية المعرفة بالقواعد الآتية:</p>
+<p><b>(أ) <span dir="ltr">f(x) = (x − 2) / (x² − 9)</span></b><br>الدالة تكون غير معرفة عندما يكون المقام = ٠، لذلك نضع <span dir="ltr">x² − 9 = 0</span> أي <span dir="ltr">x = ±3</span>. وعليه يكون مجال الدالة هو <span dir="ltr">ℝ − {−3, 3}</span>.</p>
+<p><b>(ب) <span dir="ltr">f(x) = √(x − 3)</span></b><br>المجال هو جميع قيم x اللي تجعل ما بداخل الجذر موجبًا أو صفرًا، أي <span dir="ltr">x − 3 ≥ 0</span>، يعني <span dir="ltr">x ≥ 3</span>. فمجال <span dir="ltr">f = [3, ∞[</span>.</p>
+<p><b>(ج) <span dir="ltr">f(x) = ∛(x − 6)</span></b><br>دليل الجذر عدد فردي، فالجذر معرف لكل الأعداد الحقيقية، ومجال <span dir="ltr">f = ℝ</span>.</p>
+</div>
+<div class="note note-teacher"><b>قاعدة عامة:</b> إذا كانت <span dir="ltr">f(x) = √(r(x))</span> حيث <span dir="ltr">n ≥ 1</span> و<span dir="ltr">r(x)</span> كثيرة حدود: أولًا عندما n عدد فردي فإن مجال الدالة = ℝ. ثانيًا عندما n عدد زوجي فإن مجال الدالة هو مجموعة قيم x بشرط <span dir="ltr">r(x) ≥ 0</span>.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: مجال <span dir="ltr">f(x) = (2x + 3) / (x² − 3x − 4)</span>؟</summary><div class="ans">المقام = <span dir="ltr">(x − 4)(x + 1)</span>، يبقى المجال = <span dir="ltr">ℝ − {−1, 4}</span>.</div></details>
+<details><summary>تدريب سريع: مجال <span dir="ltr">f(x) = √(16 − x²)</span>؟</summary><div class="ans"><span dir="ltr">16 − x² ≥ 0</span> يعني <span dir="ltr">−4 ≤ x ≤ 4</span>، فالمجال = <span dir="ltr">[−4, 4]</span>.</div></details>
+</div>
+
+<h3>العمليات على الدوال</h3>
+<p>إذا كانت f وg دالتين مجالاهما <span dir="ltr">D<sub>f</sub></span> و<span dir="ltr">D<sub>g</sub></span>، فإن:</p>
+<p>للجمع والطرح، والمجال هو تقاطع المجالين:</p><div class="formula">(f ± g)(x) = f(x) ± g(x)</div><div class="formula">D = D<sub>f</sub> ∩ D<sub>g</sub></div>
+<p>للضرب، والمجال تقاطع المجالين:</p><div class="formula">(f · g)(x) = f(x) · g(x)</div><div class="formula">D = D<sub>f</sub> ∩ D<sub>g</sub></div>
+<p>للقسمة، ونستبعد أصفار المقام:</p><div class="formula">(f / g)(x) = f(x) / g(x)</div><div class="formula">D = (D<sub>f</sub> ∩ D<sub>g</sub>) − {x : g(x) = 0}</div>
+<p>في كل الحالات، مجال الدالة الجديدة يساوي تقاطع مجالي f وg، باستثناء القيم اللي تجعل <span dir="ltr">g(x) = 0</span> في عملية القسمة.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>إذا كان <span dir="ltr">f(x) = x² − 4x</span> ، <span dir="ltr">g(x) = √(x + 2)</span> ، <span dir="ltr">h(x) = √(4 − x)</span>:</p>
+<p><b>أولًا:</b> أوجد قاعدة ومجال كل من الدوال الآتية: <span dir="ltr">(f + g)</span> ، <span dir="ltr">(g − h)</span> ، <span dir="ltr">(f · h)</span> ، <span dir="ltr">(f / h)</span>.</p>
+<p>مجال <span dir="ltr">f = ℝ</span> ، ومجال <span dir="ltr">g = [−2, ∞[</span> ، ومجال <span dir="ltr">h = ]−∞, 4]</span>.</p>
+<p>للجمع، ومجالها هو تقاطع المجالين:</p><div class="formula">(f + g)(x) = x² − 4x + √(x + 2)</div><div class="formula">ℝ ∩ [−2, ∞[ = [−2, ∞[</div>
+<p><b><span dir="ltr">(g − h)(x) = √(x + 2) − √(4 − x)</span></b>، ومجالها <span dir="ltr">[−2, ∞[ ∩ ]−∞, 4] = [−2, 4]</span>.</p>
+<p>للضرب، ومجالها:</p><div class="formula">(f · h)(x) = (x² − 4x) √(4 − x)</div><div class="formula">D = ]−∞, 4]</div>
+<p>للقسمة، وأصفار الدالة <span dir="ltr">h</span> هي ٤، ومجالها:</p><div class="formula">(f / h)(x) = (x² − 4x) / √(4 − x)</div><div class="formula">D = ]−∞, 4[ − {0}</div>
+<p><b>ثانيًا:</b> احسب القيمة العددية إن أمكن:</p>
+<p><span dir="ltr">(g − h)(1) = √3 − √3 = 0</span>.</p>
+<p><span dir="ltr">(f · h)(5)</span>: غير معرفة، لأن <span dir="ltr">5 ∉ ]−∞, 4]</span>.</p>
+<p><span dir="ltr">(f / h)(3) = (9 − 12) / √(4 − 3) = −3 / 1 = −3</span>.</p>
+</div>
+<div class="note note-warn"><b>خد بالك:</b> قبل ما تحسب قيمة عددية، اتأكد إن العدد ده داخل مجال الدالة الجديدة. أغلب الغلط بيحصل هنا: تحسب وتطلع رقم، والعدد أصلًا مش في المجال.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = √(x − 1)</span> و<span dir="ltr">g(x) = √(5 − x)</span>. مجال <span dir="ltr">(f + g)</span>؟</summary><div class="ans"><span dir="ltr">[1, ∞[ ∩ ]−∞, 5] = [1, 5]</span>.</div></details>
+<details><summary>تدريب سريع: نفس الدالتين، أوجد <span dir="ltr">(f · g)(3)</span>.</summary><div class="ans"><span dir="ltr">f(3) = √2</span> و<span dir="ltr">g(3) = √2</span>، فالناتج <span dir="ltr">√2 × √2 = 2</span>.</div></details>
+</div>
+
+<h3>تركيب الدوال</h3>
+<p>لو مدى الدالة f لا يساوي مجموعة خالية، ومجال الدالة g مش فاضي، يبقى ممكن تستنتج دالة جديدة من تركيبهم:</p>
+<div class="formula">g ∘ f : (g ∘ f)(x) = g(f(x))</div>
+<p>وتتقرأ «g بعد f»: بتطبّق f الأول وبعدين g على الناتج.</p>
+<div class="example"><div class="label">تطبيق من الكتاب</div>
+<p>مصنع بيصدر جزء من إنتاجه لشركة تانية، وعدد الوحدات المنتجة في العام الأول <span dir="ltr">f(x) = ¼ x</span> حيث x عدد الوحدات المنتجة في العام الأول، وعدد الوحدات المصدرة في العام التالي <span dir="ltr">g(d) = d + 1500</span> حيث d عدد الوحدات المصدرة في العام الأول. كم عدد الوحدات المصدرة في العام التاني إذا كان إنتاج المصنع في العام الأول ٢٠٠٠٠ وحدة؟</p>
+<p><b>الحل:</b> عدد الوحدات المصدرة في العام التاني = <span dir="ltr">(g ∘ f)(20000)</span>.</p>
+<p><span dir="ltr">f(20000) = ¼ × 20000 = 5000</span> وحدة.</p>
+<p><span dir="ltr">g(5000) = 5000 + 1500 = 6500</span> وحدة.</p>
+<p>يبقى <span dir="ltr">(g ∘ f)(20000) = 6500</span> وحدة.</p>
+</div>
+<p><b>هل تركيب الدوال عملية إبدالية؟</b> لأ، مش دايمًا. خد مثال: <span dir="ltr">f(x) = x + 1</span> و<span dir="ltr">g(x) = x²</span>:</p>
+<div class="formula">(g ∘ f)(x) = (x + 1)² = x² + 2x + 1</div>
+<div class="formula">(f ∘ g)(x) = x² + 1</div>
+<p>النتيجتين مختلفتين، فـ <span dir="ltr">g ∘ f ≠ f ∘ g</span> في العموم.</p>
+<div class="example"><div class="label">حاول أن تحل (من الكتاب)</div>
+<p>إذا كان <span dir="ltr">f(x) = x² + 6</span> ، <span dir="ltr">g(x) = 3x</span>:</p>
+<p><b>أولًا:</b> أوجد <span dir="ltr">(f ∘ g)(3)</span>.<br><span dir="ltr">g(3) = 9</span>، ثم <span dir="ltr">f(9) = 81 + 6 = 87</span>. يبقى <span dir="ltr">(f ∘ g)(3) = 87</span>.</p>
+<p><b>ثانيًا:</b> حدد قيم x اللي تجعل <span dir="ltr">(f ∘ g)(x) = 42</span>.<br><span dir="ltr">f(g(x)) = (3x)² + 6 = 9x² + 6</span>، وبمساواتها بـ٤٢: <span dir="ltr">9x² = 36</span> يعني <span dir="ltr">x² = 4</span>، فـ <span dir="ltr">x = ±2</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = 2x</span> ، <span dir="ltr">g(x) = x − 3</span>. أوجد <span dir="ltr">(f ∘ g)(5)</span> و<span dir="ltr">(g ∘ f)(5)</span>.</summary><div class="ans"><span dir="ltr">(f ∘ g)(5) = f(2) = 4</span>، و<span dir="ltr">(g ∘ f)(5) = g(10) = 7</span>. مختلفتين، وده يوضح إن التركيب مش إبدالي.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = √x</span> ، <span dir="ltr">g(x) = x − 4</span>. أوجد <span dir="ltr">(f ∘ g)(x)</span> ومجالها.</summary><div class="ans"><span dir="ltr">(f ∘ g)(x) = √(x − 4)</span>، والمجال <span dir="ltr">[4, ∞[</span>.</div></details>
+</div>
+
+<h2><span class="n">٣</span> الدرس ١-٢: بعض خواص الدوال</h2>
+<p>الدرس ده بيبص للمنحنى ويقولك حاجات عنه من غير ما ترسمه: هل هو متماثل حول محور الصادات، ولا حول نقطة الأصل، ولا لأ؟ وهل كل قيمة في المدى بتطلع من قيمة واحدة في المجال (دالة أحادية) ولا من أكتر؟</p>
+
+<h3>التماثل: محور الصادات ونقطة الأصل</h3>
+<p>في الشكل البياني، في نوعين تماثل بنستخدمهم كتير:</p>
+<p><b>التماثل حول محور الصادات:</b> النقطة <span dir="ltr">(x, y)</span> اللي على المنحنى، صورتها <span dir="ltr">(−x, y)</span> كمان على المنحنى. يعني النص اليمين هو نفسه النص الشمال معكوس.</p>
+<p><b>التماثل حول نقطة الأصل:</b> النقطة <span dir="ltr">(x, y)</span> اللي على المنحنى، صورتها <span dir="ltr">(−x, −y)</span> على نفس المنحنى. يعني لو لفيت المنحنى نصف لفة حول نقطة الأصل، بيرجع على نفسه.</p>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: منحنى القطع المكافئ <span dir="ltr">y = x²</span> متماثل حول إيه؟</summary><div class="ans">حول محور الصادات، لأن <span dir="ltr">(−x)² = x²</span>.</div></details>
+<details><summary>تدريب سريع: منحنى <span dir="ltr">y = x³</span> متماثل حول إيه؟</summary><div class="ans">حول نقطة الأصل، لأن <span dir="ltr">(−x)³ = −x³</span>.</div></details>
+</div>
+
+<h3>الدوال الزوجية والدوال الفردية</h3>
+<p><b>الدالة الزوجية:</b> يقال للدالة <span dir="ltr">f : D → ℝ</span> إنها دالة زوجية إذا كان <span dir="ltr">f(−x) = f(x)</span> لكل <span dir="ltr">x ∈ D</span>، ويكون منحنى الدالة الزوجية متماثلًا حول محور الصادات.</p>
+<p><b>الدالة الفردية:</b> يقال للدالة <span dir="ltr">f : D → ℝ</span> إنها دالة فردية إذا كان <span dir="ltr">f(−x) = −f(x)</span> لكل <span dir="ltr">x ∈ D</span>، ويكون منحنى الدالة الفردية متماثلًا حول نقطة الأصل.</p>
+<div class="note note-warn"><b>خد بالك:</b> البحث عن نوع الدالة لازم يتحقق الأول من إن المجال متماثل حول الصفر: لو x في المجال، لازم <span dir="ltr">−x</span> كمان في المجال. ولو الشرط ده مش متحقق، الدالة مش زوجية ومش فردية، وخلاص من غير ما تحسب <span dir="ltr">f(−x)</span>.</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>ابحث نوع الدالة في كل مما يأتي من حيث كونها دالة زوجية أو فردية:</p>
+<p><b>(أ) <span dir="ltr">f(x) = x²</span></b> ، مجال <span dir="ltr">f = ℝ</span><br>لكل <span dir="ltr">x ∈ ℝ</span>، <span dir="ltr">−x ∈ ℝ</span>، ويكون: <span dir="ltr">f(−x) = (−x)² = x² = f(x)</span>. أي أن <span dir="ltr">f(−x) = f(x)</span> ← الدالة زوجية.</p>
+<p><b>(ب) <span dir="ltr">f(x) = x³</span></b> ، مجال <span dir="ltr">f = ℝ</span><br><span dir="ltr">f(−x) = (−x)³ = −x³ = −f(x)</span>. أي أن <span dir="ltr">f(−x) = −f(x)</span> ← الدالة فردية.</p>
+<p><b>(ج) <span dir="ltr">f(x) = √(x + 3)</span></b><br>مجال <span dir="ltr">f = [−3, ∞[</span>، والمجال غير متماثل حول الصفر (مثلًا 4 في المجال و<span dir="ltr">−4</span> مش في المجال)، فالدالة ليست زوجية وليست فردية.</p>
+<p><b>(د) <span dir="ltr">f(x) = cos x</span></b> ، مجال <span dir="ltr">f = ℝ</span><br><span dir="ltr">f(−x) = cos(−x) = cos x = f(x)</span> ← الدالة زوجية.</p>
+</div>
+<p><b>ملاحظة عامة:</b> دالة القوى <span dir="ltr">f(x) = xⁿ</span> حيث <span dir="ltr">n ∈ ℝ، n ≠ 0</span> تكون زوجية عندما n عدد زوجي، وفردية عندما n عدد فردي.</p>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x⁴ + 3x²</span> زوجية ولا فردية؟</summary><div class="ans">زوجية، لأن كل القوى زوجية: <span dir="ltr">f(−x) = x⁴ + 3x² = f(x)</span>.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x³ + x</span> زوجية ولا فردية؟</summary><div class="ans">فردية: <span dir="ltr">f(−x) = −x³ − x = −(x³ + x) = −f(x)</span>.</div></details>
+</div>
+
+<h3>خواص جمع وضرب الدوال الزوجية والفردية</h3>
+<p>إذا كان كل من f وg دالة زوجية، وكان كل من r وm دالة فردية، فإن:</p>
 <div class="table-scroll"><table>
-<thead><tr><th>الحالة</th><th>القاعدة</th></tr></thead>
+<thead><tr><th>العملية</th><th>الناتج</th></tr></thead>
 <tbody>
-<tr><td><span dir="ltr">x &lt; 0</span></td><td><span dir="ltr">f(x) = x + 1</span></td></tr>
-<tr><td><span dir="ltr">x ≥ 0</span></td><td><span dir="ltr">f(x) = x²</span></td></tr>
+<tr><td><span dir="ltr">f + g</span></td><td>دالة زوجية</td></tr>
+<tr><td><span dir="ltr">r + m</span></td><td>دالة فردية</td></tr>
+<tr><td><span dir="ltr">f × g</span></td><td>دالة زوجية</td></tr>
+<tr><td><span dir="ltr">r × m</span></td><td>دالة زوجية</td></tr>
+<tr><td><span dir="ltr">f × r</span></td><td>دالة فردية</td></tr>
+<tr><td><span dir="ltr">f + r</span></td><td>ليست زوجية وليست فردية</td></tr>
 </tbody></table></div>
-<p>وبنحسب قيمة الدالة عند أي نقطة من القاعدة اللي بتحقق شرطها: <span dir="ltr">f(−2) = −2 + 1 = −1</span>، و<span dir="ltr">f(3) = 9</span>. وبنرسمها بترسم كل قاعدة على الفترة بتاعتها بس.</p>
+<div class="note note-tip"><b>إزاي تحفظها:</b> فكّر فيها زي إشارات: زوجي = موجب، فردي = سالب. جمع زوجي مع زوجي = زوجي (زي موجب + موجب). جمع فردي مع فردي = فردي. الضرب: زوجي × زوجي = زوجي، فردي × فردي = زوجي (سالب × سالب = موجب)، زوجي × فردي = فردي. لكن الجمع بين زوجي وفردي بيديك دالة مش من النوعين.</div>
 
-<h2><span class="n">٣</span> الدرس ٢-١: بعض خواص الدوال</h2>
-<ul>
-<li><b>دالة زوجية:</b> <span dir="ltr">f(−x) = f(x)</span> — منحناها متماثل حول محور y.</li>
-<li><b>دالة فردية:</b> <span dir="ltr">f(−x) = −f(x)</span> — منحناها متماثل حول نقطة الأصل.</li>
-<li><b>دالة واحدة لواحد (one-to-one):</b> كل قيمة في المدى ليها قيمة واحدة في المجال.</li>
-<li><b>الدالة الثابتة:</b> <span dir="ltr">f(x) = c</span> — خط أفقي.</li>
-</ul>
-<p><b>الدالة المركبة:</b> <span dir="ltr">(f ∘ g)(x) = f(g(x))</span>، ومجالها هو قيم x اللي في مجال g والناتج منها في مجال f.</p>
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x²</span> و<span dir="ltr">g(x) = x³</span>. نوع <span dir="ltr">(f × g)</span>؟</summary><div class="ans"><span dir="ltr">(f × g)(x) = x⁵</span>، قوة فردية ← دالة فردية. ومطابق للقاعدة: زوجي × فردي = فردي.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x² + x</span>. نوعها؟</summary><div class="ans">ليست زوجية وليست فردية، لأن <span dir="ltr">f(−x) = x² − x</span>، وهي لا تساوي <span dir="ltr">f(x)</span> ولا <span dir="ltr">−f(x)</span>.</div></details>
+</div>
 
-<h2><span class="n">٤</span> الدرس ٣-١: اطراد الدوال</h2>
-<p><b>الدالة المتزايدة:</b> لما x تزيد، y تزيد. <b>الدالة المتناقصة:</b> لما x تزيد، y تقل.</p>
-<p>بنختبر الاطراد من الفرق: <span dir="ltr">f(x₂) − f(x₁)</span> على <span dir="ltr">x₂ − x₁</span> — لو موجب يبقى تزايد، ولو سالب يبقى تناقص.</p>
+<h3>الدالة الأحادية (واحد لواحد)</h3>
+<p>الدالة <span dir="ltr">f : D → ℝ</span> تسمى <b>دالة أحادية</b> (One-to-One) إذا كان: لكل <span dir="ltr">a، b ∈ D</span> ، <span dir="ltr">f(a) = f(b)</span> فإن <span dir="ltr">a = b</span>. أو بما يكافئها: لكل <span dir="ltr">a ≠ b</span> فإن <span dir="ltr">f(a) ≠ f(b)</span>.</p>
+<p>معناها ببساطة: مفيش قيمتين مختلفتين في المجال بيطلع منهم نفس الصورة. وده اللي بيخلّي الدالة قابلة للعكس (وهنستخدمه في الدرس ٢-٤).</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ)</b> أثبت أن الدالة <span dir="ltr">f(x) = x + 2</span> دالة أحادية، مجال <span dir="ltr">f = ℝ</span>.</p>
+<p>لكل <span dir="ltr">a، b ∈ ℝ</span> فإن <span dir="ltr">f(a) = a + 2</span> ، <span dir="ltr">f(b) = b + 2</span>.</p>
+<p>بوضع <span dir="ltr">f(a) = f(b)</span> ← <span dir="ltr">a + 2 = b + 2</span>، وبحذف ٢ من الطرفين ← <span dir="ltr">a = b</span>.</p>
+<p>لذلك فإن f دالة أحادية.</p>
+<p><b>(ب)</b> أثبت أن <span dir="ltr">f(x) = (3x − 5) / (x − 2)</span> دالة أحادية، مجال <span dir="ltr">f = ℝ − {2}</span>.</p>
+<p>لكل <span dir="ltr">a، b ∈ ℝ − {2}</span> فإن <span dir="ltr">f(a) = (3a − 5)/(a − 2)</span> ، <span dir="ltr">f(b) = (3b − 5)/(b − 2)</span>.</p>
+<p>بوضع <span dir="ltr">f(a) = f(b)</span> والضرب التبادلي:</p>
+<div class="formula">(3a − 5)(b − 2) = (3b − 5)(a − 2)</div>
+<div class="formula">3ab − 6a − 5b + 10 = 3ab − 6b − 5a + 10</div>
+<p>بالحذف والتبسيط: <span dir="ltr">−a = −b</span> يعني <span dir="ltr">a = b</span>. لذلك فإن f دالة أحادية.</p>
+</div>
 
-<h2><span class="n">٥</span> الدرس ٤-١: التمثيل البياني والتحويلات الهندسية</h2>
-<p>التحويلات اللي بتغير شكل المنحنى:</p>
-<ul>
-<li><b>الإزاحة الرأسية:</b> <span dir="ltr">f(x) + k</span> — المنحنى يطلع لفوق بمقدار k أو ينزل.</li>
-<li><b>الإزاحة الأفقية:</b> <span dir="ltr">f(x − h)</span> — المنحنى يتحرك يمين أو شمال.</li>
-<li><b>التمدد:</b> <span dir="ltr">a·f(x)</span> بتمدد رأسي، و <span dir="ltr">f(bx)</span> بضغط أفقي.</li>
-<li><b>الانعكاس:</b> <span dir="ltr">−f(x)</span> حول محور x، و <span dir="ltr">f(−x)</span> حول محور y.</li>
-</ul>
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: أثبت إن <span dir="ltr">f(x) = 2x − 3</span> دالة أحادية.</summary><div class="ans"><span dir="ltr">f(a) = f(b) ← 2a − 3 = 2b − 3 ← 2a = 2b ← a = b</span>. إذن الدالة أحادية.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = |x|</span> أحادية؟</summary><div class="ans">لأ. <span dir="ltr">f(2) = f(−2) = 2</span> مع إن <span dir="ltr">2 ≠ −2</span>، فقيمتين مختلفتين طلع منهم نفس الصورة.</div></details>
+</div>
 
-<h2><span class="n">٦</span> الدرس ٥-١: حل معادلات ومتباينات القيمة المطلقة</h2>
-<p>القيمة المطلقة <span dir="ltr">|x|</span> معناها البعد عن الصفر دايمًا موجب.</p>
-<p>القاعدة الأساسية: <span dir="ltr">|A| = k</span> (و k أكبر من صفر) معناها <span dir="ltr">A = k</span> أو <span dir="ltr">A = −k</span>.</p>
-<p>وفي المتباينات: <span dir="ltr">|A| &lt; k</span> معناها <span dir="ltr">−k &lt; A &lt; k</span>، و <span dir="ltr">|A| &gt; k</span> معناها <span dir="ltr">A &gt; k</span> أو <span dir="ltr">A &lt; −k</span>.</p>
-<div class="note note-warn"><b>خد بالك:</b> في المتباينة اللي فيها قيمة مطلقة، الحل بيطلع على صورة فترات، مش رقم واحد.</div>
+<h3>اختبار الخط الأفقي</h3>
+<p>الدالة <span dir="ltr">f : D → ℝ</span> تكون أحادية إذا كان الخط الأفقي (الموازي لمحور السينات) عند كل عنصر من عناصر مدى الدالة يقطع منحنى الدالة في نقطة واحدة.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>بيّن أن الدالة <span dir="ltr">f : ℝ → ℝ</span> حيث <span dir="ltr">f(x) = x²</span> ليست دالة أحادية.</p>
+<p><b>الحل:</b> <span dir="ltr">f(2) = (2)² = 4</span> ، و<span dir="ltr">f(−2) = (−2)² = 4</span>.</p>
+<p>إذن <span dir="ltr">f(2) = f(−2)</span> مع أن <span dir="ltr">2 ≠ −2</span> ← الدالة ليست أحادية.</p>
+<p>ونلاحظ أن الخط الأفقي عند ص = ٤ يناظر قيمتين غير متساويتين للمتغير x هما ٢ و<span dir="ltr">−2</span>.</p>
+</div>
+<div class="note note-tip"><b>فرق مهم:</b> الخط الرأسي بيقولك «دالة ولا مش دالة»، والخط الأفقي بيقولك «أحادية ولا لأ». الاتنين مش نفس السؤال.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x³</span> أحادية؟</summary><div class="ans">أيوه. لو <span dir="ltr">a³ = b³</span> يبقى <span dir="ltr">a = b</span>، وأي خط أفقي بيقطع المنحنى في نقطة واحدة.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x²</span> على المجال <span dir="ltr">[0, ∞[</span> أحادية؟</summary><div class="ans">أيوه، لأننا قصرنا المجال على الجزء اللي فيه الدالة بتزيد باستمرار، فمفيش قيمتين مختلفتين بنفس المربع.</div></details>
+</div>
+
+<h2><span class="n">٤</span> الدرس ١-٣: اطراد الدوال</h2>
+<p>الاطراد هو ببساطة: الدالة بتزيد ولا بتقل ولا واقفة زي ما هي؟ الدرس ده بيخليك تقرا ده من الرسم، وبتعريف دقيق بالرموز، وفي الآخر بتستخدم برنامج رسم زي <span dir="ltr">GeoGebra</span> تتأكد بنفسك.</p>
+
+<h3>تزايد الدالة وتناقصها وثباتها</h3>
+<p>فكّر في رسم بياني لدرجات الحرارة على مدار اليوم: في فترات الحرارة بتقل، وفترات بتزيد، وفترات بتفضل ثابتة. نفس الكلام بنقوله على أي دالة:</p>
+<p><b>تزايد الدالة:</b> يقال للدالة إنها <b>تزايدية</b> في الفترة <span dir="ltr">]a, b[</span> إذا كان لكل <span dir="ltr">x₁، x₂ ∈ ]a, b[</span> حيث <span dir="ltr">x₁ < x₂</span> فإن <span dir="ltr">f(x₁) < f(x₂)</span>.</p>
+<p><b>تناقص الدالة:</b> يقال للدالة إنها <b>تناقصية</b> في الفترة <span dir="ltr">]c, d[</span> إذا كان لكل <span dir="ltr">x₁، x₂ ∈ ]c, d[</span> حيث <span dir="ltr">x₁ < x₂</span> فإن <span dir="ltr">f(x₁) > f(x₂)</span>.</p>
+<p><b>ثبوت الدالة:</b> يقال للدالة إنها <b>ثابتة</b> في الفترة <span dir="ltr">]L, m[</span> إذا كان لكل <span dir="ltr">x₁، x₂ ∈ ]L, m[</span> حيث <span dir="ltr">x₁ < x₂</span> فإن <span dir="ltr">f(x₁) = f(x₂)</span>.</p>
+<div class="note note-tip"><b>بالبلدي:</b> زوّد x شوية، وشوف <span dir="ltr">f(x)</span> عمل إيه. طلع معاك لفوق ← تزايدية. نزل معاك لتحت ← تناقصية. فضل زي ما هو ← ثابتة.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = 3x + 1</span> تزايدية ولا تناقصية على ℝ؟</summary><div class="ans">تزايدية، لأن معامل x موجب: كل ما x يزيد، <span dir="ltr">3x + 1</span> يزيد.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = −2x + 5</span>؟</summary><div class="ans">تناقصية على ℝ، لأن معامل x سالب.</div></details>
+</div>
+
+<h3>قراءة الاطراد من الرسم</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>ابحث اطراد الدالة الممثلة في الشكل البياني المقابل.</p>
+<p><b>الحل:</b> بنمشي على المنحنى من الشمال لليمين:</p>
+<p>الدالة <b>تناقصية</b> في الفترة <span dir="ltr">]−∞, 0[</span> (المنحنى نازل).</p>
+<p>الدالة <b>تزايدية</b> في الفترة <span dir="ltr">]0, 2[</span> (المنحنى طالع).</p>
+<p>الدالة <b>ثابتة</b> في الفترة <span dir="ltr">]2, ∞[</span> (المنحنى أفقي).</p>
+</div>
+<div class="note note-warn"><b>خد بالك:</b> الاطراد بيتقاس على <b>فترة</b>، مش على نقطة. ومينفعش تقول «الدالة تناقصية عند ٠»، الصح: تناقصية في الفترة اللي قبل الصفر.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x²</span> اطرادها إيه؟</summary><div class="ans">تناقصية في <span dir="ltr">]−∞, 0]</span> وتزايدية في <span dir="ltr">[0, ∞[</span>.</div></details>
+<details><summary>تدريب سريع: دالة ثابتة في كل مجالها، شكلها إيه؟</summary><div class="ans">خط أفقي، وقاعدتها <span dir="ltr">f(x) = c</span> حيث c ثابت، ومداها <span dir="ltr">{c}</span>.</div></details>
+</div>
+
+<h3>المجال والمدى والاطراد مع بعض</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>يوضح كل شكل من الأشكال البيانية التالية منحنى الدالة f حيث <span dir="ltr">y = f(x)</span>. استنتج من الرسم مجال ومدى الدالة وابحث اطرادها.</p>
+<p><b>(أ) خط مستقيم مار بنقطة الأصل وطالع:</b> مجال <span dir="ltr">f = ℝ</span> ، مدى <span dir="ltr">f = ℝ</span> ، الدالة تزايدية في <span dir="ltr">]−∞, ∞[</span>.</p>
+<p><b>(ب) منحنيان خطّان طالعان بفراغ بينهم:</b> مجال <span dir="ltr">f = ]−∞, 2] ∪ [2, ∞[</span> ، مدى الدالة <span dir="ltr">= ℝ</span> ، الدالة تزايدية في <span dir="ltr">]−∞, 2]</span> وأيضًا في <span dir="ltr">[2, ∞[</span>.</p>
+<p><b>(ج) خط أفقي ثم خط نازل:</b> مجال <span dir="ltr">f = ]−∞, ∞[</span> ، مدى <span dir="ltr">f = [4, ∞[</span> ، الدالة ثابتة في <span dir="ltr">]−∞, 1]</span> وتناقصية في <span dir="ltr">[1, ∞[</span>.</p>
+</div>
+<div class="note note-tip"><b>ترتيب الشغل:</b> الأول المجال (من الشمال لليمين على محور السينات)، بعدين المدى (من تحت لفوق على محور الصادات)، بعدين الاطراد (نازل ولا طالع ولا واقف).</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: لو الدالة تزايدية على مجالها كله، هل هي أحادية؟</summary><div class="ans">أيوه. الدالة اللي بتزيد باستمرار مفيش قيمتين مختلفتين بيطلع منهم نفس الصورة، فهي أحادية.</div></details>
+<details><summary>تدريب سريع: والدالة اللي بتنقص باستمرار؟</summary><div class="ans">أحادية برضه، وبنفس السبب: كل ما x يزيد الصورة تقل، فمستحيل قيمتين مختلفتين يدوا نفس الناتج.</div></details>
+</div>
+
+<h2><span class="n">٥</span> الدرس ١-٤: التمثيل البياني للدوال والتحويلات الهندسية</h2>
+<p>الدرس ده أهم درس في الوحدة، لأنه بيديك مفتاح: بدل ما ترسم كل دالة من الأول بنقط كتير، تبدأ من منحنى دالة أساسية بتعرفه، وتحرّكه يمين وشمال وفوق وتحت، وتقلبه، وتفرده. الاسم العلمي للحركات دي: التحويلات الهندسية.</p>
+
+<h3>أولًا: منحنيات بعض الدوال الأساسية</h3>
+<p>الدالة كثيرة الحدود من الدرجة n صورتها العامة:</p>
+<div class="formula">f(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀</div>
+<p>حيث n عدد صحيح غير سالب، و <span dir="ltr">aₙ ≠ 0</span>. لو <span dir="ltr">n = 1</span> فهي دالة خطية، ولو <span dir="ltr">n = 2</span> فهي دالة تربيعية، ولو <span dir="ltr">n = 3</span> فهي دالة تكعيبية.</p>
+<p>والدوال الأساسية اللي لازم تكون منحياتها في دماغك:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>الدالة</th><th>المجال</th><th>المدى</th><th>الزوجية</th><th>الاطراد</th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr">f(x) = x</span></td><td>ℝ</td><td>ℝ</td><td>فردية</td><td>تزايدية في ℝ</td></tr>
+<tr><td><span dir="ltr">f(x) = x²</span></td><td>ℝ</td><td><span dir="ltr">[0, ∞[</span></td><td>زوجية</td><td>تناقصية في <span dir="ltr">]−∞, 0]</span> وتزايدية في <span dir="ltr">[0, ∞[</span></td></tr>
+<tr><td><span dir="ltr">f(x) = x³</span></td><td>ℝ</td><td>ℝ</td><td>فردية</td><td>تزايدية في ℝ</td></tr>
+<tr><td><span dir="ltr">f(x) = |x|</span></td><td>ℝ</td><td><span dir="ltr">[0, ∞[</span></td><td>زوجية</td><td>تناقصية في <span dir="ltr">]−∞, 0]</span> وتزايدية في <span dir="ltr">[0, ∞[</span></td></tr>
+<tr><td><span dir="ltr">f(x) = 1/x</span></td><td><span dir="ltr">ℝ − {0}</span></td><td><span dir="ltr">ℝ − {0}</span></td><td>فردية</td><td>تناقصية في <span dir="ltr">]−∞, 0[</span> وأيضًا في <span dir="ltr">]0, ∞[</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note note-tip"><b>شكل الدالة ١/س:</b> فرعين، واحد في الربع الأول وواحد في الربع الثالث، ومحورا الإحداثيات هما خطّا تقارب للمنحنى، يعني المنحنى بيقرب منهم ومش بيلمسهم.</div>
+
+<div class="example"><div class="label">مثال من الكتاب: تساوي دالتين</div>
+<p>أوجد قيم a، c التي تجعل الدالة f تساوي الدالة g حيث:</p>
+<div class="formula">f(x) = (ax + 5)² ، g(x) = 9x² + 30x + c − 4</div>
+<p><b>الحل:</b> نفك القوس الأول:</p>
+<div class="formula">f(x) = a²x² + 10ax + 25</div>
+<p>ونساوي بمعاملات الحدود المتشابهة:</p>
+<p>معامل <span dir="ltr">x²</span>: <span dir="ltr">a² = 9</span> ← <span dir="ltr">a = ±3</span>.</p>
+<p>معامل x: <span dir="ltr">10a = 30</span> ← <span dir="ltr">a = 3</span> (وده اللي يوافق الشرط الأول، فنرفض <span dir="ltr">−3</span>).</p>
+<p>الحد المطلق: <span dir="ltr">25 = c − 4</span> ← <span dir="ltr">c = 29</span>.</p>
+<p>إذن <span dir="ltr">a = 3</span> و <span dir="ltr">c = 29</span>.</p>
+</div>
+<div class="note note-warn"><b>ليه رفضنا −٣؟</b> لأن <span dir="ltr">a = −3</span> بيدي معامل x يساوي <span dir="ltr">−30</span>، والدالة g معاملها <span dir="ltr">+30</span>. الشرطان لازم يتحققوا مع بعض.</div>
+
+<div class="example"><div class="label">مثال من الكتاب: دالة معرفة بقاعدتين</div>
+<p>ارسم منحنى الدالة f حيث:</p>
+<p>الدالة معرفة بقاعدتين: الأولى لما <span dir="ltr">x &lt; 2</span>، والتانية لما <span dir="ltr">x &gt; 2</span>.</p><div class="formula">f(x) = x²</div><div class="formula">f(x) = 4</div>
+<p><b>الحل:</b> نرسم القوس <span dir="ltr">y = x²</span> وناخد الجزء اللي فيه <span dir="ltr">x < 2</span> بس، وبعدين الخط الأفقي <span dir="ltr">y = 4</span> للجزء اللي فيه <span dir="ltr">x > 2</span> بس.</p>
+<p>المجال <span dir="ltr">= ℝ − {2}</span>، لأن <span dir="ltr">x = 2</span> مش داخل في أي قاعدة.</p>
+<p>المدى <span dir="ltr">= [0, ∞[</span>، لأن القوس بيغطي من ٠ لحد ٤ (مش شامل ٤)، والخط الأفقي بيغطي القيمة ٤ وحدها.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = x³</span> زوجية ولا فردية؟ وليه؟</summary><div class="ans">فردية، لأن <span dir="ltr">f(−x) = (−x)³ = −x³ = −f(x)</span>.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = 1/x</span> مداها إيه؟</summary><div class="ans"><span dir="ltr">ℝ − {0}</span>، لأن الكسر <span dir="ltr">1/x</span> عمره ما يساوي صفر.</div></details>
+</div>
+
+<h3>ثانيًا: الإزاحة الرأسية</h3>
+<p>رسم المنحنى <span dir="ltr">y = f(x) + b</span> هو نفس منحنى <span dir="ltr">y = f(x)</span> بإزاحة رأسية قدرها b وحدة: لفوق لو <span dir="ltr">b > 0</span>، ولتحت لو <span dir="ltr">b < 0</span>.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>في الشكل المقابل: منحنى <span dir="ltr">f(x) = |x|</span>، ومنحنى <span dir="ltr">r(x) = |x| − 3</span> هو نفسه بإزاحة ٣ وحدات في اتجاه y⁻، ومنحنى <span dir="ltr">q(x) = |x| + 2</span> هو نفسه بإزاحة ٢ وحدة في اتجاه y⁺.</p>
+<p>وبالتالي: مدى f هو <span dir="ltr">[0, ∞[</span>، ومدى r هو <span dir="ltr">[−3, ∞[</span>، ومدى q هو <span dir="ltr">[2, ∞[</span>.</p>
+</div>
+<div class="note note-tip"><b>قاعدة سريعة:</b> الإزاحة الرأسية بتغيّر المدى، ومابتغيّرش المجال. الأصل بيتحرك معاك، والصفر بتاع الدالة بيتحرك كمان.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: مدى <span dir="ltr">f(x) = x² − 5</span> إيه؟</summary><div class="ans"><span dir="ltr">[−5, ∞[</span>، لأن <span dir="ltr">x²</span> أصغر قيمة ليها ٠، فنازل ٥ يبقى أصغر قيمة <span dir="ltr">−5</span>.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = √x + 3</span> مداها إيه؟</summary><div class="ans"><span dir="ltr">[3, ∞[</span>، لأن <span dir="ltr">√x ≥ 0</span> دايمًا.</div></details>
+</div>
+
+<h3>ثالثًا: الإزاحة الأفقية</h3>
+<p>رسم المنحنى <span dir="ltr">y = f(x + a)</span> هو نفس منحنى <span dir="ltr">y = f(x)</span> بإزاحة أفقية قدرها a وحدة، في اتجاه x⁻ (شمال) عندما <span dir="ltr">a > 0</span>، وفي اتجاه x⁺ (يمين) عندما <span dir="ltr">a < 0</span>.</p>
+<div class="note note-warn"><b>أشهر غلطة:</b> <span dir="ltr">f(x − 3)</span> بتزح المنحنى <b>يمين</b> ٣ وحدات، مش شمال. العلامة جوه القوس بتعمل عكس اتجاهها.</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>استخدم منحنى الدالة <span dir="ltr">f(x) = x²</span> لتمثيل كل من الدالتين:</p>
+<div class="formula">r(x) = (x − 2)² ، e(x) = (x + 3)²</div>
+<p><b>الحل:</b> منحنى r هو منحنى <span dir="ltr">f(x) = x²</span> بإزاحة وحدتين في الاتجاه الموجب لمحور السينات، ورأس المنحنى هي النقطة <span dir="ltr">(2, 0)</span>.</p>
+<p>ومنحنى e هو منحنى <span dir="ltr">f(x) = x²</span> بإزاحة ٣ وحدات في الاتجاه السالب لمحور السينات، ورأس المنحنى هي <span dir="ltr">(−3, 0)</span>.</p>
+</div>
+<div class="example"><div class="label">حاول أن تحل (بالحل)</div>
+<p>استخدم منحنى <span dir="ltr">f(x) = x²</span> لتمثيل <span dir="ltr">r(x) = (x + 4)²</span> و <span dir="ltr">e(x) = (x − 3)²</span>.</p>
+<p><b>الحل:</b> r إزاحة ٤ وحدات شمال، ورأسها <span dir="ltr">(−4, 0)</span>. و e إزاحة ٣ وحدات يمين، ورأسها <span dir="ltr">(3, 0)</span>. والمدى في الحالتين <span dir="ltr">[0, ∞[</span> زي الأصل.</p>
+</div>
+<p>ولو الإزاحتين مع بعض: المنحنى <span dir="ltr">y = f(x + a) + b</span> هو منحنى <span dir="ltr">y = f(x)</span> بإزاحة أفقية a ثم إزاحة رأسية b.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>ارسم منحنى الدالة <span dir="ltr">f(x) = 1/(x − 1) + 3</span> ومن الرسم حدد مدى الدالة وابحث اطرادها.</p>
+<p><b>الحل:</b> المنحنى هو منحنى <span dir="ltr">f(x) = 1/x</span> بإزاحة أفقية وحدة في اتجاه x⁺، ثم إزاحة رأسية ٣ وحدات في اتجاه y⁺. نقطة تماثل المنحنى هي <span dir="ltr">(1, 3)</span>.</p>
+<p>المدى <span dir="ltr">= ℝ − {3}</span>.</p>
+<p>الاطراد: تناقصية في <span dir="ltr">]−∞, 1[</span> وأيضًا في <span dir="ltr">]1, ∞[</span>.</p>
+</div>
+<div class="note note-teacher"><b>ملاحظة للمعلّم/الطالب:</b> الإزاحة الأفقية بتغيّر المجال، ومابتغيّرش المدى. لاحظ إن <span dir="ltr">x = 1</span> خرج من المجال، والقيمة ٣ خرجت من المدى.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: مجال <span dir="ltr">f(x) = 1/(x − 1)</span> إيه؟</summary><div class="ans"><span dir="ltr">ℝ − {1}</span>، لأن المقام يساوي صفر عند <span dir="ltr">x = 1</span>.</div></details>
+<details><summary>تدريب سريع: رأس منحنى <span dir="ltr">y = (x + 2)² − 5</span>؟</summary><div class="ans"><span dir="ltr">(−2, −5)</span>: إزاحة ٢ شمال و٥ تحت.</div></details>
+</div>
+
+<h3>رابعًا: الانعكاس في محور السينات</h3>
+<p>رسم المنحنى <span dir="ltr">y = −f(x)</span> هو نفس منحنى <span dir="ltr">y = f(x)</span> بانعكاس في محور السينات، يعني كل نقطة <span dir="ltr">(x, y)</span> بتبقى <span dir="ltr">(x, −y)</span>.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>باستخدام منحنيات الدوال الأساسية، ارسم منحنيات الدوال:</p>
+<div class="formula">r(x) = −(x − 3)² ، q(x) = 4 − |x + 3| ، e(x) = 1/(x − 3) − 2</div>
+<p><b>(أ) الحل:</b> منحنى r هو انعكاس لمنحنى <span dir="ltr">f(x) = x²</span> في محور السينات، ثم إزاحة أفقية ٣ وحدات في اتجاه x⁺، وتكون نقطة الرأس <span dir="ltr">(3, 0)</span> والمنحنى مفتوح لأسفل.</p>
+<p><b>(ب) الحل:</b> نكتبها <span dir="ltr">q(x) = −|x + 3| + 4</span>. فهي انعكاس لمنحنى <span dir="ltr">f(x) = |x|</span> في محور السينات، ثم إزاحة أفقية ٣ وحدات في اتجاه x⁻، وإزاحة رأسية ٤ وحدات في اتجاه y⁺، ونقطة بدء الشعاعين هي <span dir="ltr">(−3, 4)</span> والمنحنى مفتوح لأسفل.</p>
+<p><b>(ج) الحل:</b> منحنى e هو انعكاس لمنحنى <span dir="ltr">f(x) = 1/x</span> في محور السينات، ثم إزاحة أفقية ٣ وحدات في اتجاه x⁺، وإزاحة رأسية ٢ وحدة في اتجاه y⁻، ونقطة تماثل المنحنى هي <span dir="ltr">(3, −2)</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: مدى <span dir="ltr">f(x) = −x²</span> إيه؟</summary><div class="ans"><span dir="ltr">]−∞, 0]</span>، لأن الانعكاس بيقلب الاتجاه.</div></details>
+<details><summary>تدريب سريع: مدى <span dir="ltr">q(x) = 4 − |x + 3|</span>؟</summary><div class="ans"><span dir="ltr">]−∞, 4]</span>، أكبر قيمة ٤ عند <span dir="ltr">x = −3</span>، وبتقل بعد كده.</div></details>
+</div>
+
+<h3>خامسًا: تمدد منحنى الدالة (التمدد الرأسي)</h3>
+<p>رسم المنحنى <span dir="ltr">y = a f(x)</span> هو تمدد رأسي لمنحنى <span dir="ltr">y = f(x)</span> إذا كان <span dir="ltr">a > 1</span>، وانكماش رأسي إذا كان <span dir="ltr">0 < a < 1</span>.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>استخدم منحنى الدالة <span dir="ltr">f(x) = |x|</span> لتمثيل كل من الدالتين:</p>
+<div class="formula">r(x) = 3|x| ، e(x) = 2|x − 7| + 2</div>
+<p><b>(أ) الحل:</b> منحنى r هو تمدد رأسي لمنحنى f بمعامل <span dir="ltr">3 > 1</span>، وعلى ذلك فإن لكل <span dir="ltr">(x, y)</span> على منحنى f يكون <span dir="ltr">(x, 3y)</span> على منحنى r.</p>
+<p><b>(ب) الحل:</b> منحنى e هو نفس منحنى r بإزاحة أفقية ٧ وحدات في اتجاه x⁺، وإزاحة رأسية ٢ وحدة في اتجاه y⁺، ونقطة بدء الشعاعين <span dir="ltr">(7, 2)</span>.</p>
+</div>
+<div class="note note-tip"><b>الفرق بين التمدد والإزاحة:</b> الإزاحة بتحرّك المنحنى كله من غير ما تغيّر شكله. التمدد بيشدّ المنحنى لفوق أو بيسطّحه، فبيغيّر شكله.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">y = 0.5x²</span> تمدد ولا انكماش؟</summary><div class="ans">انكماش رأسي، لأن المعامل بين صفر وواحد، فالمنحنى بيبقى أعرض من <span dir="ltr">x²</span>.</div></details>
+<details><summary>تدريب سريع: مجال <span dir="ltr">r(x) = 3|x|</span> ومداها؟</summary><div class="ans">المجال ℝ، والمدى <span dir="ltr">[0, ∞[</span>. التمدد الرأسي مابيغيّرش المجال ولا بيغيّر إشارة المدى.</div></details>
+</div>
+
+<h3>سادسًا: التحويلات على دوال الجيب وجيب التمام</h3>
+<p>نفس القواعد بتشتغل مع الدوال المثلثية. جرّبها في GeoGebra: ارسم <span dir="ltr">f(x) = sin x</span>، وبعدين <span dir="ltr">g(x) = sin(x + π/3)</span> بلون تاني وقارن.</p>
+<p>من الرسم نستنتج إن منحنى <span dir="ltr">sin(x + π/3)</span> هو إزاحة أفقية لمنحنى <span dir="ltr">sin x</span> بمقدار <span dir="ltr">π/3</span> جهة اليسار على محور السينات، ومداه هو <span dir="ltr">[−1, 1]</span> زي الأصل.</p>
+<div class="note note-warn"><b>خد بالك:</b> الدالة <span dir="ltr">sin(x + π/3)</span> ليست زوجية وليست فردية، لأن منحناها متماثل حول محور الصادات ولا حول نقطة الأصل.</div>
+<p>ولو أضفنا بره الدالة: <span dir="ltr">r(x) = sin x + 2</span> هي نفس منحنى <span dir="ltr">sin x</span> بإزاحة رأسية مقدارها وحدتان لأعلى، ومداها بيبقى <span dir="ltr">[1, 3]</span>، وهي كذلك ليست زوجية ولا فردية.</p>
+<div class="example"><div class="label">تدريب من الكتاب (بالحل)</div>
+<p>صف التحويلات الهندسية لمنحنى <span dir="ltr">f(x) = sin x</span> التي ترسم منحنى r، ثم اكتب قاعدة r ودلّالها وحدد مداها وابحث اطرادها، إذا كان منحنى r هو منحنى f بعد إزاحة رأسية وحدتين لأعلى.</p>
+<p><b>الحل:</b> القاعدة <span dir="ltr">r(x) = sin x + 2</span>، والدالة r معرّفة لكل <span dir="ltr">x ∈ ℝ</span>، والمدى <span dir="ltr">[1, 3]</span>. وهي تزايدية في <span dir="ltr">]−π/2, π/2[</span> وتناقصية في <span dir="ltr">]π/2, 3π/2[</span>، وهكذا بتتكرر كل ٢π.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: مدى <span dir="ltr">f(x) = cos x − 1</span>؟</summary><div class="ans"><span dir="ltr">[−2, 0]</span>، لأن مدى <span dir="ltr">cos x</span> هو <span dir="ltr">[−1, 1]</span> ونازل واحد.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">y = sin(x − π/4)</span> إزاحة في أي اتجاه وبكام؟</summary><div class="ans">إزاحة أفقية <span dir="ltr">π/4</span> في اتجاه x⁺ (يمين)، لأن العلامة جوه القوس سالبة.</div></details>
+</div>
+
+<h2><span class="n">٦</span> الدرس ١-٥: حل معادلات ومتباينات القيمة المطلقة</h2>
+<p>القيمة المطلقة |س| معناها البعد عن الصفر على خط الأعداد، فهي عمرها ما تبقى سالبة. والدرس ده بيوريك حل معادلات ومتباينات فيها قيمة مطلقة بطريقتين: بالرسم البياني (بتشوف نقط التقاطع)، وبالجبر (بتشيل علامة القيمة المطلقة بقاعدتين).</p>
+
+<h3>أولًا: الحل البياني</h3>
+<p>لو عندك المعادلة <span dir="ltr">f(x) = g(x)</span>، حلّها هو مجموعة السينات بتاعة نقط تقاطع المنحنيين. والمنحنيات ممكن تتقاطع في نقطة، أو نقطتين، أو ما تتقاطعش خالص، أو تتقاطع في عدد لا نهائي من النقط — على حسب شكل كل منحنى.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>حل المعادلة: <span dir="ltr">|x − 3| = 5</span> بيانيًا وجبريًا.</p>
+<p><b>الحل البياني:</b> نرسم منحنى الدالة <span dir="ltr">f(x) = |x − 3|</span> (هو منحنى <span dir="ltr">|x|</span> بإزاحة ٣ وحدات في اتجاه x⁺)، ونرسم <span dir="ltr">g(x) = 5</span> وهو مستقيم مواز لمحور السينات ويمر بالنقطة <span dir="ltr">(0, 5)</span>.</p>
+<p>المنحنيان يتقاطعان في النقطتين <span dir="ltr">(−2, 5)</span> و <span dir="ltr">(8, 5)</span>.</p>
+<p>إذن مجموعة الحل هي: <span dir="ltr">{−2, 8}</span>.</p>
+<p><b>الحل الجبري:</b> من تعريف القيمة المطلقة:</p>
+<p>الدالة معرفة بقاعدتين:</p><div class="formula">f(x) = x − 3</div><div class="formula">f(x) = −(x − 3)</div>
+<p>عندما <span dir="ltr">x ≥ 3</span>: <span dir="ltr">x − 3 = 5</span> ← <span dir="ltr">x = 8</span>، وهي تنتمي إلى <span dir="ltr">[3, ∞[</span> ✓</p>
+<p>عندما <span dir="ltr">x < 3</span>: <span dir="ltr">−x + 3 = 5</span> ← <span dir="ltr">x = −2</span>، وهي تنتمي إلى <span dir="ltr">]−∞, 3[</span> ✓</p>
+<p>إذن مجموعة الحل: <span dir="ltr">{−2, 8}</span>، وهي نفس نتيجة الحل البياني.</p>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>حل المعادلة: <span dir="ltr">|2x − 3| = x + 3</span> بيانيًا وجبريًا.</p>
+<p><b>الحل البياني:</b> <span dir="ltr">f(x) = |2x − 3| = 2|x − 3/2|</span>، فمنحناها هو منحنى <span dir="ltr">2|x|</span> بإزاحة أفقية <span dir="ltr">3/2</span> وحدة في اتجاه x⁺. و <span dir="ltr">g(x) = x + 3</span> مستقيم ميله ١ ويمر بالنقطة <span dir="ltr">(0, 3)</span>.</p>
+<p>نقط التقاطع هما <span dir="ltr">(0, 3)</span> و <span dir="ltr">(6, 9)</span>، إذن مجموعة الحل: <span dir="ltr">{0, 6}</span>.</p>
+<p><b>الحل الجبري:</b> نلاحظ أولًا إن الطرف الأيمن لازم يكون غير سالب، لأن الطرف الأيسر قيمة مطلقة، فنشترط <span dir="ltr">x ≥ −3</span>.</p>
+<p>نعيد تعريف القيمة المطلقة على فترتين:</p><div class="formula">|2x − 3| = 2x − 3</div><div class="formula">|2x − 3| = −2x + 3</div>
+<p>عندما <span dir="ltr">x ≥ 3/2</span>: <span dir="ltr">2x − 3 = x + 3</span> ← <span dir="ltr">x = 6</span> ∈ <span dir="ltr">[3/2, ∞[</span> ✓</p>
+<p>عندما <span dir="ltr">x < 3/2</span>: <span dir="ltr">−2x + 3 = x + 3</span> ← <span dir="ltr">3x = 0</span> ← <span dir="ltr">x = 0</span> ∈ <span dir="ltr">]−∞, 3/2[</span> ✓</p>
+<p>إذن مجموعة الحل: <span dir="ltr">{0, 6}</span>.</p>
+</div>
+<div class="note note-warn"><b>خطوة الناس بتنساها:</b> بعد ما تلاقي الجذور، ارجع تحط كل جذر في المعادلة الأصلية. في المثال اللي فات: <span dir="ltr">|2(0) − 3| = 3 = 0 + 3</span> ✓ و <span dir="ltr">|2(6) − 3| = 9 = 6 + 3</span> ✓. لو جذر ما حققش، يترفض.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">|x − 3| = |2x + 1|</span></summary><div class="ans">إما <span dir="ltr">x − 3 = 2x + 1</span> ← <span dir="ltr">x = −4</span>، أو <span dir="ltr">x − 3 = −2x − 1</span> ← <span dir="ltr">3x = 2</span> ← <span dir="ltr">x = 2/3</span>. مجموعة الحل <span dir="ltr">{−4, 2/3}</span>.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">|x + 7| = |x − 5|</span></summary><div class="ans">إما <span dir="ltr">x + 7 = x − 5</span> وهذا مستحيل، أو <span dir="ltr">x + 7 = −x + 5</span> ← <span dir="ltr">x = −1</span>. مجموعة الحل <span dir="ltr">{−1}</span>. تحقق: <span dir="ltr">|6| = |−6| = 6</span> ✓</div></details>
+</div>
+
+<h3>ثانيًا: بعض خواص القيمة المطلقة</h3>
+<p>الخواص دي هي أدواتك في الحل الجبري:</p>
+<div class="formula">|a × b| = |a| × |b|</div>
+<div class="formula">|a + b| ≤ |a| + |b|</div>
+<p>والتساوي في الخاصية الثانية بيحصل فقط لو العددين a، b لهما نفس الإشارة. مثلًا: <span dir="ltr">|4 + 5| = |4| + |5| = 9</span> ✓، لكن <span dir="ltr">|4 + (−5)| = 1</span> و <span dir="ltr">|4| + |−5| = 9</span>، فـ <span dir="ltr">1 < 9</span>.</p>
+<p>ومن أهم الخواص:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>الحالة</th><th>النتيجة</th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr">|x| = a</span> حيث <span dir="ltr">a ∈ ℝ⁺</span></td><td><span dir="ltr">x = a</span> أو <span dir="ltr">x = −a</span></td></tr>
+<tr><td><span dir="ltr">|x| = b</span> حيث <span dir="ltr">b ∈ ℝ⁻</span></td><td>لا يوجد حل (مجموعة الحل ∅)</td></tr>
+<tr><td><span dir="ltr">|a| = |b|</span></td><td><span dir="ltr">a = b</span> أو <span dir="ltr">a = −b</span></td></tr>
+<tr><td><span dir="ltr">|x|²</span></td><td><span dir="ltr">x²</span></td></tr>
+<tr><td><span dir="ltr">√(x²)</span></td><td><span dir="ltr">|x|</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note note-tip"><b>الخاصية الأخيرة بتظهر كتير:</b> لو لقيت <span dir="ltr">√(x² − 6x + 9)</span>، اعرف إن اللي تحت الجذر مربع كامل: <span dir="ltr">(x − 3)²</span>، فالجذر يساوي <span dir="ltr">|x − 3|</span> مش <span dir="ltr">x − 3</span>.</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد حل المعادلة جبريًا: <span dir="ltr">√(x² − 6x + 9) = 2x − 9</span></p>
+<p><b>الحل:</b> نلاحظ إن <span dir="ltr">x² − 6x + 9 = (x − 3)²</span>، فالمعادلة تبقى:</p>
+<div class="formula">|x − 3| = 2x − 9</div>
+<p>والطرف الأيمن لازم يكون غير سالب، أي <span dir="ltr">2x − 9 ≥ 0</span> ← <span dir="ltr">x ≥ 4.5</span>.</p>
+<p><b>أولًا</b> عندما <span dir="ltr">x ≥ 3</span>: <span dir="ltr">x − 3 = 2x − 9</span> ← <span dir="ltr">x = 6</span>، وهي أكبر من <span dir="ltr">4.5</span> ✓</p>
+<p><b>ثانيًا</b> عندما <span dir="ltr">x < 3</span>: <span dir="ltr">−x + 3 = 2x − 9</span> ← <span dir="ltr">3x = 12</span> ← <span dir="ltr">x = 4</span>، وهي لا تنتمي إلى <span dir="ltr">]−∞, 3[</span> ✗ فترفض.</p>
+<p>إذن مجموعة الحل: <span dir="ltr">{6}</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">|x| = −3</span></summary><div class="ans">مجموعة الحل ∅، لأن القيمة المطلقة ما تكونش سالبة أبدًا.</div></details>
+<details><summary>تدريب سريع: بسّط <span dir="ltr">√((x − 5)²)</span></summary><div class="ans"><span dir="ltr">|x − 5|</span>، ومينفعش تكتب <span dir="ltr">x − 5</span> على طول لأنها ممكن تكون سالبة.</div></details>
+</div>
+
+<h3>ثالثًا: حل المتباينات بيانيًا</h3>
+<p>لو رسمت منحنى <span dir="ltr">y₁ = f(x)</span> ومنحنى <span dir="ltr">y₂ = g(x)</span>، فحل المتباينة <span dir="ltr">f(x) < g(x)</span> هو الفترات اللي فيها منحنى f تحت منحنى g. ولو المتباينة <span dir="ltr">f(x) > g(x)</span>، فالفترات اللي فيها f فوق g.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>من الأشكال البيانية، أوجد مجموعة حل كل من المتباينات:</p>
+<p><b>(أ) <span dir="ltr">|2x| < 2</span>:</b> منحنى <span dir="ltr">|2x|</span> تحت المستقيم <span dir="ltr">y = 2</span> بين <span dir="ltr">x = −1</span> و <span dir="ltr">x = 1</span>، ومجموعة الحل هي <span dir="ltr">]−1, 1[</span>.</p>
+<p><b>(ب) <span dir="ltr">|2x + 6| ≤ 4</span>:</b> مجموعة الحل هي <span dir="ltr">[−5, −1]</span>، لأن <span dir="ltr">−4 ≤ 2x + 6 ≤ 4</span> ← <span dir="ltr">−10 ≤ 2x ≤ −2</span> ← <span dir="ltr">−5 ≤ x ≤ −1</span>.</p>
+<p><b>(ج) <span dir="ltr">|x − 2| > 3</span>:</b> منحنى <span dir="ltr">|x − 2|</span> فوق المستقيم <span dir="ltr">y = 3</span> في الخارج، ومجموعة الحل هي <span dir="ltr">]−∞, −1[ ∪ ]5, ∞[</span>.</p>
+</div>
+<div class="note note-tip"><b>القاعدة البصرية:</b> «أصغر من» ← الحل جوه الفترة بين الجذرين (محصور). «أكبر من» ← الحل بره الفترة (مشتت).</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">|x + 2| < 2</span></summary><div class="ans"><span dir="ltr">−2 < x + 2 < 2</span> ← <span dir="ltr">−4 < x < 0</span>، أي <span dir="ltr">]−4, 0[</span>.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">|2x + 6| > 4</span></summary><div class="ans"><span dir="ltr">2x + 6 > 4</span> ← <span dir="ltr">x > −1</span>، أو <span dir="ltr">2x + 6 < −4</span> ← <span dir="ltr">x < −5</span>. الحل <span dir="ltr">]−∞, −5[ ∪ ]−1, ∞[</span>.</div></details>
+</div>
+
+<h3>رابعًا: حل المتباينات جبريًا</h3>
+<p>القاعدتان اللي بتعتمد عليهما:</p>
+<p>متباينة أصغر من، بشرط أن a أكبر من صفر:</p><div class="formula">|x| < a  ⟺  −a < x < a</div>
+<p>ومتباينة أكبر من، بنفس الشرط:</p><div class="formula">|x| > a  ⟺  x > a</div><div class="formula">|x| > a  ⟺  x < −a</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد مجموعة حل كل من المتباينات على صورة فترة:</p>
+<p><b>(أ) <span dir="ltr">|x − 3| < 4</span>:</b> <span dir="ltr">−4 < x − 3 < 4</span>. نضيف ٣ للأطراف الثلاثة: <span dir="ltr">−1 < x < 7</span>. مجموعة الحل <span dir="ltr">]−1, 7[</span>.</p>
+<p><b>(ب) <span dir="ltr">√((x − 1)²) ≤ 4</span>:</b> الجذر يساوي <span dir="ltr">|x − 1|</span>، فتصبح <span dir="ltr">|x − 1| ≤ 4</span>، أي <span dir="ltr">−4 ≤ x − 1 ≤ 4</span> ← <span dir="ltr">−3 ≤ x ≤ 5</span>. مجموعة الحل <span dir="ltr">[−3, 5]</span>.</p>
+</div>
+
+<div class="example"><div class="label">مثال إضافي (محلول بالتفصيل)</div>
+<p>حل المتباينة: <span dir="ltr">|(3x − 1)/(x + 1)| ≤ 2</span></p>
+<p><b>الحل:</b> نبدأ بالشرط <span dir="ltr">x ≠ −1</span>، ثم نستخدم القاعدة:</p>
+<div class="formula">−2 ≤ (3x − 1)/(x + 1) ≤ 2</div>
+<p><b>الجزء الأول:</b> <span dir="ltr">(3x − 1)/(x + 1) ≤ 2</span> ← نطرح ٢ من الطرفين:</p>
+<div class="formula">(3x − 1 − 2x − 2)/(x + 1) ≤ 0  ⟹  (x − 3)/(x + 1) ≤ 0</div>
+<p>بجدول الإشارة: الحل <span dir="ltr">]−1, 3]</span>.</p>
+<p><b>الجزء الثاني:</b> <span dir="ltr">(3x − 1)/(x + 1) ≥ −2</span> ← نضيف ٢:</p>
+<div class="formula">(3x − 1 + 2x + 2)/(x + 1) ≥ 0  ⟹  (5x + 1)/(x + 1) ≥ 0</div>
+<p>بجدول الإشارة: الحل <span dir="ltr">]−∞, −1[ ∪ [−1/5, ∞[</span>.</p>
+<p><b>التقاطع بين الحلين:</b> <span dir="ltr">[−1/5, 3]</span>.</p>
+<p><b>التحقق:</b> عند <span dir="ltr">x = 0</span>: <span dir="ltr">|−1/1| = 1 ≤ 2</span> ✓. وعند <span dir="ltr">x = 3</span>: <span dir="ltr">|8/4| = 2 ≤ 2</span> ✓. وعند <span dir="ltr">x = −0.3</span> (خارج الحل): <span dir="ltr">|(−1.9)/(0.7)| ≈ 2.71 > 2</span> ✓ فاستبعادها صح.</p>
+</div>
+<div class="note note-warn"><b>تحذير مهم:</b> في متباينة فيها كسر، لازم تستبعد قيمة x اللي بتصفّر المقام، حتى لو ظهرت داخل الفترة.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">|x − 7| < 11</span></summary><div class="ans"><span dir="ltr">−11 < x − 7 < 11</span> ← <span dir="ltr">−4 < x < 18</span>، أي <span dir="ltr">]−4, 18[</span>.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">|2x − 3| ≥ 1</span></summary><div class="ans"><span dir="ltr">2x − 3 ≥ 1</span> ← <span dir="ltr">x ≥ 2</span>، أو <span dir="ltr">2x − 3 ≤ −1</span> ← <span dir="ltr">x ≤ 1</span>. الحل <span dir="ltr">]−∞, 1] ∪ [2, ∞[</span>.</div></details>
+<details><summary>تدريب سريع: اكتب <span dir="ltr">−4 < x < 4</span> على صورة قيمة مطلقة</summary><div class="ans"><span dir="ltr">|x| < 4</span>.</div></details>
+</div>
+
+<h3>خامسًا: تطبيق حياتي</h3>
+<div class="example"><div class="label">مثال من الكتاب: تخطيط المدن</div>
+<p>قطعة أرض محصورة بين منحنيي الدالتين f، g حيث <span dir="ltr">f(x) = |x − 3| − 2</span> و <span dir="ltr">g(x) = 3</span>. احسب مساحتها بالوحدات المربعة، وإذا كان طول الوحدة ٨ أمتار احسب مساحة الأرض بالأمتار المربعة.</p>
+<p><b>الحل:</b> نقط تقاطع المنحنيين:</p>
+<p>خطوات الحل:</p><div class="formula">|x − 3| − 2 = 3</div><div class="formula">|x − 3| = 5</div><div class="formula">x = 8</div><div class="formula">x = −2</div>
+<p>فالنقطتان <span dir="ltr">(−2, 3)</span> و <span dir="ltr">(8, 3)</span>، ورأس المنحنى عند <span dir="ltr">(3, −2)</span>.</p>
+<p>الأرض مثلث قاعدته <span dir="ltr">8 − (−2) = 10</span> وحدات، وارتفاعه <span dir="ltr">3 − (−2) = 5</span> وحدات.</p>
+<p>مساحة المثلث:</p><div class="formula">½ × 10 × 5 = 25</div>
+<p>وبما إن الوحدة = ٨ أمتار، فالوحدة المربعة = <span dir="ltr">8 × 8 = 64</span> مترًا مربعًا:</p>
+<div class="formula">25 × 64 = 1600</div>
+</div>
+<div class="note note-teacher"><b>فكرة الدرس كلها:</b> القيمة المطلقة = مسافة. فمعادلة <span dir="ltr">|x − 3| = 5</span> سؤالها الحقيقي: «إيه الأعداد اللي بعدها عن ٣ يساوي ٥؟» والجواب بديهي: ٨ و −٢. لو الطالب فهم ده، الحل الجبري يبقى مجرد تدوين.</div>
 
 <h2><span class="n">٧</span> الوحدة الثانية: الأسس واللوغاريتمات وتطبيقات عليها</h2>
-<p>الوحدة دي بتربط بين الدالة الأسية واللوغاريتمية، وبتوريك إنهم دالتين عكسيتين.</p>
 
-<h2><span class="n">٨</span> الأسس الكسرية والدالة الأسية</h2>
-<p><b>الأس الكسري:</b> <span dir="ltr">a^(m/n) = (ⁿ√a)^m</span>، و <span dir="ltr">a^(−n) = 1/aⁿ</span>.</p>
-<p><b>الدالة الأسية:</b> <span dir="ltr">f(x) = a^x</span> حيث a أكبر من صفر ومش بتساوي ١. مجالها كل الأعداد الحقيقية، ومداها الأعداد الموجبة بس.</p>
-<div class="note note-tip"><b>تطبيقات:</b> النمو السكاني، والفوائد المركبة، وتحلل المواد المشعة — كلها بتتكتب بدوال أسية.</div>
+<h2><span class="n">٨</span> الدرس ٢-١: الأسس الكسرية</h2>
+<p>إحنا اتعلمنا إن <span dir="ltr">2³ = 8</span>، وإن <span dir="ltr">√9 = 3</span>. السؤال في الدرس ده: يعني إيه أس كسري زي <span dir="ltr">8<sup>1/3</sup></span> أو <span dir="ltr">16<sup>3/4</sup></span>؟ الإجابة إن الأس الكسري هو طريقة تانية لكتابة الجذر، وبكده نقدر نستخدم نفس قوانين الأسس مع الجذور.</p>
 
-<h2><span class="n">٩</span> المعادلات الأسية والدالة العكسية</h2>
-<p>في المعادلة الأسية بنوحّد الأساس: لو <span dir="ltr">a^x = a^y</span> يبقى <span dir="ltr">x = y</span>.</p>
-<p><b>الدالة العكسية</b> <span dir="ltr">f⁻¹</span> بتعكس العملية: لو <span dir="ltr">f(a) = b</span> يبقى <span dir="ltr">f⁻¹(b) = a</span>. ومنحناها انعكاس لمنحنى الدالة حول الخط <span dir="ltr">y = x</span>.</p>
+<h3>أولًا: الجذر النوني</h3>
+<p>المعادلة <span dir="ltr">xⁿ = a</span> عدد حلولها الحقيقية بيعتمد على n (زوجي ولا فردي) وعلى إشارة a:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>الحالة</th><th>عدد الحلول الحقيقية</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td>n زوجي و <span dir="ltr">a > 0</span></td><td>جذران: أحدهما موجب والآخر سالب</td><td><span dir="ltr">x² = 9</span> ← <span dir="ltr">x = ±3</span></td></tr>
+<tr><td>n زوجي و <span dir="ltr">a < 0</span></td><td>لا يوجد حل حقيقي</td><td><span dir="ltr">x² = −9</span> ← ∅</td></tr>
+<tr><td>n فردي و <span dir="ltr">a ≠ 0</span></td><td>جذر حقيقي واحد</td><td><span dir="ltr">x³ = −32</span> ← <span dir="ltr">x = −2</span></td></tr>
+<tr><td><span dir="ltr">a = 0</span></td><td>جذر وحيد هو 0</td><td><span dir="ltr">x³ = 0</span> ← <span dir="ltr">x = 0</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="note note-warn"><b>سبب الرفض:</b> <span dir="ltr">x² = −9</span> ملهاش حل في الأعداد الحقيقية، لأن مربع أي عدد حقيقي غير سالب. لكن <span dir="ltr">x³ = −32</span> لها حل، لأن سالب في سالب في سالب بيدي سالب.</div>
 
-<h2><span class="n">١٠</span> الدالة اللوغاريتمية وخواصها</h2>
-<p><b>اللوغاريتم</b> هو الأس: <span dir="ltr">log_a x = y</span> معناها <span dir="ltr">a^y = x</span>.</p>
-<p>خواص لازم تحفظها:</p>
-<ul>
-<li><span dir="ltr">log_a (xy) = log_a x + log_a y</span></li>
-<li><span dir="ltr">log_a (x/y) = log_a x − log_a y</span></li>
-<li><span dir="ltr">log_a (xⁿ) = n log_a x</span></li>
-<li><span dir="ltr">log_a a = 1</span> و <span dir="ltr">log_a 1 = 0</span></li>
-</ul>
-<p>والدالة اللوغاريتمية هي عكس الدالة الأسية، ومجالها الأعداد الموجبة بس.</p>
-<h2><span class="n">١١</span> الوحدة الثالثة: النهايات والاتصال</h2>
-<p>النهاية هي حجر الأساس للتفاضل اللي جاي في تالتة ثانوي. الفكرة: الدالة بتقرب من إيه لما x تقرب من رقم معين.</p>
-
-<h2><span class="n">١٢</span> مقدمة في النهايات وإيجاد النهاية جبريًا</h2>
-<p>بنكتب <span dir="ltr">lim(x→a) f(x) = L</span> ومعناها إنه لما x تقرب من a، قيم f(x) بتقرب من L.</p>
-<p>لو التعويض المباشر طلع رقم، يبقى هو النهاية. لو طلع صفر على صفر، بنحلل ونختصر، أو نضرب في المرافق لو فيه جذر.</p>
-<div class="example"><div class="label">مثال محلول</div>
-<p><span dir="ltr">lim(x→2) (x² − 4)/(x − 2) = lim (x−2)(x+2)/(x−2) = lim (x+2) = 4</span></p>
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">x⁴ = 81</span></summary><div class="ans"><span dir="ltr">x = ±3</span>، لأن <span dir="ltr">3⁴ = 81</span> و <span dir="ltr">(−3)⁴ = 81</span>.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">x⁵ = 243</span></summary><div class="ans"><span dir="ltr">x = 3</span> فقط، لأن الأس فردي فمافيش إلا جذر حقيقي واحد.</div></details>
 </div>
 
-<h2><span class="n">١٣</span> نهاية الدالة عند اللانهاية ونهاية الدوال المثلثية</h2>
-<p>عند اللانهاية بنقسم على أعلى أس في المقام. لو أعلى أس في المقام أكبر، النهاية صفر. ولو متساويين، النهاية نسبة المعاملين.</p>
-<p>وفي الدوال المثلثية فيه نهايات أساسية، أهمها <span dir="ltr">lim(x→0) (sin x)/x = 1</span>، و <span dir="ltr">lim(x→0) (1 − cos x)/x = 0</span>.</p>
+<h3>ثانيًا: الأسس الكسرية</h3>
+<p>الجذر التربيعي للعدد a هو العدد اللي مربعه a. ومن هنا:</p>
+<div class="formula">a<sup>1/n</sup> = ⁿ√a</div>
+<p>يعني <span dir="ltr">a<sup>1/2</sup> = √a</span> و <span dir="ltr">a<sup>1/3</sup> = ∛a</span> وهكذا.</p>
+<p>وبالتالي الصورة العامة للأس الكسري:</p>
+<div class="formula">a<sup>m/n</sup> = (ⁿ√a)<sup>m</sup> = ⁿ√(a<sup>m</sup>)</div>
+<p>حيث a عدد حقيقي، و <span dir="ltr">n ≥ 2</span>، و m عدد صحيح. والعلاقة صحيحة لما <span dir="ltr">a > 0</span>، ولما n يكون فرديًا أكبر من ١.</p>
 
-<h2><span class="n">١٤</span> بحث وجود نهاية للدالة عند نقطة والاتصال</h2>
-<p>النهاية بتوجد لما النهاية من اليمين تساوي النهاية من الشمال. ولو الاتنين مختلفين، النهاية مش موجودة.</p>
-<p><b>الاتصال عند نقطة</b> بيتحقق بثلاث شروط: الدالة معرّفة عندها، والنهاية موجودة عندها، والنهاية بتساوي قيمة الدالة.</p>
-<div class="note note-teacher"><b>ملاحظة:</b> في المسائل المقطّعة (دالة بتتعرف بأكثر من قاعدة) لازم تحسب النهاية من الجهتين وتحط شرط التساوي.</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد قيمة كل مما يأتي (إن أمكن):</p>
+<p><b>(أ) <span dir="ltr">(16)<sup>1/2</sup></span></b> <span dir="ltr">= √16 = 4</span>، لأن <span dir="ltr">4² = 16</span>.</p>
+<p><b>(ب) <span dir="ltr">(−27)<sup>1/3</sup></span></b> <span dir="ltr">= ∛(−27) = −3</span>، لأن <span dir="ltr">(−3)³ = −27</span>.</p>
+<p><b>(ج) <span dir="ltr">(243)<sup>1/5</sup></span></b> <span dir="ltr">= 3</span>، لأن <span dir="ltr">3⁵ = 243</span>.</p>
+<p><b>(د) <span dir="ltr">(−9)<sup>1/2</sup></span></b> غير معرّف في ℝ، لأن <span dir="ltr">√(−9)</span> ليس عددًا حقيقيًا.</p>
+<p><b>(هـ) <span dir="ltr">16<sup>1/4</sup></span></b> <span dir="ltr">= 2</span>، لأن <span dir="ltr">2⁴ = 16</span>.</p>
+<p><b>(و) <span dir="ltr">(−243)<sup>1/5</sup></span></b> <span dir="ltr">= −3</span>، لأن <span dir="ltr">(−3)⁵ = −243</span>.</p>
+<p><b>(ز) <span dir="ltr">27<sup>1/3</sup></span></b> <span dir="ltr">= 3</span>.</p>
+<p><b>(ح) <span dir="ltr">16<sup>3/4</sup></span></b> <span dir="ltr">= (⁴√16)³ = 2³ = 8</span>.</p>
+</div>
+<div class="note note-tip"><b>ترتيب الشغل:</b> في <span dir="ltr">a<sup>m/n</sup></span> خد الجذر الأول بعدين ارفع للأس، لأن الأرقام تبقى أصغر. <span dir="ltr">16<sup>3/4</sup></span>: <span dir="ltr">⁴√16 = 2</span> بعدين <span dir="ltr">2³ = 8</span>. أسهل بكتير من إنك تحسب <span dir="ltr">16³ = 4096</span> وبعدين تجيب الجذر الرابع.</div>
 
-<h2><span class="n">١٥</span> الوحدة الرابعة: حساب المثلثات</h2>
-<p>الوحدة دي بتحل المثلثات اللي مش قائمة باستخدام قاعدتين بس.</p>
-
-<h2><span class="n">١٦</span> قاعدة الجيب وقاعدة جيب التمام</h2>
-<p><b>قاعدة الجيب:</b> <span dir="ltr">a/sin A = b/sin B = c/sin C = 2R</span>، حيث R نصف قطر الدائرة المحيطة.</p>
-<p><b>قاعدة جيب التمام:</b> <span dir="ltr">a² = b² + c² − 2bc cos A</span> — بنستخدمها لما نعرف ضلعين والزاوية بينهم، أو التلات أضلاع.</p>
-<p><b>مساحة المثلث:</b> <span dir="ltr">= ½ a b sin C</span>.</p>
-<div class="example"><div class="label">مثال محلول</div>
-<p>مثلث ضلعاه ٥ و ٧ والزاوية بينهم ٦٠° ← المساحة = ½ × ٥ × ٧ × sin 60 = ١٥.١٥ وحدة مربعة تقريبًا.</p>
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: أوجد <span dir="ltr">81<sup>1/4</sup></span></summary><div class="ans">٣، لأن <span dir="ltr">3⁴ = 81</span>.</div></details>
+<details><summary>تدريب سريع: أوجد <span dir="ltr">27<sup>2/3</sup></span></summary><div class="ans"><span dir="ltr">(∛27)² = 3² = 9</span>.</div></details>
+<details><summary>تدريب سريع: أوجد <span dir="ltr">(1/8)<sup>1/3</sup></span></summary><div class="ans"><span dir="ltr">1/2</span>، لأن <span dir="ltr">(1/2)³ = 1/8</span>.</div></details>
 </div>
 
-<h2><span class="n">١٧</span> تطبيقات الرياضيات: الاستاتيكا — القوى وتحليلها</h2>
-<p>من هنا نبدأ جزء <b>تطبيقات الرياضيات</b> (الميكانيكا)، وده كتاب تاني معاك في نفس السنة.</p>
-<p><b>القوة</b> مقدار واتجاه. وبنقيسها بوحدة النيوتن. وبنمثلها بسهم طوله بيتناسب مع مقدارها.</p>
-<p><b>تحليل القوة:</b> بنفك القوة لمكوّنتين متعامدتين: <span dir="ltr">Fx = F cos θ</span> و <span dir="ltr">Fy = F sin θ</span>.</p>
+<h3>ثالثًا: قوانين الأسس مع الأسس الكسرية</h3>
+<p>الأسس الكسرية بتخضع لنفس قوانين الأسس الصحيحة:</p>
+<div class="formula">a<sup>m</sup> × a<sup>n</sup> = a<sup>m + n</sup> ، a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m − n</sup> ، (a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup> ، (ab)<sup>n</sup> = a<sup>n</sup> b<sup>n</sup></div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد قيمة كل من:</p>
+<p><b>(أ) <span dir="ltr">(18)<sup>1/2</sup> × (12)<sup>1/2</sup> × (24)<sup>1/2</sup></span></b>؟ الصورة في الكتاب بها جذور متتالية؛ نستخدم خاصية الضرب تحت جذر واحد:</p>
+<div class="formula">√(18 × 12 × 24) = √(5184) = 72</div>
+<p>لأن <span dir="ltr">72² = 5184</span> ✓</p>
+<p><b>(ب) <span dir="ltr">(24)<sup>1/3</sup> ÷ (63)<sup>1/3</sup></span></b> <span dir="ltr">= ∛(24/63) = ∛(8/21)</span>. نبسّط: <span dir="ltr">24/63 = 8/21</span>، و <span dir="ltr">8/21</span> لا يبسّط أكثر لأن <span dir="ltr">21 = 3 × 7</span> و <span dir="ltr">8 = 2³</span>، فالناتج <span dir="ltr">∛(8/21) = 2/∛21</span>.</p>
+</div>
+<div class="note note-teacher"><b>ملاحظة للطالب:</b> لو الأرقام طلعت مش حلوة، متقلقش: في امتحان الوزارة بيتحط أرقام بتطلع جذور نضيفة. المهم تعرف تستخدم القانون صح.</div>
 
-<h2><span class="n">١٨</span> محصلة القوى واتزان الجسم</h2>
-<p><b>محصلة قوتين متلاقيتين:</b> <span dir="ltr">R = √(F₁² + F₂² + 2F₁F₂ cos θ)</span>.</p>
-<p><b>شرط اتزان جسم جاسئ:</b> مجموع القوى = صفر، ومجموع العزوم حول أي نقطة = صفر.</p>
-<div class="note note-tip"><b>خطوة الحل:</b> ارسم الجسم، حدد القوى، حلّل كل قوة لمكوّنتين، اكتب معادلتي الاتزان في x و y، وبعدين حل.</div>
-
-<h2><span class="n">١٩</span> اتزان جسم على مستوى خشن (أفقي ومائل)</h2>
-<p>على مستوى أفقي خشن: القوة العمودية <span dir="ltr">N = W</span>، وقوة الاحتكاك <span dir="ltr">f = μN</span>.</p>
-<p>على مستوى مائل بزاوية θ: <span dir="ltr">N = W cos θ</span>، والمكوّنة اللي بتحاول تحرّك الجسم <span dir="ltr">W sin θ</span>.</p>
-<p>وفي حالة الاتزان الحرج (الجسم على وشك الحركة): <span dir="ltr">W sin θ = μ W cos θ</span> يعني <span dir="ltr">tan θ = μ</span>.</p>
-
-<h2><span class="n">٢٠</span> تطبيقات الرياضيات: الهندسة والقياس</h2>
-<p><b>المستقيمات والمستويات في الفراغ:</b> مستقيم ومستوى ممكن يكونا متوازيين أو متقاطعين أو المستقيم واقع في المستوى. ومستويان ممكن يكونا متوازيين أو متقاطعين في خط مستقيم.</p>
-<p><b>الهرم:</b> المساحة الجانبية = ½ × محيط القاعدة × الارتفاع الجانبي. والمساحة الكلية = الجانبية + مساحة القاعدة. والحجم = ⅓ × مساحة القاعدة × الارتفاع.</p>
-<p><b>المخروط الدائر القائم:</b> المساحة الجانبية = π r l (حيث l الراسم)، والحجم = ⅓ π r² h.</p>
-<p><b>معادلة الدائرة:</b> <span dir="ltr">(x − a)² + (y − b)² = r²</span>، ومركزها (a, b) ونصف قطرها r.</p>
-
-<h2><span class="n">٢١</span> خلاصة سريعة</h2>
-<div class="quick">
-<p><b>الدوال:</b> مجال ومدى ← زوجية وفردية ← اطراد ← تحويلات المنحنى ← القيمة المطلقة.</p>
-<p><b>الأسس واللوغاريتمات:</b> الأس الكسري ← الدالة الأسية ← العكسية ← اللوغاريتم وخواصه.</p>
-<p><b>النهايات:</b> التعويض ← التحليل والمرافق ← اللانهاية ← النهاية من الجهتين ← الاتصال.</p>
-<p><b>المثلثات:</b> قاعدة الجيب ← قاعدة جيب التمام ← مساحة المثلث.</p>
-<p><b>الاستاتيكا:</b> تحليل القوى ← المحصلة ← الاتزان ← المستوى الخشن والمائل.</p>
-<p><b>الهندسة والقياس:</b> الهرم والمخروط ← المساحات والأحجام ← معادلة الدائرة.</p>
+<div class="example"><div class="label">مثال إضافي (محلول)</div>
+<p>بسّط: <span dir="ltr">(8x⁶)<sup>2/3</sup></span></p>
+<p><b>الحل:</b> نوزّع الأس على العاملين:</p>
+<div class="formula">(8x⁶)<sup>2/3</sup> = 8<sup>2/3</sup> × (x⁶)<sup>2/3</sup></div>
+<p><span dir="ltr">8<sup>2/3</sup> = (∛8)² = 2² = 4</span>، و <span dir="ltr">(x⁶)<sup>2/3</sup> = x<sup>6 × 2/3</sup> = x⁴</span>.</p>
+<div class="formula">(8x⁶)<sup>2/3</sup> = 4x⁴</div>
+<p><b>التحقق:</b> لو <span dir="ltr">x = 1</span>: الطرف الأول <span dir="ltr">8<sup>2/3</sup> = 4</span>، والثاني <span dir="ltr">4(1) = 4</span> ✓. ولو <span dir="ltr">x = 2</span>: الأول <span dir="ltr">(8 × 64)<sup>2/3</sup> = 512<sup>2/3</sup> = (∛512)² = 8² = 64</span>، والثاني <span dir="ltr">4 × 16 = 64</span> ✓</p>
 </div>
 
-<h2><span class="n">٢٢</span> اختبر نفسك</h2>
-<div class="quiz">
-<details><summary>إيه مجال الدالة f(x) = √(x − 5)؟</summary><div class="ans">x ≥ 5، لأن اللي تحت الجذر لازم يكون موجب أو صفر.</div></details>
-<details><summary>إزاي تعرف إن الدالة زوجية؟</summary><div class="ans">لو f(−x) = f(x) لكل x في المجال.</div></details>
-<details><summary>f(x) = x² + 1، أوجد f(x − 2).</summary><div class="ans">(x − 2)² + 1 = x² − 4x + 5.</div></details>
-<details><summary>حل |x − 3| = 5.</summary><div class="ans">x − 3 = 5 يعني x = 8، أو x − 3 = −5 يعني x = −2.</div></details>
-<details><summary>log₂ 8 = كام؟</summary><div class="ans">٣، لأن ٢³ = ٨.</div></details>
-<details><summary>log(6) على صورة مجموع لوغاريتمات.</summary><div class="ans">log 2 + log 3.</div></details>
-<details><summary>lim(x→3) (x² − 9)/(x − 3) = كام؟</summary><div class="ans">٦، بعد التحليل والاختصار.</div></details>
-<details><summary>إمتى الدالة تكون متصلة عند نقطة؟</summary><div class="ans">لما تكون معرّفة عندها، والنهاية موجودة، والنهاية = قيمة الدالة.</div></details>
-<details><summary>قاعدة جيب التمام بتستخدم إمتى؟</summary><div class="ans">لما نعرف ضلعين والزاوية بينهم، أو التلات أضلاع.</div></details>
-<details><summary>قوة ١٠ نيوتن بزاوية ٣٠° مع الأفقي، مكوّنها الأفقي كام؟</summary><div class="ans">١٠ × cos 30 = ٨.٦٦ نيوتن تقريبًا.</div></details>
-<details><summary>حجم الهرم بقاعدة مساحتها ١٢ وارتفاعه ٩؟</summary><div class="ans">⅓ × ١٢ × ٩ = ٣٦ وحدة مكعبة.</div></details>
-<details><summary>معادلة دائرة مركزها (٢، −١) ونصف قطرها ٣؟</summary><div class="ans">(x − 2)² + (y + 1)² = 9</div></details>
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: بسّط <span dir="ltr">x<sup>1/2</sup> × x<sup>1/3</sup></span></summary><div class="ans"><span dir="ltr">x<sup>1/2 + 1/3</sup> = x<sup>5/6</sup></span>.</div></details>
+<details><summary>تدريب سريع: بسّط <span dir="ltr">(27)<sup>−2/3</sup></span></summary><div class="ans"><span dir="ltr">1 / 27<sup>2/3</sup> = 1/9</span>، لأن <span dir="ltr">27<sup>2/3</sup> = 3² = 9</span>.</div></details>
+</div>
+
+<h3>رابعًا: خواص الجذور النونية</h3>
+<div class="formula">ⁿ√(ab) = ⁿ√a × ⁿ√b</div>
+<div class="formula">ⁿ√(a/b) = ⁿ√a ÷ ⁿ√b   (b ≠ 0)</div>
+<div class="note note-tip"><b>وفي حالة الجذر الزوجي:</b> <span dir="ltr">ⁿ√(aⁿ) = |a|</span> لو n زوجي، و <span dir="ltr">ⁿ√(aⁿ) = a</span> لو n فردي. يعني <span dir="ltr">√(x²) = |x|</span> مش x.</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد في أبسط صورة كل من:</p>
+<p><b>(أ) <span dir="ltr">⁴√(81a⁴b⁸)</span></b></p>
+<p><b>الحل:</b> نوزّع الجذر على العوامل:</p>
+<div class="formula">⁴√(81a⁴b⁸) = ⁴√81 × ⁴√(a⁴) × ⁴√(b⁸)</div>
+<p><span dir="ltr">⁴√81 = 3</span> (لأن <span dir="ltr">3⁴ = 81</span>)، و <span dir="ltr">⁴√(a⁴) = |a|</span> (جذر زوجي)، و <span dir="ltr">⁴√(b⁸) = b²</span> (لأن <span dir="ltr">8 ÷ 4 = 2</span>).</p>
+<div class="formula">⁴√(81a⁴b⁸) = 3|a|b²</div>
+<p><b>(ب) <span dir="ltr">⁶√(64x⁶)</span></b> <span dir="ltr">= ⁶√64 × ⁶√(x⁶) = 2|x|</span>، لأن <span dir="ltr">2⁶ = 64</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: بسّط <span dir="ltr">√(49y²)</span></summary><div class="ans"><span dir="ltr">7|y|</span>، والعلامة المطلقة ضرورية لأن الجذر تربيعي.</div></details>
+<details><summary>تدريب سريع: بسّط <span dir="ltr">∛(x³y⁶)</span></summary><div class="ans"><span dir="ltr">xy²</span> بدون علامة مطلقة، لأن الجذر تكعيبي (فردي).</div></details>
+</div>
+
+<h2><span class="n">٩</span> الدرس ٢-٢: الدالة الأسية وتطبيقاتها</h2>
+<p>الأس اللي اتعلمناه في الدرس اللي فات كان رقم ثابت. في الدرس ده الأس بيبقى هو المتغير، وده اللي بيغيّر شكل الدالة كلها. النوع ده من الدوال هو اللي بيوصف النمو والتضاؤل في الحياة: البكتيريا، الفلوس في البنك، سعر العربية اللي بيقل كل سنة، الدوا اللي بيتكسر في الجسم.</p>
+
+<h3>أولًا: تعريف الدالة الأسية</h3>
+<p>الدالة الأسية هي دالة على الصورة:</p>
+<div class="formula">f(x) = a<sup>x</sup></div>
+<p>حيث a عدد حقيقي موجب و <span dir="ltr">a ≠ 1</span>، والمتغير x في موضع الأس. و a بنسميه <b>الأساس</b>.</p>
+<div class="note note-warn"><b>ليه الشرطين دول؟</b> لو <span dir="ltr">a = 1</span> فالدالة بتبقى <span dir="ltr">f(x) = 1</span> لكل x، وهي دالة ثابتة مش أسية. ولو <span dir="ltr">a < 0</span> فالقيم زي <span dir="ltr">(−2)<sup>1/2</sup></span> مش معرّفة في ℝ.</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>حدد الأساس في كل دالة:</p>
+<p><span dir="ltr">f(x) = 2<sup>x</sup></span> دالة أسية أساسها ٢.</p>
+<p><span dir="ltr">f(x) = 5<sup>x + 1</sup></span> دالة أسية أساسها ٥.</p>
+<p><span dir="ltr">f(x) = (1/2)<sup>2x</sup></span> دالة أسية أساسها <span dir="ltr">1/2</span>.</p>
+</div>
+<div class="note note-tip"><b>إزاي تعرف الدالة الأسية من غيرها:</b> المتغير لازم يكون في <b>الأس</b>، مش في الأساس. فـ <span dir="ltr">x²</span> دالة تربيعية (المتغير في الأساس)، و <span dir="ltr">2<sup>x</sup></span> دالة أسية (المتغير في الأس).</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = 3<sup>x</sup></span> دالة أسية؟ وليه؟</summary><div class="ans">أيوه، لأن المتغير x في الأس، والأساس ٣ موجب ولا يساوي ١.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = (−2)<sup>x</sup></span> دالة أسية؟</summary><div class="ans">لأ، لأن الأساس سالب، والقيم غير الصحيحة لـ x بتخليها غير معرّفة في ℝ.</div></details>
+</div>
+
+<h3>ثانيًا: التمثيل البياني للدالة الأسية</h3>
+<p>نرسم <span dir="ltr">f(x) = 2<sup>x</sup></span> و <span dir="ltr">r(x) = (1/2)<sup>x</sup></span> على فترة اختيار <span dir="ltr">x ∈ [−3, 3]</span>:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>x</th><th><span dir="ltr">−3</span></th><th><span dir="ltr">−2</span></th><th><span dir="ltr">−1</span></th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr">f(x) = 2<sup>x</sup></span></td><td><span dir="ltr">1/8</span></td><td><span dir="ltr">1/4</span></td><td><span dir="ltr">1/2</span></td><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+<tr><td><span dir="ltr">r(x) = (1/2)<sup>x</sup></span></td><td>8</td><td>4</td><td>2</td><td>1</td><td><span dir="ltr">1/2</span></td><td><span dir="ltr">1/4</span></td><td><span dir="ltr">1/8</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>من الجدول: منحنى <span dir="ltr">2<sup>x</sup></span> طالع بسرعة، ومنحنى <span dir="ltr">(1/2)<sup>x</sup></span> نازل بسرعة، والاتنين بيقربوا من محور السينات ومابيلمسوهوش.</p>
+<div class="note note-tip"><b>ليه <span dir="ltr">(1/2)<sup>x</sup> = 2<sup>−x</sup></span>؟</b> لأن <span dir="ltr">1/2 = 2<sup>−1</sup></span>، فـ <span dir="ltr">(1/2)<sup>x</sup> = (2<sup>−1</sup>)<sup>x</sup> = 2<sup>−x</sup></span>. وده معناه إن منحنى <span dir="ltr">(1/2)<sup>x</sup></span> هو انعكاس منحنى <span dir="ltr">2<sup>x</sup></span> في محور الصادات.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: قيمة <span dir="ltr">f(x) = 3<sup>x</sup></span> عند <span dir="ltr">x = 0</span>؟</summary><div class="ans"><span dir="ltr">3⁰ = 1</span>. وكل دالة أسية بتعدي بالنقطة <span dir="ltr">(0, 1)</span>.</div></details>
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = 2<sup>x</sup></span> بتساوي صفر في أي قيمة لـ x؟</summary><div class="ans">ولا قيمة. الصورة دايمًا موجبة، فالمدى <span dir="ltr">]0, ∞[</span> ومحور السينات خط تقارب.</div></details>
+</div>
+
+<h3>ثالثًا: خواص الدالة الأسية</h3>
+<p>للدالة <span dir="ltr">f(x) = a<sup>x</sup></span> حيث <span dir="ltr">a > 0</span> و <span dir="ltr">a ≠ 1</span>:</p>
+<p><b>١)</b> المجال <span dir="ltr">= ℝ</span> والمدى <span dir="ltr">= ]0, ∞[</span>.</p>
+<p><b>٢)</b> لو <span dir="ltr">a > 1</span> فالدالة تزايدية على مجالها وتسمى <b>دالة نمو أسى</b>. ولو <span dir="ltr">0 < a < 1</span> فالدالة تناقصية وتسمى <b>دالة تضاؤل أسى</b>.</p>
+<p><b>٣)</b> منحنى الدالة يمر دائمًا بالنقطة <span dir="ltr">(0, 1)</span>.</p>
+<p><b>٤)</b> الدالة <span dir="ltr">f(x) = a<sup>x</sup></span> دالة أحادية (واحد لواحد).</p>
+<p><b>٥)</b> منحنى <span dir="ltr">a<sup>−x</sup></span> هو صورة منحنى <span dir="ltr">a<sup>x</sup></span> بالانعكاس في محور الصادات.</p>
+<p><b>٦)</b> لما <span dir="ltr">a > 1</span>: <span dir="ltr">a<sup>x</sup> → 0</span> عندما <span dir="ltr">x → −∞</span>. ولما <span dir="ltr">0 < a < 1</span>: <span dir="ltr">a<sup>x</sup> → 0</span> عندما <span dir="ltr">x → ∞</span>.</p>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>إذا كانت <span dir="ltr">f(x) = 3<sup>x</sup></span>، فأكمل:</p>
+<p><b>(أ) <span dir="ltr">f(2) = 3² = 9</span></b></p>
+<p><b>(ب) <span dir="ltr">f(x + 2) = 3<sup>x + 2</sup> = 3<sup>x</sup> × 3² = 9 × 3<sup>x</sup> = 9 f(x)</span></b></p>
+<p><b>(ج) <span dir="ltr">f(x) × f(−x) = 3<sup>x</sup> × 3<sup>−x</sup> = 3<sup>x − x</sup> = 3⁰ = 1</span></b></p>
+</div>
+<div class="note note-teacher"><b>الفكرة اللي بيتسأل عليها كتير:</b> خاصية <span dir="ltr">f(x + 2) = 9 f(x)</span> معناها إن كل ما x يزيد ٢، قيمة الدالة بتتضرب في ٩. ودي بالظبط فكرة «النسبة المئوية الثابتة» في النمو الأسى.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: <span dir="ltr">f(x) = 2<sup>x</sup></span>، أوجد <span dir="ltr">f(3) × f(−3)</span></summary><div class="ans"><span dir="ltr">8 × 1/8 = 1</span>، وده يوافق <span dir="ltr">f(0) = 1</span>.</div></details>
+<details><summary>تدريب سريع: رتّب تصاعديًا: <span dir="ltr">3<sup>−1</sup></span>، <span dir="ltr">3<sup>0</sup></span>، <span dir="ltr">3<sup>1/2</sup></span></summary><div class="ans"><span dir="ltr">3<sup>−1</sup> = 1/3</span> ثم <span dir="ltr">3<sup>0</sup> = 1</span> ثم <span dir="ltr">3<sup>1/2</sup> = √3 ≈ 1.73</span>، لأن الدالة تزايدية.</div></details>
+</div>
+
+<h3>رابعًا: النمو الأسى والتضاؤل الأسى</h3>
+<p>لو كمية بتتغير بنسبة مئوية ثابتة في كل فترة زمنية متساوية، فنقدر نمثلها بدالة أسية.</p>
+<p><b>النمو الأسى:</b></p>
+<div class="formula">f(t) = A(1 + r)<sup>t</sup></div>
+<p><b>التضاؤل الأسى:</b></p>
+<div class="formula">f(t) = A(1 − r)<sup>t</sup></div>
+<p>حيث A القيمة الابتدائية، و r النسبة المئوية للتغير (في صورة عدد عشري)، و t عدد الفترات الزمنية.</p>
+<div class="example"><div class="label">مثال من الكتاب: البكتيريا</div>
+<p>يتكاثر النحل في أحد الخلايا بمعدل ٢٥٪ كل أسبوع. فإذا كان عدد النحل في البداية ٦٠ نحلة، اكتب دالة أسية تمثل عدد النحل بعد n أسبوع، ثم قدر عدد النحل بعد ٤ أسابيع.</p>
+<p><b>الحل:</b> القيمة الابتدائية <span dir="ltr">A = 60</span> والنسبة <span dir="ltr">r = 0.25</span>:</p>
+<div class="formula">f(n) = 60 (1 + 0.25)<sup>n</sup> = 60 (1.25)<sup>n</sup></div>
+<p>وبعد ٤ أسابيع: <span dir="ltr">f(4) = 60 × (1.25)⁴ = 60 × 2.44140625 ≈ 146</span> نحلة.</p>
+<p><b>التحقق:</b> <span dir="ltr">1.25² = 1.5625</span>، و <span dir="ltr">1.5625² = 2.44140625</span> ✓، و <span dir="ltr">60 × 2.44140625 = 146.48</span> ≈ ١٤٦.</p>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب: الفائدة المركبة</div>
+<p>أودع رجل مبلغ ٥٠٠٠ جنيه في أحد البنوك التي تعطي فائدة سنوية مركبة قدرها ٨٪. أوجد مبلغ الجملة بعد عشر سنوات في حالة العائد السنوي، والعائد الربع سنوي، والعائد الشهري.</p>
+<p><b>الحل:</b> العلاقة هي <span dir="ltr">A = C(1 + r/n)<sup>nt</sup></span> حيث n عدد مرات التقسيم في السنة:</p>
+<p><b>(أ) العائد السنوي</b> <span dir="ltr">n = 1</span>:</p>
+<div class="formula">A = 5000 (1 + 0.08)<sup>10</sup> = 10794.62</div>
+<p><b>(ب) العائد الربع سنوي</b> <span dir="ltr">n = 4</span>:</p>
+<div class="formula">A = 5000 (1 + 0.08/4)<sup>4 × 10</sup> = 11040.20</div>
+<p><b>(ج) العائد الشهري</b> <span dir="ltr">n = 12</span>:</p>
+<div class="formula">A = 5000 (1 + 0.08/12)<sup>12 × 10</sup> = 11098.20</div>
+<p><b>الملاحظة:</b> كل ما التقسيم يبقى أكتر، الفايدة تزيد شوية. الفرق بين السنوي والشهري في عشر سنين حوالي ٣٠٤ جنيه.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: عربية بـ ١٢٠٠٠٠ جنيه بتقل ١٢٪ كل سنة. اكتب دالة السعر.</summary><div class="ans"><span dir="ltr">v(n) = 120000 (1 − 0.12)<sup>n</sup> = 120000 (0.88)<sup>n</sup></span>.</div></details>
+<details><summary>تدريب سريع: كمية ٤٠ ملليجرام بتقل ١٠٪ كل ساعة. فاضل كام بعد ٤ ساعات؟</summary><div class="ans"><span dir="ltr">Q(t) = 40 (0.9)<sup>t</sup></span>، و <span dir="ltr">Q(4) = 40 × 0.6561 = 26.244</span> ملليجرام.</div></details>
+</div>
+
+<h2><span class="n">١٠</span> الدرس ٢-٣: المعادلات الأسية</h2>
+<p>المعادلة الأسية هي معادلة المتغير فيها في موضع الأس، مش في الأساس. الحل بيعتمد على فكرة واحدة: الدالة الأسية أحادية، فلو الأساسين متساويين يبقى الأسين متساويين.</p>
+
+<h3>أولًا: المعادلة على الصورة <span dir="ltr">a<sup>x</sup> = a<sup>y</sup></span></h3>
+<p>إذا كان <span dir="ltr">a<sup>x</sup> = a<sup>y</sup></span> حيث <span dir="ltr">a > 0</span> و <span dir="ltr">a ≠ 1</span>، فإن <span dir="ltr">x = y</span>. ودي أهم أداة عندك.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد في ℝ مجموعة حل كل من المعادلتين:</p>
+<p><b>(أ) <span dir="ltr">3<sup>x + 1</sup> = 1/27</span></b></p>
+<p><b>الحل:</b> نكتب الطرفين بنفس الأساس ٣: <span dir="ltr">1/27 = 1/3³ = 3<sup>−3</sup></span>، فتصبح المعادلة <span dir="ltr">3<sup>x + 1</sup> = 3<sup>−3</sup></span>.</p>
+<p>إذن <span dir="ltr">x + 1 = −3</span> ← <span dir="ltr">x = −4</span>، ومجموعة الحل <span dir="ltr">{−4}</span>.</p>
+<p><b>(ب) <span dir="ltr">(4 × 2)<sup>3 − 2x</sup> = 8<sup>2 − 3x</sup></span></b></p>
+<p><b>الحل:</b> الطرف الأيسر <span dir="ltr">(4 × 2) = 8 = 2³</span>، فـ <span dir="ltr">(8)<sup>3 − 2x</sup> = (2³)<sup>3 − 2x</sup> = 2<sup>9 − 6x</sup></span>. والطرف الأيمن <span dir="ltr">8<sup>2 − 3x</sup> = (2³)<sup>2 − 3x</sup> = 2<sup>6 − 9x</sup></span>.</p>
+<p>إذن <span dir="ltr">9 − 6x = 6 − 9x</span> ← <span dir="ltr">3x = −3</span> ← <span dir="ltr">x = −1</span>، ومجموعة الحل <span dir="ltr">{−1}</span>.</p>
+</div>
+<div class="note note-tip"><b>خطوة التوحيد:</b> كل أرقام زي <span dir="ltr">4، 8، 16، 32، 64، 128</span> هي قوى للعدد ٢. و <span dir="ltr">9، 27، 81، 243</span> قوى للعدد ٣. حفّظها وهتوفر وقت كبير.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">2<sup>x</sup> = 1/16</span></summary><div class="ans"><span dir="ltr">2<sup>x</sup> = 2<sup>−4</sup></span> ← <span dir="ltr">x = −4</span>.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">9<sup>x</sup> = 27</span></summary><div class="ans"><span dir="ltr">3<sup>2x</sup> = 3³</span> ← <span dir="ltr">2x = 3</span> ← <span dir="ltr">x = 3/2</span>.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">2<sup>x + 5</sup> = 8</span></summary><div class="ans"><span dir="ltr">2<sup>x + 5</sup> = 2³</span> ← <span dir="ltr">x = −2</span>.</div></details>
+</div>
+
+<h3>ثانيًا: المعادلة على الصورة <span dir="ltr">a<sup>x</sup> = b</span></h3>
+<p>إذا كان <span dir="ltr">a<sup>x</sup> = b</span> حيث <span dir="ltr">a > 0</span>، <span dir="ltr">a ≠ 1</span> فإن:</p>
+<p><b>إما</b> <span dir="ltr">b = 0</span> فالمعادلة ليس لها حل (لأن <span dir="ltr">a<sup>x</sup></span> دايمًا موجبة).</p>
+<p><b>أو</b> <span dir="ltr">b ≠ 0</span>، فلها حل وحيد، وبنلاقيه بتوحيد الأساس لو ممكن، أو باللوغاريتمات (وهنشوفها في درس لاحق).</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">2<sup>x</sup> − 5 = 3</span></b> ← <span dir="ltr">2<sup>x</sup> = 8 = 2³</span> ← <span dir="ltr">x = 3</span>، ومجموعة الحل <span dir="ltr">{3}</span>.</p>
+<p><b>(ب) <span dir="ltr">7<sup>x + 1</sup> = 9 × 7<sup>x</sup></span></b></p>
+<p><b>الحل:</b> نفك الطرف الأيسر: <span dir="ltr">7<sup>x</sup> × 7 = 9 × 7<sup>x</sup></span>. نقسم الطرفين على <span dir="ltr">7<sup>x</sup></span> (وهي موجبة دايمًا، فالقسمة جائزة): <span dir="ltr">7 = 9</span>، وهي عبارة غير صحيحة.</p>
+<p>إذن المعادلة ليس لها حل: مجموعة الحل ∅.</p>
+</div>
+<div class="note note-warn"><b>غلطة شائعة:</b> <span dir="ltr">7<sup>x + 1</sup> = 7<sup>x</sup> + 7</span> ← ده خطأ. الأس بيوزّع على الضرب مش على الجمع: <span dir="ltr">7<sup>x + 1</sup> = 7<sup>x</sup> × 7</span>.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">3<sup>x</sup> = −9</span></summary><div class="ans">مجموعة الحل ∅، لأن <span dir="ltr">3<sup>x</sup></span> موجبة دايمًا.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">4<sup>x + 1</sup> = 64</span></summary><div class="ans"><span dir="ltr">4<sup>x + 1</sup> = 4³</span> ← <span dir="ltr">x + 1 = 3</span> ← <span dir="ltr">x = 2</span>.</div></details>
+</div>
+
+<h3>ثالثًا: معادلات فيها أكثر من حد أسي</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>إذا كانت <span dir="ltr">d(x) = 2<sup>x</sup></span>، أوجد قيم x التي تحقق المعادلة: <span dir="ltr">d(x) + d(5 − x) = 12</span>.</p>
+<p><b>الحل:</b> نعوّض في المعادلة: <span dir="ltr">2<sup>x</sup> + 2<sup>5 − x</sup> = 12</span>، ونضرب الطرفين في <span dir="ltr">2<sup>x</sup></span>:</p>
+<div class="formula">2<sup>2x</sup> + 32 = 12 × 2<sup>x</sup></div>
+<p>نرتب على صورة معادلة من الدرجة الثانية في <span dir="ltr">2<sup>x</sup></span>:</p>
+<div class="formula">2<sup>2x</sup> − 12 × 2<sup>x</sup> + 32 = 0</div>
+<p>وبتحليل المقدار الثلاثي: <span dir="ltr">(2<sup>x</sup> − 4)(2<sup>x</sup> − 8) = 0</span>.</p>
+<p>إذن <span dir="ltr">2<sup>x</sup> = 4</span> ومنها <span dir="ltr">x = 2</span>، أو <span dir="ltr">2<sup>x</sup> = 8</span> ومنها <span dir="ltr">x = 3</span>. ومجموعة الحل <span dir="ltr">{2, 3}</span>.</p>
+<p><b>التحقق:</b> عند <span dir="ltr">x = 2</span>: <span dir="ltr">4 + 2³ = 4 + 8 = 12</span> ✓ وعند <span dir="ltr">x = 3</span>: <span dir="ltr">8 + 2² = 8 + 4 = 12</span> ✓</p>
+</div>
+<div class="example"><div class="label">حاول أن تحل</div>
+<p>في المثال السابق، أثبت أن: <span dir="ltr">d(x + 1)/d(x − 1) + d(x − 1)/d(x + 1) = 17/4</span>.</p>
+<p><b>الحل:</b> نفرض <span dir="ltr">t = 2<sup>x</sup></span>، فيكون <span dir="ltr">d(x + 1) = 2t</span> و <span dir="ltr">d(x − 1) = t/2</span>.</p>
+<p>النسبة الأولى <span dir="ltr">= 2t ÷ (t/2) = 4</span>، والنسبة الثانية <span dir="ltr">= 1/4</span>، والمجموع <span dir="ltr">4 + 1/4 = 17/4</span> ✓</p>
+</div>
+<div class="note note-teacher"><b>للمعلّم:</b> المثال ده بيبيّن إن أخذ عامل مشترك هو المفتاح في المعادلات الأسية اللي فيها حدين من نفس الأساس. وبنسيب الحل النهائي باللوغاريتم لحد ما الطالب يتعلمه، وبنقول ده صريح بدل ما نلف ونقول إن الجواب عدد صحيح.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب سريع: حل <span dir="ltr">2<sup>x + 2</sup> + 2<sup>x</sup> = 20</span></summary><div class="ans"><span dir="ltr">2<sup>x</sup>(4 + 1) = 20</span> ← <span dir="ltr">2<sup>x</sup> = 4</span> ← <span dir="ltr">x = 2</span>.</div></details>
+<details><summary>تدريب سريع: حل <span dir="ltr">3<sup>x + 1</sup> − 3<sup>x</sup> = 54</span></summary><div class="ans"><span dir="ltr">3<sup>x</sup>(3 − 1) = 54</span> ← <span dir="ltr">3<sup>x</sup> = 27</span> ← <span dir="ltr">x = 3</span>.</div></details>
+</div>
+
+<h2><span class="n">١١</span> الدرس ٢-٤: الدالة العكسية</h2>
+<p>الدالة بتاخد x وتطلع y. طيب لو عكسنا الاتجاه: جالك y وعايز تعرف x الأصلي؟ الدالة اللي بتعمل كده اسمها <b>الدالة العكسية</b>.</p>
+
+<h3>أولًا: تعريف الدالة العكسية</h3>
+<p>إذا كانت الدالة d دالة أحادية (واحد لواحد) من مجموعة X إلى مجموعة Y، فإن الدالة <span dir="ltr">d⁻¹</span> من Y إلى X تسمى <b>دالة عكسية</b> للدالة d إذا كان:</p>
+<div class="formula">(x, y) ∈ d  ⟺  (y, x) ∈ d⁻¹</div>
+<p>يعني ببساطة: <b>نبدّل السينات والصادات</b> في كل زوج مرتب.</p>
+<div class="note note-warn"><b>شرط أساسي:</b> الدالة لازم تكون <b>أحادية</b> عشان يكون ليها دالة عكسية. لو مش أحادية، العكس بيطلع مش دالة (لأن قيمة واحدة لـ y هتقابلها أكتر من x).</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>إذا كانت دالة d معطاة بالبيانات: <span dir="ltr">d = {(2, 1), (4, 2), (6, 3), (8, 4)}</span>، أوجد الدالة العكسية ومثّلها بيانيًا.</p>
+<p><b>الحل:</b> نبدّل الإحداثيات في كل زوج:</p>
+<div class="formula">d⁻¹ = {(1, 2), (2, 4), (3, 6), (4, 8)}</div>
+<p>ولاحظ إن منحنى d ومنحنى <span dir="ltr">d⁻¹</span> متماثلان بالنسبة للمستقيم <span dir="ltr">y = x</span>. يعني <span dir="ltr">d⁻¹</span> هو صورة d بالانعكاس في المستقيم <span dir="ltr">y = x</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: من الجدول <span dir="ltr">x: −3, −2, −1, 0, 1</span> و <span dir="ltr">d(x): 7, 3, 1, 0, 1/2</span>، اكتب جدول <span dir="ltr">d⁻¹</span>.</summary><div class="ans">نبدّل: <span dir="ltr">d⁻¹(7) = −3</span>، <span dir="ltr">d⁻¹(3) = −2</span>، <span dir="ltr">d⁻¹(1) = −1</span>، <span dir="ltr">d⁻¹(0) = 0</span>، <span dir="ltr">d⁻¹(1/2) = 1</span>.</div></details>
+</div>
+
+<h3>ثانيًا: اختبارا الخط الرأسي والأفقي</h3>
+<p><b>اختبار الخط الرأسي:</b> إذا قطع أي خط رأسي منحنى في نقطة واحدة على الأكثر، فإن المنحنى يمثل دالة.</p>
+<p><b>اختبار الخط الأفقي:</b> إذا قطع أي خط أفقي منحنى دالة في نقطة واحدة على الأكثر، فإن الدالة أحادية، وبالتالي ليها دالة عكسية.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>الدالة <span dir="ltr">y = x²</span> مش أحادية على ℝ (الخط الأفقي <span dir="ltr">y = 4</span> بيقطعها في نقطتين: ٢ و <span dir="ltr">−2</span>)، فمعكوسها <span dir="ltr">x = |y|</span> مش دالة.</p>
+<p>لكن لو حصرنا المجال على <span dir="ltr">[0, ∞[</span> فالدالة بتبقى أحادية، ومعكوسها <span dir="ltr">y = √x</span> دالة.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">d(x) = 2<sup>x</sup></span> ليها دالة عكسية؟</summary><div class="ans">أيوه، لأنها أحادية (تزايدية على ℝ)، وأي خط أفقي بيقطعها في نقطة واحدة.</div></details>
+<details><summary>تدريب: <span dir="ltr">d(x) = |x|</span> ليها دالة عكسية على ℝ؟</summary><div class="ans">لأ، مش أحادية. لكن على <span dir="ltr">[0, ∞[</span> بتبقى أحادية ومعكوسها <span dir="ltr">d⁻¹(x) = x</span>.</div></details>
+</div>
+
+<h3>ثالثًا: خواص الدالة العكسية</h3>
+<p><b>١)</b> d و <span dir="ltr">d⁻¹</span> دالتان عكسيتان لبعضهما، أي:</p>
+<div class="formula">(d⁻¹ ∘ d)(x) = x</div>
+
+<div class="formula">(d ∘ d⁻¹)(x) = x</div>
+<p><b>٢)</b> مجال d = مدى <span dir="ltr">d⁻¹</span>، ومدى d = مجال <span dir="ltr">d⁻¹</span>.</p>
+<div class="note note-tip"><b>الطريقة العملية:</b> لإيجاد الدالة العكسية: اكتب <span dir="ltr">y = d(x)</span>، ثم <b>بدّل المتغيرين</b> x و y، ثم حل المعادلة الجديدة بالنسبة لـ y.</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد الدالة العكسية للدالة <span dir="ltr">d(x) = 2x + 1</span> ومثّلها بيانيًا.</p>
+<p><b>الحل:</b> نكتب <span dir="ltr">y = 2x + 1</span>، ثم نبدّل المتغيرين: <span dir="ltr">x = 2y + 1</span>.</p>
+<p>نحل بالنسبة لـ y: <span dir="ltr">2y = x − 1</span> ← <span dir="ltr">y = (1/2)(x − 1)</span>.</p>
+<div class="formula">d⁻¹(x) = (1/2)(x − 1)</div>
+<p><b>التحقق:</b> <span dir="ltr">d⁻¹(d(3)) = d⁻¹(7) = (1/2)(6) = 3</span> ✓</p>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>إذا كانت <span dir="ltr">d(x) = 3 + √(x − 1)</span>، فأوجد: (أ) مجال d ومداها، (ب) <span dir="ltr">d⁻¹(x)</span> ومجالها ومداها.</p>
+<p><b>(أ)</b> الدالة معرّفة لكل قيم <span dir="ltr">x − 1 ≥ 0</span> أي <span dir="ltr">x ≥ 1</span>، فمجال <span dir="ltr">d = [1, ∞[</span>.</p>
+<p>ولأن <span dir="ltr">√(x − 1) ≥ 0</span> لكل x في المجال، فإن <span dir="ltr">d(x) ≥ 3</span>، فمدى <span dir="ltr">d = [3, ∞[</span>.</p>
+<p><b>(ب)</b> نكتب <span dir="ltr">y = 3 + √(x − 1)</span>، ثم نبدّل: <span dir="ltr">x = 3 + √(y − 1)</span>.</p>
+<p>نربع الطرفين: <span dir="ltr">(x − 3)² = y − 1</span> ← <span dir="ltr">y = (x − 3)² + 1</span>.</p>
+<div class="formula">d⁻¹(x) = (x − 3)² + 1</div>
+<p>مجال <span dir="ltr">d⁻¹</span> = مدى <span dir="ltr">d = [3, ∞[</span>، ومداها = مجال <span dir="ltr">d = [1, ∞[</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: أوجد <span dir="ltr">d⁻¹(x)</span> إذا كانت <span dir="ltr">d(x) = 1 + 1/x</span></summary><div class="ans"><span dir="ltr">y = 1 + 1/x</span> ← <span dir="ltr">y − 1 = 1/x</span> ← <span dir="ltr">x = 1/(y − 1)</span>، إذن <span dir="ltr">d⁻¹(x) = 1/(x − 1)</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">d(x) = 4x</span>، أوجد <span dir="ltr">d⁻¹(x)</span></summary><div class="ans"><span dir="ltr">y = 4x</span> ← <span dir="ltr">x = 4y</span> ← <span dir="ltr">y = x/4</span>، إذن <span dir="ltr">d⁻¹(x) = x/4</span>.</div></details>
+<details><summary>تدريب: هل <span dir="ltr">d(x) = 1/x</span> هي نفسها دالتها العكسية؟</summary><div class="ans">أيوه. <span dir="ltr">y = 1/x</span> ← <span dir="ltr">x = 1/y</span>، فالعكسية هي نفس الدالة.</div></details>
+</div>
+
+<h3>رابعًا: اكتشف الخطأ</h3>
+<p>حاول طالبان إيجاد الدالة العكسية للدالة <span dir="ltr">d(x) = x/(x − 5)</span>:</p>
+<p><b>الطالب الأول</b> كتب العكس مباشرة: <span dir="ltr">d⁻¹(x) = (x − 5)/x</span>. وده <b>خطأ</b>، لأن القلب المقلوب مش هو العكس. العكس بيتطلب حل المعادلة من جديد.</p>
+<p><b>الحل الصحيح:</b> <span dir="ltr">y = x/(x − 5)</span>، نبدّل: <span dir="ltr">x = y/(y − 5)</span>، ثم نضرب تبادليًا:</p>
+<div class="formula">x(y − 5) = y  ⟹  xy − 5x = y  ⟹  y(x − 1) = 5x  ⟹  y = 5x/(x − 1)</div>
+<p>إذن <span dir="ltr">d⁻¹(x) = 5x/(x − 1)</span>، ومجالها <span dir="ltr">ℝ − {1}</span>.</p>
+<div class="note note-teacher"><b>سؤال للتفكير:</b> هل يمكن أن تكون الدالة هي نفسها دالتها العكسية؟ أيوه: <span dir="ltr">d(x) = 1/x</span> و <span dir="ltr">d(x) = 5 − x</span> كلاهما عكس نفسه. وشرطها إن منحنى الدالة يكون متماثلًا بالنسبة للمستقيم <span dir="ltr">y = x</span>.</div>
+
+<h2><span class="n">١٢</span> الدرس ٢-٥: الدالة اللوغاريتمية وتمثيلها البياني</h2>
+<p>في الدرس اللي فات عرفنا الدالة الأسية. الدالة الأسية أحادية، إذن ليها دالة عكسية. الدالة العكسية دي هي <b>الدالة اللوغاريتمية</b>، وهي اللي بجاوب على السؤال: «أساس كذا مرفوع لأي أس بيديني العدد ده؟»</p>
+
+<h3>أولًا: من الدالة الأسية إلى اللوغاريتمية</h3>
+<p>خذ الدالة <span dir="ltr">y = 2<sup>x</sup></span> وبدّل المتغيرين زي ما اتعلمنا في الدرس السابق:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th><span dir="ltr">y = 2<sup>x</sup></span></th><th><span dir="ltr">x = 2<sup>y</sup></span></th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr">x = −3 ⟹ y = 1/8</span></td><td><span dir="ltr">x = 1/8 ⟹ y = −3</span></td></tr>
+<tr><td><span dir="ltr">x = −1 ⟹ y = 1/2</span></td><td><span dir="ltr">x = 1/2 ⟹ y = −1</span></td></tr>
+<tr><td><span dir="ltr">x = 0 ⟹ y = 1</span></td><td><span dir="ltr">x = 1 ⟹ y = 0</span></td></tr>
+<tr><td><span dir="ltr">x = 1 ⟹ y = 2</span></td><td><span dir="ltr">x = 2 ⟹ y = 1</span></td></tr>
+<tr><td><span dir="ltr">x = 3 ⟹ y = 8</span></td><td><span dir="ltr">x = 8 ⟹ y = 3</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>المعادلة <span dir="ltr">x = 2<sup>y</sup></span> هي معكوس <span dir="ltr">y = 2<sup>x</sup></span>، والمتغير فيها هو الأس. فبنكتبها بصورة تانية ونسميها <b>لوغاريتم</b>:</p>
+<div class="formula">x = 2<sup>y</sup>  ⟺  y = log₂ x</div>
+<p>وتُقرأ: «لوغاريتم x للأساس ٢».</p>
+
+<h3>ثانيًا: تعريف الدالة اللوغاريتمية</h3>
+<p>إذا كان <span dir="ltr">a > 0</span> و <span dir="ltr">a ≠ 1</span> فإن الدالة <span dir="ltr">d(x) = log<sub>a</sub> x</span> هي الدالة العكسية للدالة <span dir="ltr">y = a<sup>x</sup></span>، حيث:</p>
+<div class="formula">log<sub>a</sub> x = y  ⟺  a<sup>y</sup> = x</div>
+<p>ومن هنا:</p>
+<p><b>مجال الدالة اللوغاريتمية</b> <span dir="ltr">= ]0, ∞[</span>، و<b>مداها</b> <span dir="ltr">= ℝ</span>.</p>
+<p><b>الصورة الأسية</b> <span dir="ltr">x = a<sup>y</sup></span> تكافئ <b>الصورة اللوغاريتمية</b> <span dir="ltr">y = log<sub>a</sub> x</span>.</p>
+<div class="note note-warn"><b>خد بالك:</b> <span dir="ltr">log<sub>a</sub> x</span> معرّف فقط لما <span dir="ltr">x > 0</span>. مفيش لوغاريتم لصفر ولا لعدد سالب. وده بيمنعنا من كتابة <span dir="ltr">log(−4)</span>.</div>
+
+<h3>ثالثًا: التحويل بين الصورتين</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>حوّل إلى الصورة اللوغاريتمية:</p>
+<p><span dir="ltr">2⁴ = 16</span> تكافئ <span dir="ltr">log₂ 16 = 4</span></p>
+<p><span dir="ltr">2⁵ = 32</span> تكافئ <span dir="ltr">log₂ 32 = 5</span></p>
+<p><span dir="ltr">(1/2)⁴ = 1/16</span> تكافئ <span dir="ltr">log<sub>1/2</sub> (1/16) = 4</span></p>
+<p><span dir="ltr">10<sup>−2</sup> = 0.01</span> تكافئ <span dir="ltr">log 0.01 = −2</span></p>
+</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>حوّل إلى الصورة الأسية:</p>
+<p><span dir="ltr">log₃ 81 = 4</span> تكافئ <span dir="ltr">3⁴ = 81</span></p>
+<p><span dir="ltr">log₂ 128 = 7</span> تكافئ <span dir="ltr">2⁷ = 128</span></p>
+<p><span dir="ltr">log<sub>1/4</sub> (1/16) = 2</span> تكافئ <span dir="ltr">(1/4)² = 1/16</span></p>
+<p><span dir="ltr">log 1000 = 3</span> تكافئ <span dir="ltr">10³ = 1000</span></p>
+</div>
+<div class="note note-tip"><b>اللوغاريتم العشري:</b> لو الأساس ١٠ بنكتب <span dir="ltr">log x</span> بدون أساس، ويسمى <b>اللوغاريتم المعتاد</b>. يعني <span dir="ltr">log 127</span> هي <span dir="ltr">log₁₀ 127</span>.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: اكتب <span dir="ltr">2⁷ = 128</span> في الصورة اللوغاريتمية</summary><div class="ans"><span dir="ltr">log₂ 128 = 7</span>.</div></details>
+<details><summary>تدريب: اكتب <span dir="ltr">log₅ 125 = 3</span> في الصورة الأسية</summary><div class="ans"><span dir="ltr">5³ = 125</span>.</div></details>
+<details><summary>تدريب: ما قيمة <span dir="ltr">log₄ 1</span>؟</summary><div class="ans">صفر، لأن <span dir="ltr">4⁰ = 1</span>. وكل لوغاريتم الواحد = صفر.</div></details>
+</div>
+
+<h3>رابعًا: حساب قيمة اللوغاريتم</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد قيمة كل مما يأتي:</p>
+<p><b>(أ) <span dir="ltr">log 0.001</span></b></p>
+<p><b>الحل:</b> نفرض <span dir="ltr">y = log 0.001</span>، وبالتحويل إلى الصورة الأسية (الأساس ١٠): <span dir="ltr">10<sup>y</sup> = 0.001</span>.</p>
+<p>نكتب <span dir="ltr">0.001 = 1/1000 = 10<sup>−3</sup></span>، إذن <span dir="ltr">10<sup>y</sup> = 10<sup>−3</sup></span> ← <span dir="ltr">y = −3</span>.</p>
+<p><b>(ب) <span dir="ltr">log<sub>3/2</sub> (27/8)</span></b></p>
+<p><b>الحل:</b> نفرض <span dir="ltr">y = log<sub>3/2</sub> (27/8)</span>، فتصبح <span dir="ltr">(3/2)<sup>y</sup> = 27/8</span>.</p>
+<p>وبما أن <span dir="ltr">(3/2)³ = 27/8</span>، إذن <span dir="ltr">y = 3</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: أوجد <span dir="ltr">log₃ 243</span></summary><div class="ans"><span dir="ltr">3⁵ = 243</span>، إذن القيمة ٥.</div></details>
+<details><summary>تدريب: أوجد <span dir="ltr">log₂ 128</span></summary><div class="ans"><span dir="ltr">2⁷ = 128</span>، إذن القيمة ٧.</div></details>
+<details><summary>تدريب: أوجد <span dir="ltr">log<sub>1/2</sub> (1/32)</span></summary><div class="ans"><span dir="ltr">(1/2)⁵ = 1/32</span>، إذن القيمة ٥.</div></details>
+</div>
+
+<h3>خامسًا: حل معادلات لوغاريتمية بسيطة</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد في ℝ مجموعة حل كل من المعادلتين:</p>
+<p><b>(أ) <span dir="ltr">log₅ (2x − 5) = 1</span></b></p>
+<p><b>الحل:</b> المعادلة معرّفة لكل قيم x التي تحقق <span dir="ltr">2x − 5 > 0</span>، أي <span dir="ltr">x > 5/2</span> (مجال تعريف المتغير).</p>
+<p>وبتحويل المعادلة للصورة الأسية: <span dir="ltr">2x − 5 = 5¹ = 5</span> ← <span dir="ltr">2x = 10</span> ← <span dir="ltr">x = 5</span>.</p>
+<p>والقيمة ٥ تحقق شرط المجال <span dir="ltr">x > 5/2</span> ✓، فمجموعة الحل <span dir="ltr">{5}</span>.</p>
+<p><b>(ب) <span dir="ltr">log<sub>x</sub> (x + 2) = 2</span></b></p>
+<p><b>الحل:</b> شرط التعريف: <span dir="ltr">x + 2 > 0</span> و <span dir="ltr">x > 0</span> و <span dir="ltr">x ≠ 1</span>، أي <span dir="ltr">x ∈ ]0, ∞[ − {1}</span>.</p>
+<p>وبالتحويل للصورة الأسية: <span dir="ltr">x² = x + 2</span> ← <span dir="ltr">x² − x − 2 = 0</span> ← <span dir="ltr">(x − 2)(x + 1) = 0</span>.</p>
+<p>إذن <span dir="ltr">x = 2</span> أو <span dir="ltr">x = −1</span>. والقيمة <span dir="ltr">−1</span> مرفوضة لأنها خارج المجال، فمجموعة الحل <span dir="ltr">{2}</span>.</p>
+<p><b>التحقق:</b> <span dir="ltr">log₂ (2 + 2) = log₂ 4 = 2</span> ✓</p>
+</div>
+<div class="note note-teacher"><b>أهم خطوة في المعادلات اللوغاريتمية:</b> حدد مجال التعريف <b>قبل</b> الحل، وارفض أي حل خارج المجال. أغلب الدرجات بتضيع هنا.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: حل <span dir="ltr">log₂ (x − 5) = 3</span></summary><div class="ans"><span dir="ltr">x − 5 = 8</span> ← <span dir="ltr">x = 13</span>، وهي أكبر من ٥ فمقبولة.</div></details>
+<details><summary>تدريب: حل <span dir="ltr">log₄ x = 3/2</span></summary><div class="ans"><span dir="ltr">x = 4<sup>3/2</sup> = (√4)³ = 8</span>.</div></details>
+</div>
+
+<h3>سادسًا: التمثيل البياني للدالة اللوغاريتمية</h3>
+<p>منحنى <span dir="ltr">d(x) = log<sub>a</sub> x</span> هو صورة منحنى <span dir="ltr">a<sup>x</sup></span> بالانعكاس في المستقيم <span dir="ltr">y = x</span>.</p>
+<p><b>عندما <span dir="ltr">a > 1</span>:</b> المجال <span dir="ltr">]0, ∞[</span>، المدى ℝ، يقطع محور السينات في <span dir="ltr">(1, 0)</span>، والدالة تزايدية.</p>
+<p><b>عندما <span dir="ltr">0 < a < 1</span>:</b> المجال <span dir="ltr">]0, ∞[</span>، المدى ℝ، يقطع محور السينات في <span dir="ltr">(1, 0)</span>، والدالة تناقصية.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>مثّل الدالتين بيانيًا: <span dir="ltr">d(x) = log₂ x</span> و <span dir="ltr">d(x) = log<sub>1/2</sub> x</span>.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>x</th><th><span dir="ltr">1/4</span></th><th><span dir="ltr">1/2</span></th><th>1</th><th>2</th><th>4</th></tr></thead>
+<tbody>
+<tr><td><span dir="ltr">log₂ x</span></td><td><span dir="ltr">−2</span></td><td><span dir="ltr">−1</span></td><td>0</td><td>1</td><td>2</td></tr>
+<tr><td><span dir="ltr">log<sub>1/2</sub> x</span></td><td>2</td><td>1</td><td>0</td><td><span dir="ltr">−1</span></td><td><span dir="ltr">−2</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>من الجدول: <span dir="ltr">log₂ x</span> طالع (أساس أكبر من ١)، و <span dir="ltr">log<sub>1/2</sub> x</span> نازل (أساس بين ٠ و ١). والاتنين بيقربوا من محور الصادات من غير ما يلمسوه.</p>
+</div>
+<div class="note note-tip"><b>الآلة الحاسبة:</b> لإيجاد <span dir="ltr">log₂ 4</span> اضغط <span dir="ltr">log</span> ثم ٤ ثم <span dir="ltr">÷</span> ثم <span dir="ltr">log</span> ثم ٢ ثم <span dir="ltr">=</span>، والناتج ٢. ولإيجاد <span dir="ltr">log 38</span> اضغط <span dir="ltr">log</span> ثم ٣٨ ثم <span dir="ltr">=</span>، والناتج ≈ ١٫٥٧٩٧٨.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: باستخدام الآلة، أوجد <span dir="ltr">log 12</span></summary><div class="ans">≈ ١٫٠٧٩٢ (لأن <span dir="ltr">10<sup>1.0792</sup> ≈ 12</span>).</div></details>
+<details><summary>تدريب: باستخدام الآلة، أوجد <span dir="ltr">log₂ 24</span></summary><div class="ans">≈ ٤٫٥٨٥ (لأن <span dir="ltr">2<sup>4.585</sup> ≈ 24</span>).</div></details>
+</div>
+
+<h2><span class="n">١٣</span> الدرس ٢-٦: بعض خواص اللوغاريتمات</h2>
+<p>اللوغاريتمات بتحوّل الضرب لجمع، والقسمة لطرح، والقوة لضرب. الحقيقة دي هي اللي بتخليها أداة قوية في حل المعادلات اللي أسسها مختلفة.</p>
+
+<h3>أولًا: الخواص الأساسية</h3>
+<p>إذا كان <span dir="ltr">a > 0</span> و <span dir="ltr">a ≠ 1</span> فإن:</p>
+<div class="formula">(1)  log<sub>a</sub> a = 1</div>
+<div class="formula">(2)  log<sub>a</sub> 1 = 0</div>
+<p>والاتنين بيتحلوا مباشرة من التعريف: <span dir="ltr">a¹ = a</span> و <span dir="ltr">a⁰ = 1</span>.</p>
+
+<h3>ثانيًا: خاصية الضرب</h3>
+<div class="formula">log<sub>a</sub> (x × y) = log<sub>a</sub> x + log<sub>a</sub> y</div>
+<p>حيث <span dir="ltr">x, y ∈ ]0, ∞[</span>. لوغاريتم حاصل الضرب = مجموع اللوغاريتمين.</p>
+<p><b>البرهان:</b> نفرض <span dir="ltr">log<sub>a</sub> x = b</span> و <span dir="ltr">log<sub>a</sub> y = c</span>، ومن التعريف <span dir="ltr">x = a<sup>b</sup></span> و <span dir="ltr">y = a<sup>c</sup></span>.</p>
+<p>إذن <span dir="ltr">x × y = a<sup>b</sup> × a<sup>c</sup> = a<sup>b + c</sup></span>، وبتحويلها للصورة اللوغاريتمية: <span dir="ltr">log<sub>a</sub> (x y) = b + c = log<sub>a</sub> x + log<sub>a</sub> y</span> ✓</p>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد قيمة <span dir="ltr">log₂ 10</span> في أبسط صورة إذا كان <span dir="ltr">log₂ 5 ≈ 2.3219</span>.</p>
+<p><b>الحل:</b> <span dir="ltr">log₂ 10 = log₂ (2 × 5) = log₂ 2 + log₂ 5 = 1 + 2.3219 = 3.3219</span>.</p>
+<p><b>التحقق:</b> <span dir="ltr">2<sup>3.3219</sup> ≈ 10</span> ✓</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: أوجد <span dir="ltr">log₂ 15</span> إذا كان <span dir="ltr">log₂ 3 ≈ 1.585</span> و <span dir="ltr">log₂ 5 ≈ 2.3219</span></summary><div class="ans"><span dir="ltr">log₂ 15 = log₂ 3 + log₂ 5 = 1.585 + 2.3219 = 3.9069</span>.</div></details>
+</div>
+
+<h3>ثالثًا: خاصية القسمة</h3>
+<div class="formula">log<sub>a</sub> (x ÷ y) = log<sub>a</sub> x − log<sub>a</sub> y</div>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد قيمة <span dir="ltr">log 20 − log 2</span>.</p>
+<p><b>الحل:</b> <span dir="ltr">log 20 − log 2 = log (20 ÷ 2) = log 10 = 1</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: أثبت أن <span dir="ltr">log 2 = 1 − log 5</span></summary><div class="ans"><span dir="ltr">1 − log 5 = log 10 − log 5 = log (10 ÷ 5) = log 2</span> ✓</div></details>
+</div>
+
+<h3>رابعًا: لوغاريتم القوة</h3>
+<div class="formula">log<sub>a</sub> (x<sup>n</sup>) = n × log<sub>a</sub> x</div>
+<p>حيث <span dir="ltr">n ∈ ℝ</span> و <span dir="ltr">x > 0</span>.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد في أبسط صورة <span dir="ltr">log<sub>4/5</sub> (125/64)</span>.</p>
+<p><b>الحل:</b> نكتب <span dir="ltr">125/64 = (5/4)³ = ((4/5)<sup>−1</sup>)³ = (4/5)<sup>−3</sup></span>.</p>
+<div class="formula">log<sub>4/5</sub> (125/64) = −3 × log<sub>4/5</sub> (4/5) = −3 × 1 = −3</div>
+<p><b>التحقق:</b> <span dir="ltr">(4/5)<sup>−3</sup> = (5/4)³ = 125/64</span> ✓</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: اكتب <span dir="ltr">log 8</span> بدلالة <span dir="ltr">log 2</span></summary><div class="ans"><span dir="ltr">log 8 = log 2³ = 3 log 2</span>.</div></details>
+<details><summary>تدريب: اكتب <span dir="ltr">log<sub>1/x</sub> a</span> بصورة أخرى</summary><div class="ans"><span dir="ltr">log<sub>1/x</sub> a = log<sub>x<sup>−1</sup></sub> a = −1 × log<sub>x</sub> a = − log<sub>x</sub> a</span>.</div></details>
+</div>
+
+<h3>خامسًا: خاصية تغيير الأساس والمقلوب</h3>
+<div class="formula">log<sub>b</sub> x = (log<sub>a</sub> x) ÷ (log<sub>a</sub> b)</div>
+<div class="formula">log<sub>b</sub> a = 1 ÷ log<sub>a</sub> b</div>
+<p>حيث <span dir="ltr">x ∈ ]0, ∞[</span>، و <span dir="ltr">a, b ∈ ]0, ∞[ − {1}</span>.</p>
+<p>الخاصية دي هي اللي بتخليك تحسب أي لوغاريتم بأي أساس على الآلة الحاسبة، لأن الآلة عندها لوغاريتم للأساس ١٠ بس.</p>
+<div class="example"><div class="label">مثال: سلسلة من اللوغاريتمات</div>
+<p>أوجد قيمة: <span dir="ltr">log₂ 5 × log₅ 8 × log₈ 32</span>.</p>
+<p><b>الحل:</b> بنستخدم خاصية تغيير الأساس لكل عامل: <span dir="ltr">log₂ 5 = (log 5)/(log 2)</span>، و <span dir="ltr">log₅ 8 = (log 8)/(log 5)</span>، و <span dir="ltr">log₈ 32 = (log 32)/(log 8)</span>.</p>
+<p>بالضرب، الحدود الوسطى بتتشطب ويتبقى: <span dir="ltr">(log 32)/(log 2) = log₂ 32 = 5</span>.</p>
+<p><b>التحقق:</b> <span dir="ltr">2⁵ = 32</span> ✓</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: احسب <span dir="ltr">log₄ 8</span> باستخدام تغيير الأساس</summary><div class="ans"><span dir="ltr">log₄ 8 = (log 8)/(log 4) = (3 log 2)/(2 log 2) = 3/2</span>. والتحقق: <span dir="ltr">4<sup>3/2</sup> = 8</span> ✓</div></details>
+<details><summary>تدريب: أثبت أن <span dir="ltr">log<sub>b</sub> a × log<sub>a</sub> b = 1</span></summary><div class="ans">من خاصية المقلوب: <span dir="ltr">log<sub>b</sub> a = 1/log<sub>a</sub> b</span>، بالضرب في <span dir="ltr">log<sub>a</sub> b</span> ينتج ١ ✓</div></details>
+</div>
+
+<h3>سادسًا: اختصار العبارات اللوغاريتمية</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>اختصر العبارة: <span dir="ltr">log 25 + log (1/4) + log 32 − log 2</span>.</p>
+<p><b>الحل:</b> نجمع ونطرح باستخدام خاصيتي الضرب والقسمة:</p>
+<div class="formula">= log (25 × 1/4 × 32 ÷ 2) = log (200 ÷ 2) = log 100 = 2</div>
+<p><b>التحقق:</b> <span dir="ltr">25 × 1/4 = 6.25</span>، و <span dir="ltr">6.25 × 32 = 200</span>، و <span dir="ltr">200 ÷ 2 = 100</span>، و <span dir="ltr">log 100 = 2</span> ✓</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: اختصر <span dir="ltr">log 50 + log 2</span></summary><div class="ans"><span dir="ltr">log (50 × 2) = log 100 = 2</span>.</div></details>
+<details><summary>تدريب: اختصر <span dir="ltr">2 log 5 + log 4</span></summary><div class="ans"><span dir="ltr">log 25 + log 4 = log 100 = 2</span>.</div></details>
+</div>
+
+<h3>سابعًا: حل المعادلات اللوغاريتمية</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد في ℝ مجموعة حل كل من المعادلتين:</p>
+<p><b>(أ) <span dir="ltr">log (x − 1) + log (x + 1) = log 8</span></b></p>
+<p><b>الحل:</b> المعادلة معرّفة لكل x يحقق <span dir="ltr">x − 1 > 0</span> و <span dir="ltr">x + 1 > 0</span>، أي <span dir="ltr">x > 1</span>.</p>
+<p>بخاصية الضرب: <span dir="ltr">log ((x − 1)(x + 1)) = log 8</span>، ومن تساوي اللوغاريتمين: <span dir="ltr">x² − 1 = 8</span> ← <span dir="ltr">x² = 9</span> ← <span dir="ltr">x = ±3</span>.</p>
+<p>والقيمة <span dir="ltr">x = −3</span> لا تنتمي لمجال التعريف، فمجموعة الحل <span dir="ltr">{3}</span>.</p>
+<p><b>التحقق:</b> <span dir="ltr">log 2 + log 4 = log 8</span> ✓</p>
+<p><b>(ب) <span dir="ltr">log₃ x + 1/(log₃ x) = 2</span></b></p>
+<p><b>الحل:</b> المعادلة معرّفة لكل <span dir="ltr">x > 0</span> و <span dir="ltr">x ≠ 1</span> (لأن المقام لا يساوي صفرًا).</p>
+<p>نضرب الطرفين في <span dir="ltr">log₃ x</span>: <span dir="ltr">(log₃ x)² + 1 = 2 log₃ x</span> ← <span dir="ltr">(log₃ x)² − 2 log₃ x + 1 = 0</span> ← <span dir="ltr">(log₃ x − 1)² = 0</span>.</p>
+<p>إذن <span dir="ltr">log₃ x = 1</span> ← <span dir="ltr">x = 3</span>، ومجموعة الحل <span dir="ltr">{3}</span>.</p>
+<p><b>التحقق:</b> <span dir="ltr">1 + 1/1 = 2</span> ✓</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: حل <span dir="ltr">log₃ x + log₃ (x + 2) = 1</span></summary><div class="ans"><span dir="ltr">log₃ (x(x + 2)) = 1</span> ← <span dir="ltr">x² + 2x = 3</span> ← <span dir="ltr">(x + 3)(x − 1) = 0</span> ← <span dir="ltr">x = 1</span> (والقيمة <span dir="ltr">−3</span> مرفوضة).</div></details>
+<details><summary>تدريب: حل <span dir="ltr">log₂ x = 3</span></summary><div class="ans"><span dir="ltr">x = 2³ = 8</span>.</div></details>
+</div>
+
+<h3>ثامنًا: حل المعادلات الأسية باللوغاريتمات</h3>
+<p>لو الأساسين مش واحد ومش ممكن نوحدهم، بناخد لوغاريتم الطرفين وبنستخدم خاصية القوة.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) أوجد قيمة x مقربة لأقرب رقمين عشريين: <span dir="ltr">2<sup>x − 1</sup> = 5</span></b></p>
+<p><b>الحل:</b> نأخذ لوغاريتم الطرفين: <span dir="ltr">log 2<sup>x − 1</sup> = log 5</span> ← <span dir="ltr">(x − 1) log 2 = log 5</span>.</p>
+<div class="formula">x − 1 = (log 5) ÷ (log 2) ≈ 2.3219   ⟹   x ≈ 3.3219 ≈ 3.32</div>
+<p><b>التحقق:</b> <span dir="ltr">2<sup>2.3219</sup> ≈ 5</span> ✓</p>
+<p><b>(ب) أوجد قيمة x مقربة لأقرب رقمين: <span dir="ltr">3<sup>2x − 4</sup> = 4<sup>x + 1</sup></span></b></p>
+<p><b>الحل:</b> نأخذ لوغاريتم الطرفين ونستخدم خاصية القوة:</p>
+<div class="formula">(2x − 4) log 3 = (x + 1) log 4</div>
+<p>نفك: <span dir="ltr">2x log 3 − 4 log 3 = x log 4 + log 4</span>، ونجمع حدود x في طرف:</p>
+<div class="formula">x (2 log 3 − log 4) = 4 log 3 + log 4</div>
+<p>إذن <span dir="ltr">x = (4 log 3 + log 4) ÷ (2 log 3 − log 4) ≈ 7.13</span>.</p>
+<p><b>التحقق:</b> <span dir="ltr">3<sup>2×7.13 − 4</sup> = 3<sup>10.26</sup> ≈ 78640</span> و <span dir="ltr">4<sup>7.13 + 1</sup> = 4<sup>8.13</sup> ≈ 78521</span>، والفرق بسبب التقريب ✓</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: حل <span dir="ltr">5<sup>x</sup> = 12</span> مقربًا</summary><div class="ans"><span dir="ltr">x = (log 12)/(log 5) ≈ 1.54</span>.</div></details>
+<details><summary>تدريب: حل <span dir="ltr">2<sup>2x − 7</sup> = 3<sup>x − 4</sup></span> مقربًا</summary><div class="ans"><span dir="ltr">(2x − 7) log 2 = (x − 4) log 3</span> ← <span dir="ltr">x ≈ 0.40</span> (بعد الجمع والقسمة على <span dir="ltr">(2 log 2 − log 3)</span>).</div></details>
+</div>
+
+<h3>تاسعًا: تطبيقات على قوانين اللوغاريتمات</h3>
+<div class="example"><div class="label">مثال من الكتاب: مقياس ريختر</div>
+<p>إذا كانت درجة قوة الزلزال على مقياس ريختر تحسب بالعلاقة: <span dir="ltr">d = log (I ÷ I₀)</span>، حيث الشدة الابتدائية هي أقل شدة للزلزال لا يسجلها المقياس:</p>
+<p><b>(أ)</b> أوجد على مقياس ريختر درجة الزلزال الذي شدته تعادل <span dir="ltr">10⁶</span> مرة قدر الشدة الابتدائية.</p>
+<p><b>الحل:</b> <span dir="ltr">d = log (10⁶ × I₀ ÷ I₀) = log 10⁶ = 6 log 10 = 6</span>. يعني الزلزال درجته ٦ على مقياس ريختر.</p>
+<p><b>(ب)</b> في عام ١٩٨٩ حدث زلزال بقوة ٧٫١ على المقياس. احسب شدته.</p>
+<p><b>الحل:</b> <span dir="ltr">7.1 = log (I ÷ I₀)</span> ← <span dir="ltr">I ÷ I₀ = 10<sup>7.1</sup></span> ← <span dir="ltr">I ≈ 12589254 I₀</span>.</p>
+<p>يعني شدته تعادل حوالي ١٢٫٦ مليون مرة قدر الشدة الابتدائية.</p>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب: نمو السكان</div>
+<p>إذا كان عدد سكان إحدى المدن ابتداءً من عام ٢٠١٠ يُعطى بالعلاقة <span dir="ltr">P = 910 (1.2)<sup>n − 2010</sup></span> حيث عدد السكان بالألف و ن السنة:</p>
+<p><b>(أ)</b> احسب عدد سكان المدينة عام ٢٠١٥.</p>
+<p><b>الحل:</b> <span dir="ltr">P = 910 (1.2)⁵ = 910 × 2.48832 ≈ 2264.4</span> ألف نسمة، أي حوالي ٢٫٢٦ مليون نسمة.</p>
+<p><b>(ب)</b> في أي سنة يصبح عدد السكان ١٫٤ مليون نسمة؟</p>
+<p><b>الحل:</b> <span dir="ltr">1400 = 910 (1.2)<sup>n − 2010</sup></span> ← <span dir="ltr">(1.2)<sup>n − 2010</sup> = 1400 ÷ 910 ≈ 1.5385</span>.</p>
+<p>بأخذ لوغاريتم الطرفين:</p><div class="formula">n − 2010 = (log 1.5385) ÷ (log 1.2) ≈ 2.36</div><div class="formula">n ≈ 2012.36</div>
+<p>أي في النصف الأول من عام ٢٠١٢ تقريبًا.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: زلزال شدته ١٠٠٠ مرة قدر الشدة الابتدائية، ما درجته؟</summary><div class="ans"><span dir="ltr">d = log 1000 = 3</span>.</div></details>
+<details><summary>تدريب: إذا كان <span dir="ltr">log 2 ≈ 0.3010</span> فما قيمة <span dir="ltr">log 8</span>؟</summary><div class="ans"><span dir="ltr">log 8 = 3 log 2 ≈ 0.903</span>.</div></details>
+</div>
+
+<h2><span class="n">١٤</span> الوحدة الثالثة: النهايات والاتصال</h2>
+<p>الوحدة دي هي البوابة لعلم التفاضل والتكامل. السؤال الأساسي فيها: الدالة بتقرب من إيه لما المتغير يقرب من نقطة معينة، حتى لو الدالة نفسها مش معرّفة عند النقطة دي؟</p>
+
+<h2><span class="n">١٥</span> الدرس ٣-١: مقدمة في النهايات</h2>
+
+<h3>أولًا: الكميات غير المعينة</h3>
+<p>في الحساب العادي، فيه عمليات مالهاش معنى محدد: <span dir="ltr">7 ÷ 0</span> غير معرّفة، و <span dir="ltr">0 ÷ 0</span> كمان. الأنواع دي اسمها <b>كميات غير معينة</b>:</p>
+<div class="formula">0/0 , ∞/∞ , ∞ − ∞ , 0 × ∞</div>
+<div class="note note-warn"><b>ليه <span dir="ltr">0/0</span> غير معينة؟</b> لأن ضرب أي عدد في صفر بيدي صفر، فمفيش عدد وحيد يصلح يكون الناتج. ولذلك <span dir="ltr">0 ÷ 0</span> مش معرّفة، وبيبقى تحديد قيمتها هو بالظبط شغل النهايات.</div>
+<p>وفي <b>مجموعة الأعداد الحقيقية الممتدة</b> <span dir="ltr">ℝ ∪ {−∞, ∞}</span> فيه قواعد للعمليات مع ∞:</p>
+<div class="formula">∞ + 1 = ∞ ,  −∞ − 1 = −∞ ,  ∞ × ∞ = ∞</div>
+<p>أما لو ضربنا <span dir="ltr">0 × ∞</span> أو طرحنا <span dir="ltr">∞ − ∞</span> فالنتيجة تفضل غير معينة.</p>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>أوجد ناتج العمليات الآتية في ℝ الممتدة إذا كان ذلك ممكنًا: <span dir="ltr">∞ + 4</span>، <span dir="ltr">∞ − 3</span>، <span dir="ltr">0 ÷ 0</span>، <span dir="ltr">∞ × 5</span>، <span dir="ltr">∞ + ∞</span>.</p>
+<p><b>الحل:</b> <span dir="ltr">∞ + 4 = ∞</span>، و <span dir="ltr">∞ − 3 = ∞</span>، و <span dir="ltr">0 ÷ 0</span> كمية غير معينة، و <span dir="ltr">∞ × 5 = ∞</span>، و <span dir="ltr">∞ + ∞ = ∞</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: ما ناتج <span dir="ltr">(−7) × ∞</span>؟</summary><div class="ans"><span dir="ltr">−∞</span>، لأن الضرب في عدد سالب بيقلب الإشارة.</div></details>
+<details><summary>تدريب: ما ناتج <span dir="ltr">∞ ÷ ∞</span>؟</summary><div class="ans">كمية غير معينة.</div></details>
+<details><summary>تدريب: ما ناتج <span dir="ltr">∞ − ∞</span>؟</summary><div class="ans">كمية غير معينة، مش صفر.</div></details>
+</div>
+
+<h3>ثانيًا: معنى نهاية دالة عند نقطة</h3>
+<p>ادرس قيم الدالة <span dir="ltr">d(x) = 2x + 1</span> عندما تقترب x من ٢ من الجدول:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th><span dir="ltr">x < 2</span></th><th><span dir="ltr">1.9</span></th><th><span dir="ltr">1.99</span></th><th><span dir="ltr">1.999</span></th><th><span dir="ltr">1.9999</span></th></tr></thead>
+<tbody><tr><td><span dir="ltr">d(x)</span></td><td><span dir="ltr">4.8</span></td><td><span dir="ltr">4.98</span></td><td><span dir="ltr">4.998</span></td><td><span dir="ltr">4.9998</span></td></tr></tbody>
+</table>
+<table>
+<thead><tr><th><span dir="ltr">x > 2</span></th><th><span dir="ltr">2.1</span></th><th><span dir="ltr">2.01</span></th><th><span dir="ltr">2.001</span></th><th><span dir="ltr">2.0001</span></th></tr></thead>
+<tbody><tr><td><span dir="ltr">d(x)</span></td><td><span dir="ltr">5.2</span></td><td><span dir="ltr">5.02</span></td><td><span dir="ltr">5.002</span></td><td><span dir="ltr">5.0002</span></td></tr></tbody>
+</table>
+</div>
+<p>من الجدولين: كلما اقتربت x من ٢ من ناحية اليمين أو من ناحية الشمال، اقتربت <span dir="ltr">d(x)</span> من ٥.</p>
+<p><b>تعريف:</b> إذا كانت قيمة الدالة d تقترب من قيمة وحيدة L عند اقتراب x من a من جهتي اليمين والشمال، فإن نهاية <span dir="ltr">d(x)</span> تساوي L، ونكتب:</p>
+<div class="formula">lim<sub>x → a</sub> d(x) = L</div>
+<p>وتُقرأ: نهاية <span dir="ltr">d(x)</span> عندما تقترب x من a تساوي L.</p>
+
+<h3>ثالثًا: النهاية تساوي قيمة الدالة</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>قدّر <span dir="ltr">lim<sub>x → 2</sub> (2x − 3)</span> بيانيًا وعدديًا.</p>
+<p><b>الحل:</b> المنحنى خط مستقيم. من الرسم: لما <span dir="ltr">x → 2</span> فإن <span dir="ltr">d(x) → 1</span>، إذن <span dir="ltr">lim<sub>x → 2</sub> (2x − 3) = 1</span>.</p>
+<p><b>عدديًا:</b> بالتعويض المباشر: <span dir="ltr">2(2) − 3 = 1</span>. وده لأن الدالة كثيرة حدود ومعرّفة عند النقطة.</p>
+</div>
+
+<h3>رابعًا: النهاية لا تساوي قيمة الدالة</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p>قدّر <span dir="ltr">lim<sub>x → 2</sub> (x² − 4)/(x − 2)</span> بيانيًا وعدديًا.</p>
+<p><b>الحل البياني:</b> الدالة غير معرّفة عند <span dir="ltr">x = 2</span> (لأن المقام بصفر)، فالمنحنى فيه فجوة عند النقطة <span dir="ltr">(2, 4)</span>، لكن الفرعين بيقربوا من ٤.</p>
+<p><b>الحل العددي:</b> نختار قيم قريبة من ٢:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>x</th><th><span dir="ltr">1.9</span></th><th><span dir="ltr">1.99</span></th><th><span dir="ltr">1.999</span></th><th><span dir="ltr">2.001</span></th><th><span dir="ltr">2.01</span></th><th><span dir="ltr">2.1</span></th></tr></thead>
+<tbody><tr><td><span dir="ltr">d(x)</span></td><td><span dir="ltr">3.9</span></td><td><span dir="ltr">3.99</span></td><td><span dir="ltr">3.999</span></td><td><span dir="ltr">4.001</span></td><td><span dir="ltr">4.01</span></td><td><span dir="ltr">4.1</span></td></tr></tbody>
+</table>
+</div>
+<p>إذن <span dir="ltr">lim<sub>x → 2</sub> (x² − 4)/(x − 2) = 4</span>.</p>
+<p><b>التحقق الجبري:</b> <span dir="ltr">(x² − 4)/(x − 2) = (x − 2)(x + 2)/(x − 2) = x + 2</span> لكل <span dir="ltr">x ≠ 2</span>، و <span dir="ltr">x + 2 → 4</span> عند <span dir="ltr">x → 2</span> ✓</p>
+</div>
+<div class="note note-teacher"><b>ملاحظتان مهمتان:</b> (١) الفجوة في الشكل البياني تعني حالة من حالات عدم التعيين، وهي مش عيب في الدالة. (٢) وجود النهاية لا يعني بالضرورة أن الدالة معرّفة عند النقطة: <span dir="ltr">(x² − 4)/(x − 2)</span> مش معرّفة عند ٢ ومع ذلك ليها نهاية عندها.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 3</sub> (x² − 9)/(x − 3)</span></summary><div class="ans"><span dir="ltr">= (x − 3)(x + 3)/(x − 3) = x + 3 → 6</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 1</sub> (x² − 1)/(x − 1)</span></summary><div class="ans"><span dir="ltr">= x + 1 → 2</span>.</div></details>
+<details><summary>تدريب: هل وجود نهاية عند نقطة يعني أن الدالة معرّفة عندها؟</summary><div class="ans">لأ. النهاية بتوصف سلوك الدالة <b>حول</b> النقطة، مش عندها بالضرورة.</div></details>
+</div>
+
+<h3>خامسًا: قراءة النهايات من الآلة الحاسبة والبرامج</h3>
+<p>باستخدام الحاسبة البيانية أو برنامج مثل GeoGebra نرسم منحنى الدالة ثم نقرأ النهاية:</p>
+<p><b>١)</b> <span dir="ltr">d(x) = x²</span> عند <span dir="ltr">x → 0</span>: من الرسم <span dir="ltr">d(x) → 0</span>.</p>
+<p><b>٢)</b> <span dir="ltr">d(x) = (x − 1)/(x − 1) − 2</span> عند <span dir="ltr">x → 1</span>: الدالة تساوي <span dir="ltr">1 − 2 = −1</span> لكل <span dir="ltr">x ≠ 1</span>، فالرسم خط أفقي بفجوة عند <span dir="ltr">(1, −1)</span>، والنهاية <span dir="ltr">−1</span>.</p>
+<p><b>٣)</b> <span dir="ltr">d(x) = x/(sin x)</span> عند <span dir="ltr">x → 0</span>: من الرسم <span dir="ltr">d(x) → 1</span>. ودي نهاية مهمة هنستخدمها بعدين.</p>
+<div class="note note-tip"><b>استنتاج:</b> وجود نهاية للدالة عند <span dir="ltr">x = a</span> لا يعني بالضرورة أن الدالة معرّفة عند a.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: ما <span dir="ltr">lim<sub>x → 0</sub> sin(x)/x</span>؟</summary><div class="ans">تساوي ١، كما في النشاط بالحاسبة.</div></details>
+<details><summary>تدريب: ما <span dir="ltr">lim<sub>x → 0</sub> (x² − 2)</span>؟</summary><div class="ans">بالتعويض المباشر: <span dir="ltr">0 − 2 = −2</span>.</div></details>
+</div>
+
+<h2><span class="n">١٦</span> الدرس ٣-٢: إيجاد نهاية الدالة جبريًا</h2>
+<p>في الدرس اللي فات حسبنا النهايات بالجداول والرسم. في الدرس ده هنحسبها بالجبر، من غير رسم ولا جدول.</p>
+
+<h3>أولًا: نهاية كثيرة الحدود (التعويض المباشر)</h3>
+<p><b>نظرية:</b> إذا كانت d كثيرة حدود و <span dir="ltr">a ∈ ℝ</span> فإن:</p>
+<div class="formula">lim<sub>x → a</sub> d(x) = d(a)</div>
+<p>يعني بنعوّض بالقيمة مباشرة. وكثيرة الحدود هي دالة على الصورة <span dir="ltr">d(x) = a₀ + a₁x + a₂x² + … + aₙxⁿ</span> حيث n عدد صحيح غير سالب و <span dir="ltr">a₀, a₁, …, aₙ ∈ ℝ</span>.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">lim<sub>x → 2</sub> (x² − 3x + 5)</span></b> = <span dir="ltr">4 − 6 + 5 = 3</span>.</p>
+<p><b>(ب) <span dir="ltr">lim<sub>x → 3</sub> (−4)</span></b> = <span dir="ltr">−4</span>، لأن الدالة الثابتة بتساوي نفس القيمة دايمًا.</p>
+</div>
+
+<h3>ثانيًا: نظريات النهايات</h3>
+<p>إذا كان <span dir="ltr">lim<sub>x → a</sub> d(x) = L</span> و <span dir="ltr">lim<sub>x → a</sub> g(x) = M</span> فإن:</p>
+<div class="formula">1) lim c = c</div>
+<div class="formula">2) lim (d ± g) = L ± M</div>
+<div class="formula">3) lim (d × g) = L × M</div>
+<div class="formula">(4)  lim (d/g) = L/M    M ≠ 0</div>
+<div class="formula">5) lim (d(x))<sup>n</sup> = L<sup>n</sup></div>
+<p>حيث <span dir="ltr">c ∈ ℝ</span> و <span dir="ltr">n ∈ ℝ</span>.</p>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">lim<sub>x → 1</sub> (3x + 7)/(x² − 5x + 2)</span></b></p>
+<p><b>الحل:</b> البسط <span dir="ltr">3(1) + 7 = 10</span>، والمقام <span dir="ltr">1 − 5 + 2 = −2</span>، إذن النهاية <span dir="ltr">= 10 ÷ (−2) = −5</span>.</p>
+<p><b>(ب) <span dir="ltr">lim<sub>x → 2</sub> (4x − 2)<sup>3/2</sup></span></b></p>
+<p><b>الحل:</b> بالتعويض: <span dir="ltr">(8 − 2)<sup>3/2</sup> = 6<sup>3/2</sup> = 6√6 ≈ 14.697</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 3</sub> (2x − 5)</span></summary><div class="ans"><span dir="ltr">6 − 5 = 1</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 2</sub> (x² + 4x − 4)</span></summary><div class="ans"><span dir="ltr">4 + 8 − 4 = 8</span>.</div></details>
+</div>
+
+<h3>ثالثًا: حالات عدم التعيين <span dir="ltr">0/0</span></h3>
+<p>لو التعويض المباشر أدّى إلى <span dir="ltr">0/0</span>، فالتعويض مش صالح، وبنبسّط الدالة الأول. وبنسيب النقطة اللي الدالة مش معرّفة عندها بره الحساب، لأننا بنبحث عن سلوك الدالة <b>حول</b> النقطة مش عندها.</p>
+<p><b>نظرية:</b> إذا كانت <span dir="ltr">d(x) = g(x)</span> لكل <span dir="ltr">x ∈ ℝ − {a}</span>، وكانت <span dir="ltr">lim<sub>x → a</sub> g(x) = L</span>، فإن <span dir="ltr">lim<sub>x → a</sub> d(x) = L</span>.</p>
+
+<div class="example"><div class="label">مثال من الكتاب: التحليل</div>
+<p>أوجد <span dir="ltr">lim<sub>x → 1</sub> (x² − 1)/(x − 1)</span>.</p>
+<p><b>الحل:</b> التعويض بيدي <span dir="ltr">0/0</span>، فبنحلل البسط: <span dir="ltr">x² − 1 = (x − 1)(x + 1)</span>.</p>
+<p>بالتحليل والاختصار، لكل <span dir="ltr">x ≠ 1</span>:</p><div class="formula">(x² − 1)/(x − 1) = (x − 1)(x + 1)/(x − 1) = x + 1</div>
+<p>إذن <span dir="ltr">lim<sub>x → 1</sub> (x + 1) = 2</span>، ومن النظرية السابقة النهاية المطلوبة <span dir="ltr">= 2</span>.</p>
+</div>
+
+<div class="example"><div class="label">مثال: القسمة المطولة</div>
+<p>أوجد <span dir="ltr">lim<sub>x → 1</sub> (x³ − 1)/(x − 1)</span>.</p>
+<p><b>الحل:</b> البسط عند <span dir="ltr">x = 1</span> يساوي صفرًا، إذن <span dir="ltr">(x − 1)</span> عامل من عوامل البسط. بالقسمة: <span dir="ltr">x³ − 1 = (x − 1)(x² + x + 1)</span>.</p>
+<div class="formula">lim<sub>x → 1</sub> (x² + x + 1) = 1 + 1 + 1 = 3</div>
+<p><b>التحقق:</b> <span dir="ltr">(x − 1)(x² + x + 1) = x³ + x² + x − x² − x − 1 = x³ − 1</span> ✓</p>
+</div>
+
+<h3>رابعًا: طريقة الضرب في المرافق</h3>
+<div class="example"><div class="label">مثال: الجذور</div>
+<p>أوجد <span dir="ltr">lim<sub>x → 0</sub> (√(x + 1) − 1)/x</span>.</p>
+<p><b>الحل:</b> التعويض بيدي <span dir="ltr">0/0</span>. نضرب البسط والمقام في مرافق البسط <span dir="ltr">(√(x + 1) + 1)</span>:</p>
+<div class="formula">[(√(x + 1) − 1)(√(x + 1) + 1)] ÷ [x(√(x + 1) + 1)] = (x) ÷ [x(√(x + 1) + 1)]</div>
+<p>نختصر x: يتبقى <span dir="ltr">1/(√(x + 1) + 1)</span>، وبالتعويض عند <span dir="ltr">x = 0</span>:</p>
+<div class="formula">1/(1 + 1) = 1/2</div>
+<p><b>التحقق:</b> <span dir="ltr">(√(x+1) − 1)(√(x+1) + 1) = (x + 1) − 1 = x</span> ✓</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 2</sub> (x² − 4)/(x − 2)</span></summary><div class="ans"><span dir="ltr">= x + 2 → 4</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 0</sub> (√(x + 4) − 2)/x</span></summary><div class="ans">بالضرب في المرافق: <span dir="ltr">x ÷ [x(√(x+4) + 2)] = 1/4</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 3</sub> (x² − 9)/(x − 3)</span></summary><div class="ans"><span dir="ltr">= x + 3 → 6</span>.</div></details>
+</div>
+
+<h2><span class="n">١٧</span> الدرس ٣-٣: نهاية دالة عند اللانهاية</h2>
+<p>مش دايمًا بنسأل عن السلوك عند نقطة. ساعات السؤال: الدالة بتعمل إيه لما المتغير يكبر بلا حدود؟ يعني لما <span dir="ltr">x → ∞</span>.</p>
+
+<h3>أولًا: الفكرة الأساسية</h3>
+<p>جرّب <span dir="ltr">d(x) = 1/x</span> عند قيم كبيرة لـ x:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>x</th><th>10</th><th><span dir="ltr">100</span></th><th><span dir="ltr">1000</span></th><th><span dir="ltr">10000</span></th></tr></thead>
+<tbody><tr><td><span dir="ltr">d(x)</span></td><td><span dir="ltr">0.1</span></td><td><span dir="ltr">0.01</span></td><td><span dir="ltr">0.001</span></td><td><span dir="ltr">0.0001</span></td></tr></tbody>
+</table>
+</div>
+<p>كلما زادت x اقتربت <span dir="ltr">d(x)</span> من الصفر، فبنكتب:</p>
+<div class="formula">lim<sub>x → ∞</sub> 1/x = 0</div>
+<div class="formula">lim<sub>x → ∞</sub> 1/x<sup>n</sup> = 0      n ∈ ℝ⁺</div>
+<p>وقواعد أساسية:</p>
+<div class="formula">lim<sub>x → ∞</sub> c = c</div>
+<div class="formula">lim<sub>x → ∞</sub> x<sup>n</sup> = ∞      n > 0</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">lim<sub>x → ∞</sub> (1/x + 3)</span></b> = <span dir="ltr">0 + 3 = 3</span>.</p>
+<p><b>(ب) <span dir="ltr">lim<sub>x → ∞</sub> (4 − 2/x²)</span></b> = <span dir="ltr">4 − 0 = 4</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → ∞</sub> (5/x + 2)</span></summary><div class="ans"><span dir="ltr">0 + 2 = 2</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → ∞</sub> (4/x² + 5)</span></summary><div class="ans"><span dir="ltr">0 + 5 = 5</span>.</div></details>
+</div>
+
+<h3>ثانيًا: كثيرات الحدود عند اللانهاية</h3>
+<p>في كثيرات الحدود، الحد الأعلى درجة هو اللي بيحكم عند اللانهاية. فنأخذ x بأعلى أس عاملًا مشتركًا.</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b><span dir="ltr">lim<sub>x → ∞</sub> (4x² − x + 5)</span></b></p>
+<p><b>الحل:</b> نأخذ <span dir="ltr">x²</span> عاملًا مشتركًا: <span dir="ltr">x² (4 − 1/x + 5/x²)</span>.</p>
+<div class="formula">= lim x² × lim (4 − 1/x + 5/x²) = ∞ × 4 = ∞</div>
+</div>
+
+<h3>ثالثًا: نهاية دالة كسرية عند اللانهاية</h3>
+<p>بنقسم البسط والمقام على أعلى قوة للمتغير في المقام. وبعد الاختصار:</p>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">lim<sub>x → ∞</sub> (3x² − 2)/(x³ + 1)</span></b>: نقسم على <span dir="ltr">x³</span>:</p>
+<div class="formula">= (3/x − 2/x³) ÷ (1 + 1/x³) = (0 − 0)/(1 + 0) = 0</div>
+<p><b>(ب) <span dir="ltr">lim<sub>x → ∞</sub> (2x² − 3)/(3x³ + 1)</span></b>: نقسم على <span dir="ltr">x³</span>:</p>
+<div class="formula">= (2/x − 3/x³) ÷ (3 + 1/x³) = 0/3 = 0</div>
+<p><b>(ج) <span dir="ltr">lim<sub>x → ∞</sub> (3x³ − 2)/(2x² + 1)</span></b>: نقسم على <span dir="ltr">x²</span>:</p>
+<div class="formula">= (3x − 2/x²) ÷ (2 + 1/x²) = ∞/2 = ∞</div>
+</div>
+<div class="note note-tip"><b>الاستنتاج (قاعدة سريعة):</b> لدالة كسرية (كثيرة حدود ÷ كثيرة حدود) عند <span dir="ltr">x → ∞</span>: لو درجة البسط <b><span dir="ltr">=</span></b> درجة المقام فالنهاية = نسبة معاملي أعلى أس. ولو درجة البسط <b><span dir="ltr"><</span></b> درجة المقام فالنهاية صفر. ولو درجة البسط <b><span dir="ltr">></span></b> درجة المقام فالنهاية ±∞. والقاعدة دي للتحقق بس، والحل لازم يكون بالنظرية.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → ∞</sub> (6x)/(2x² + 3)</span></summary><div class="ans">درجة البسط أقل، فالنهاية ٠.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → ∞</sub> (2x² − 1)/(x² + 5)</span></summary><div class="ans">الدرجتان متساويتان، فالنهاية <span dir="ltr">= 2/1 = 2</span>.</div></details>
+</div>
+
+<h3>رابعًا: حالات فيها جذور وقيم مطلقة</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">lim<sub>x → −∞</sub> (x² − 2)/(|x|³ + 1)</span></b></p>
+<p><b>الحل:</b> لما <span dir="ltr">x < 0</span> فإن <span dir="ltr">|x| = −x</span>. نقسم البسط والمقام على <span dir="ltr">x²</span>:</p>
+<div class="formula">= (1 − 2/x²) ÷ (|x|³/x² + 1/x²) = 1 ÷ (|x| + 0)</div>
+<p>وبما أن <span dir="ltr">|x| → ∞</span>، فالنهاية <span dir="ltr">= 1/∞ = 0</span>.</p>
+<p><b>(ب) <span dir="ltr">lim<sub>x → ∞</sub> (x − √(x² + 4))</span></b></p>
+<p><b>الحل:</b> نضرب في المرافق ونقسم:</p>
+<div class="formula">= [(x − √(x² + 4))(x + √(x² + 4))] ÷ (x + √(x² + 4)) = (x² − x² − 4) ÷ (x + √(x² + 4))</div>
+<div class="formula">= −4 ÷ (x + √(x² + 4)) → −4/∞ = 0</div>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → ∞</sub> (√(x² + 5) − x)</span></summary><div class="ans">بالضرب في المرافق: <span dir="ltr">5 ÷ (√(x²+5) + x) → 0</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → ∞</sub> (3 − 7/x + 4/x²)</span></summary><div class="ans"><span dir="ltr">3 − 0 + 0 = 3</span>.</div></details>
+</div>
+
+<h2><span class="n">١٨</span> الدرس ٣-٤: نهايات الدوال المثلثية</h2>
+<p>النهايات المثلثية ليها نتيجتان أساسيتان، وباقي المسائل بترجع ليهم. وشرطهم الأساسي: قياس الزاوية يكون <b>دائريًا</b> (بالراديان) مش بالدرجات.</p>
+
+<h3>أولًا: النتيجتان الأساسيتان</h3>
+<div class="formula">lim<sub>x → 0</sub> sin x / x = 1</div>
+<div class="formula">lim<sub>x → 0</sub> tan x / x = 1</div>
+<p>من جدول قيم <span dir="ltr">sin x / x</span> عند اقتراب x من الصفر: عند <span dir="ltr">0.1</span> تساوي <span dir="ltr">0.99833</span>، وعند <span dir="ltr">0.01</span> تساوي <span dir="ltr">0.99998</span>، وعند <span dir="ltr">0.001</span> تساوي <span dir="ltr">0.9999998</span>. فالنهاية ١.</p>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">lim<sub>x → 0</sub> (sin 3x)/x</span></b></p>
+<p><b>الحل:</b> نكتب <span dir="ltr">(sin 3x)/x = 3 × (sin 3x)/(3x)</span>، وبما أن <span dir="ltr">3x → 0</span> فالنهاية <span dir="ltr">= 3 × 1 = 3</span>.</p>
+<p><b>(ب) <span dir="ltr">lim<sub>x → 0</sub> (tan 2x)/(7x)</span></b> = <span dir="ltr">(2/7) × lim (tan 2x)/(2x) = 2/7</span>.</p>
+<p><b>(ج) <span dir="ltr">lim<sub>x → 0</sub> (sin 5x)/(sin 2x)</span></b></p>
+<p><b>الحل:</b> نقسم البسط والمقام على x: <span dir="ltr">[(sin 5x)/x] ÷ [(sin 2x)/x] = 5 ÷ 2 = 2.5</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 0</sub> (sin 4x)/(2x)</span></summary><div class="ans"><span dir="ltr">= (4/2) × lim (sin 4x)/(4x) = 2</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 0</sub> (tan 5x)/(5x)</span></summary><div class="ans">= ١.</div></details>
+</div>
+
+<h3>ثانيًا: نهاية <span dir="ltr">(1 − cos x)/x</span></h3>
+<div class="formula">lim<sub>x → 0</sub> (1 − cos x)/x = 0</div>
+<p>وده لأن <span dir="ltr">(1 − cos x)/x = [(1 − cos x)/x] × [tan x / tan x]</span>… والأسهل: نضرب البسط والمقام في <span dir="ltr">(1 + cos x)</span> فنحصل على <span dir="ltr">sin²x / [x(1 + cos x)] = (sin x/x) × (sin x)/(1 + cos x)</span>، والنهاية <span dir="ltr">= 1 × 0/2 = 0</span>.</p>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(أ) <span dir="ltr">lim<sub>x → 0</sub> (1 − cos x)/(x tan x)</span></b></p>
+<p><b>الحل:</b> نكتب <span dir="ltr">tan x = sin x / cos x</span>، فيصبح الكسر <span dir="ltr">[(1 − cos x)/x] × [cos x / sin x]</span>، والنهاية <span dir="ltr">= 0 × 1 = 0</span>.</p>
+<p><b>(ب) <span dir="ltr">lim<sub>x → 0</sub> (1 − cos x)/x²</span></b></p>
+<p><b>الحل:</b> بالضرب في <span dir="ltr">(1 + cos x)</span>: <span dir="ltr">sin²x / [x²(1 + cos x)] = (sin x/x)² × 1/(1 + cos x)</span>.</p>
+<div class="formula">= 1² × 1/(1 + 1) = 1/2</div>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 0</sub> (1 − cos x)/(2x²)</span></summary><div class="ans"><span dir="ltr">= 1/2 × 1/2 = 1/4</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">lim<sub>x → 0</sub> (sin 6x)/(sin 3x)</span></summary><div class="ans"><span dir="ltr">= 6/3 = 2</span>.</div></details>
+</div>
+
+<h3>ثالثًا: لو الزاوية بالدرجات</h3>
+<div class="note note-warn"><b>تحذير:</b> النتيجتان السابقتان صحيحتان فقط لو x بالقياس الدائري. لو كانت x بالدرجات، فإن <span dir="ltr">lim<sub>x → 0</sub> (sin x)/x = π/180</span>، لأن الدرجة الواحدة تساوي <span dir="ltr">π/180</span> راديان.</div>
+
+<h2><span class="n">١٩</span> الدرس ٣-٥: بحث وجود نهاية لدالة عند نقطة</h2>
+<p>النهاية عند نقطة موجودة لما الطرفين يجتمعوا على نفس القيمة. فقبل ما نحسب، لازم نشوف: الدالة معرّفة حوالين النقطة؟ والطرفين متساويين؟</p>
+
+<h3>أولًا: النهاية اليمنى والنهاية اليسرى</h3>
+<p>النهاية موجودة إذا وفقط إذا تساوت النهايتان اليمنى واليسرى:</p><div class="formula">lim<sub>x → a</sub> d(x) = L   ⟺   lim<sub>x → a⁺</sub> d(x) = L</div><div class="formula">lim<sub>x → a</sub> d(x) = L   ⟺   lim<sub>x → a⁻</sub> d(x) = L</div>
+<p>يعني النهاية موجودة إذا وفقط إذا كانت النهاية اليمنى والنهاية اليسرى موجودتين ومتساويتين.</p>
+<div class="note note-tip"><b>فكرة:</b> <span dir="ltr">x → a⁺</span> يعني x أكبر من a وتقرب منها، و<span dir="ltr">x → a⁻</span> يعني x أصغر من a وتقرب منها. والنهاية من غير علامة تعني الاتنين.</div>
+
+<h3>ثانيًا: أمثلة على البحث</h3>
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(١) <span dir="ltr">d(x) = |x − 1|/(x − 1)</span> عند <span dir="ltr">x = 1</span></b></p>
+<p><b>الحل:</b> نعيد تعريف الدالة: لو <span dir="ltr">x > 1</span> فإن <span dir="ltr">|x − 1| = x − 1</span> فتصبح <span dir="ltr">d(x) = 1</span>، ولو <span dir="ltr">x < 1</span> فإن <span dir="ltr">|x − 1| = −(x − 1)</span> فتصبح <span dir="ltr">d(x) = −1</span>.</p>
+<div class="formula">lim<sub>x → 1⁺</sub> d(x) = 1</div>
+<div class="formula">lim<sub>x → 1⁻</sub> d(x) = −1</div>
+<p>الطرفان مختلفان، إذًا النهاية غير موجودة.</p>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(٢) <span dir="ltr">d(x) = (x + 2)/x</span> لو <span dir="ltr">x < 0</span>، و<span dir="ltr">d(x) = (x + tan²x)/cos²x</span> لو <span dir="ltr">x > 0</span>، عند <span dir="ltr">x = 0</span></b></p>
+<p><b>الحل:</b> النهاية اليمنى: <span dir="ltr">lim<sub>x → 0⁺</sub> (x + tan²x)/cos²x = (0 + 0)/1 = 0</span>.</p>
+<p>النهاية اليسرى: <span dir="ltr">lim<sub>x → 0⁻</sub> (x + 2)/x</span> = <span dir="ltr">lim (1 + 2/x)</span>، و<span dir="ltr">2/x → −∞</span> لما <span dir="ltr">x → 0⁻</span>، فالنهاية اليسرى <span dir="ltr">= −∞</span>.</p>
+<p>الطرفان مختلفان، إذًا <span dir="ltr">lim<sub>x → 0</sub> d(x)</span> غير موجودة.</p>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>(٣) <span dir="ltr">d(x) = √(x − 1)</span> عند <span dir="ltr">x = 1</span></b></p>
+<p><b>الحل:</b> مجال الدالة <span dir="ltr">[1, ∞[</span>، فالدالة غير معرّفة على يسار ١. والنهاية اليمنى <span dir="ltr">lim<sub>x → 1⁺</sub> √(x − 1) = 0</span>. وبما إن الدالة غير معرّفة على يسار ١، فالنهاية <span dir="ltr">lim<sub>x → 1</sub> d(x)</span> غير موجودة.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">d(x) = (x² − 4)/(x − 2)</span> عند <span dir="ltr">x = 2</span></summary><div class="ans">الدالة مبسطة <span dir="ltr">x + 2</span> لكل <span dir="ltr">x ≠ 2</span>، فالنهاية <span dir="ltr">= 4</span>.</div></details>
+<details><summary>تدريب: <span dir="ltr">d(x) = √(3 − x)</span> عند <span dir="ltr">x = 3</span></summary><div class="ans">المجال <span dir="ltr">]−∞, 3]</span>، فالنهاية اليسرى <span dir="ltr">= 0</span> لكن النهاية (بالاتجاهين) غير موجودة.</div></details>
+</div>
+
+<h2><span class="n">٢٠</span> الدرس ٣-٦: الاتصال</h2>
+<p>الاتصال هو ببساطة: منحنى الدالة متصل من غير قطع ولا قفزة ولا ثقب عند النقطة.</p>
+
+<h3>أولًا: شروط الاتصال عند نقطة</h3>
+<p>نقول إن الدالة d متصلة عند <span dir="ltr">x = a</span> إذا تحققت الشروط الآتية معًا:</p>
+<p>الشرط الأول: d(a) معرّفة.</p>
+<p>الشرط التاني: النهاية عند a موجودة.</p>
+<div class="formula">3) lim<sub>x → a</sub> d(x) = d(a)</div>
+<div class="note note-tip"><b>لاحظ:</b> الشرط الثالث هو اللي بيجمع الاتنين. لو النهاية موجودة بس مش مساوية لقيمة الدالة، يبقى فيه ثقب في المنحنى والدالة غير متصلة.</div>
+
+<h3>ثانيًا: أنواع عدم الاتصال</h3>
+<p>من الأشكال في الكتاب:</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th>الحالة</th><th>اللي بيحصل</th><th>نوع عدم الاتصال</th></tr></thead>
+<tbody>
+<tr><td>الدالة غير معرّفة عند النقطة والنهاية موجودة</td><td>ثقب في المنحنى</td><td>قابل للإزالة</td></tr>
+<tr><td>النهاية غير موجودة والطرفان مختلفان</td><td>قفزة</td><td>قفزي</td></tr>
+<tr><td>النهاية لانهائية</td><td>خط تقاربي رأسي</td><td>لانهائي</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>ابحث اتصال الدالة <span dir="ltr">d(x) = x</span> لو <span dir="ltr">x < 1</span>، و<span dir="ltr">d(x) = x + 1</span> لو <span dir="ltr">x > 1</span>، عند <span dir="ltr">x = 1</span></b></p>
+<p><b>الحل:</b> النهاية اليسرى <span dir="ltr">lim<sub>x → 1⁻</sub> x = 1</span>، والنهاية اليمنى <span dir="ltr">lim<sub>x → 1⁺</sub> (x + 1) = 2</span>.</p>
+<p>الطرفان مختلفان، فالنهاية غير موجودة، وبالتالي الدالة غير متصلة عند <span dir="ltr">x = 1</span> (عدم اتصال قفزي).</p>
+</div>
+
+<div class="example"><div class="label">مثال من الكتاب</div>
+<p><b>ابحث اتصال الدالة <span dir="ltr">d(x) = x + 1</span> عند <span dir="ltr">x = 0</span></b></p>
+<p><b>الحل:</b> <span dir="ltr">d(0) = 1</span>، و<span dir="ltr">lim<sub>x → 0</sub> (x + 1) = 1</span>، فالنهاية = قيمة الدالة، إذًا الدالة متصلة عند <span dir="ltr">x = 0</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: هل <span dir="ltr">d(x) = (x² − 1)/(x − 1)</span> متصلة عند <span dir="ltr">x = 1</span>؟</summary><div class="ans">لا، لأن <span dir="ltr">d(1)</span> غير معرّفة، مع أن النهاية <span dir="ltr">= 2</span>. عدم اتصال قابل للإزالة.</div></details>
+<details><summary>تدريب: <span dir="ltr">d(x) = 3</span> ثابتة. متصلة عند كل نقطة؟</summary><div class="ans">نعم، <span dir="ltr">d(a) = 3</span> والنهاية <span dir="ltr">= 3</span> عند أي a.</div></details>
+</div>
+
+<h3>ثالثًا: الاتصال على فترة</h3>
+<p>الدالة متصلة على فترة إذا كانت متصلة عند كل نقطة داخلها، ومتصلة من اليمين عند بدايتها ومن اليسار عند نهايتها (لو الفترة مغلقة).</p>
+<div class="note note-teacher"><b>فايدة عملية:</b> كل الدوال كثيرة الحدود والدوال الكسرية (خارج أصفار المقام) والدوال المثلثية متصلة على مجالاتها. وده اللي بيخلينا نحسب النهايات بالتعويض المباشر من غير قلق في معظم المسائل.</div>
+
+<h2><span class="n">٢١</span> الوحدة الرابعة: حساب المثلثات</h2>
+<p>في الوحدة دي بنتعلم إزاي نحل أي مثلث، مش بس القائم. أداتنا: قانون (قاعدة) الجيب وقانون جيب التمام.</p>
+
+<h2><span class="n">٢٢</span> الدرس ٤-١: قانون (قاعدة) الجيب</h2>
+<p>في أي مثلث أ ب جـ، أطوال الأضلاع متناسبة مع جيوب الزوايا المقابلة ليها.</p>
+<div class="formula">a / sin A = b / sin B = c / sin C</div>
+<div class="note note-tip"><b>منين جت؟</b> من صيغ مساحة المثلث: مساحة المثلث تساوي نصف حاصل ضرب ضلعين في جيب الزاوية بينهما. ولما نكتب الصيغة الثلاث مرات لكل ضلعين والزاوية بينهما، ونضرب كل عبارة في ٢ ونقسم على حاصل ضرب الأضلاع الثلاثة، ونستخدم خواص التناسب، نطلع بقانون الجيب.</div>
+<div class="formula">½ a b sin C = ½ a c sin B = ½ b c sin A</div>
+<p><b>ملاحظة مهمة:</b> في أي مثلث، أكبر ضلع هو المقابل لأكبر زاوية، وأصغر ضلع هو المقابل لأصغر زاوية. وبنستخدم دي للتحقق من الحل.</p>
+
+<h3>أولًا: إيجاد طول ضلع</h3>
+<div class="example"><div class="label">مثال (محسوب)</div>
+<p>في المثلث أ ب جـ: <span dir="ltr">A = 40°</span>، <span dir="ltr">B = 60°</span>، <span dir="ltr">c = 8</span> سم. أوجد أ وب.</p>
+<p><b>الحل:</b> الزاوية الثالثة: <span dir="ltr">C = 180 − (40 + 60) = 80°</span>.</p>
+<div class="formula">a = 8 × sin 40° / sin 80° ≈ 8 × 0.6428 / 0.9848 ≈ 5.22</div>
+<div class="formula">b = 8 × sin 60° / sin 80° ≈ 8 × 0.8660 / 0.9848 ≈ 7.04</div>
+<p>التحقق: <span dir="ltr">C</span> أكبر زاوية، و<span dir="ltr">c = 8</span> أكبر ضلع ✓.</p>
+</div>
+
+<h3>ثانيًا: تطبيق على مسافات حقيقية</h3>
+<div class="example"><div class="label">مثال من الكتاب (ربط بالجغرافيا)</div>
+<p>مثلث على الخريطة بين السويس والقاهرة والفيوم: ∠ السويس <span dir="ltr">= 30°</span>، ∠ القاهرة <span dir="ltr">= 40°</span>، والضلع المقابل لزاوية الفيوم <span dir="ltr">= 8</span> سم، ومقياس الرسم: كل ١ سم = ١٦٫٧٥ كم.</p>
+<p><b>الحل:</b> زاوية الفيوم <span dir="ltr">= 180 − (30 + 40) = 110°</span>.</p>
+<div class="formula">a = 8 × sin 30° / sin 110° ≈ 8 × 0.5 / 0.9397 ≈ 4.26</div>
+<div class="formula">b = 8 × sin 40° / sin 110° ≈ 8 × 0.6428 / 0.9397 ≈ 5.47</div>
+<p>وبالضرب في مقياس الرسم: المسافة الحقيقية <span dir="ltr">≈ 4.26 × 16.75 ≈ 71.4</span> كم، و<span dir="ltr">≈ 5.47 × 16.75 ≈ 91.6</span> كم.</p>
+</div>
+<div class="note note-warn"><b>خد بالك:</b> الحاسبة لازم تكون على وضع الدرجات (DEG) مش الراديان. وأي نسبة نستخدمها لازم تكون ضلع وزاويته المقابلة، مش أي زاوية.</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: <span dir="ltr">A = 50°</span>، <span dir="ltr">B = 70°</span>، <span dir="ltr">a = 10</span> سم. أوجد جـ.</summary><div class="ans"><span dir="ltr">C = 60°</span>، و<span dir="ltr">c = 10 × sin 60° / sin 50° ≈ 11.3</span> سم.</div></details>
+<details><summary>تدريب: إمتى قانون الجيب مش كفاية لوحده؟</summary><div class="ans">لما نعرف ضلعين والزاوية بينهم، أو الأضلاع الثلاثة. ساعتها بنستخدم قانون جيب التمام.</div></details>
+</div>
+
+<h2><span class="n">٢٣</span> الدرس ٤-٢: قانون (قاعدة) جيب التمام</h2>
+<p>قانون الجيب لوحده مش بيكفي لو معانا ضلعين والزاوية بينهم، أو الأضلاع الثلاثة. هنا بييجي قانون جيب التمام.</p>
+
+<h3>أولًا: القانون</h3>
+<div class="formula">a² = b² + c² − 2bc cos A</div>
+<div class="formula">b² = a² + c² − 2ac cos B</div>
+<div class="formula">c² = a² + b² − 2ab cos C</div>
+<p>وفي صورة تانية بنستخدمها لإيجاد الزاوية لما نعرف الأضلاع الثلاثة:</p>
+<div class="formula">cos A = (b² + c² − a²) / (2bc)</div>
+<div class="note note-tip"><b>لاحظ:</b> القانون ده تعميم لنظرية فيثاغورث. لو الزاوية <span dir="ltr">a = 90°</span> فإن <span dir="ltr">cos 90° = 0</span> ونرجع لـ <span dir="ltr">a² = b² + c²</span>. ولو الزاوية منفرجة فإن <span dir="ltr">cos</span> سالب، فمربع الضلع المقابل يبقى أكبر من مجموع المربعين.</div>
+
+<h3>ثانيًا: إيجاد ضلع</h3>
+<div class="example"><div class="label">مثال من الكتاب (نشاط هندسي)</div>
+<p>مهندس قاس المسافة من نقطة أ لنقطة ب <span dir="ltr">= 160</span> م، ومن أ لنقطة جـ <span dir="ltr">= 220</span> م، والزاوية عند أ <span dir="ltr">= 54°</span>. أوجد المسافة بين ب وجـ.</p>
+<p><b>الحل:</b></p>
+<div class="formula">BC² = 160² + 220² − 2 × 160 × 220 × cos 54°</div>
+<div class="formula">= 25600 + 48400 − 70400 × 0.5878 ≈ 74000 − 41380 = 32620</div>
+<div class="formula">BC ≈ √32620 ≈ 180.6</div>
+</div>
+
+<h3>ثالثًا: إيجاد زاوية</h3>
+<div class="example"><div class="label">مثال من الكتاب (محسوب)</div>
+<p>مثلث أطوال أضلاعه <span dir="ltr">a = 4.6</span> و<span dir="ltr">b = 3.2</span> و<span dir="ltr">c = 2.8</span> سم. أوجد أكبر زاوية.</p>
+<p><b>الحل:</b> أكبر زاوية هي المقابلة لأكبر ضلع، يعني <span dir="ltr">A</span>.</p>
+<div class="formula">cos A = (3.2² + 2.8² − 4.6²) / (2 × 3.2 × 2.8) = (10.24 + 7.84 − 21.16) / 17.92</div>
+<div class="formula">= −3.08 / 17.92 ≈ −0.1719</div>
+<p>وبما إن جيب التمام سالب، فالزاوية منفرجة: <span dir="ltr">A ≈ 99.9°</span>.</p>
+</div>
+
+<div class="quiz q-inline">
+<details><summary>تدريب: أضلاع ١١، ١٠، ٨. أوجد أكبر زاوية.</summary><div class="ans"><span dir="ltr">cos = (100 + 64 − 121)/(2 × 10 × 8) = 43/160 ≈ 0.269</span>، فالزاوية <span dir="ltr">≈ 74.4°</span> (حادة).</div></details>
+<details><summary>تدريب: مثلث ضلعاه ٥ و٧ والزاوية بينهما <span dir="ltr">60°</span>. أوجد الضلع الثالث.</summary><div class="ans"><span dir="ltr">c² = 25 + 49 − 2 × 35 × 0.5 = 39</span>، فـ <span dir="ltr">c ≈ 6.24</span>.</div></details>
+</div>
+<div class="note note-teacher"><b>إمتى أستخدم إيه؟</b> معايا زاويتين وضلع ← قانون الجيب. معايا ضلعين والزاوية بينهم ← قانون جيب التمام. معايا الأضلاع الثلاثة ← قانون جيب التمام للزوايا. وقانون الجيب مش بيحدد الزاوية المنفرجة لوحده (حالة مبهمة)، فخد بالك.</div>
+
+<h2>خلاصة سريعة</h2>
+<h3>الوحدة الأولى: الدوال</h3>
+<p>الدالة بتربط كل عنصر في مجالها بعنصر واحد بس في مداها. الدالة العكسية بتعكس الربط، وشرطها إن d تكون واحد لواحد. والدالة المطلقة <span dir="ltr">|x|</span> بترجع القيمة من غير إشارة، وبنعيد تعريفها على فترتين.</p>
+<h3>الوحدة الثانية: الأسس واللوغاريتمات</h3>
+<div class="formula">a<sup>m/n</sup> = ⁿ√(a<sup>m</sup>)</div>
+<div class="formula">log<sub>a</sub> b = c ⟺ a<sup>c</sup> = b</div>
+<div class="formula">log<sub>a</sub> (xy) = log<sub>a</sub> x + log<sub>a</sub> y</div>
+<div class="formula">log<sub>a</sub> (x/y) = log<sub>a</sub> x − log<sub>a</sub> y</div>
+<div class="formula">log<sub>a</sub> xⁿ = n log<sub>a</sub> x</div>
+<div class="formula">a<sup>log<sub>a</sub> x</sup> = x</div>
+<h3>الوحدة الثالثة: النهايات والاتصال</h3>
+<div class="formula">lim<sub>x → a</sub> d(x) = L ⟺ lim<sub>x → a⁺</sub> = lim<sub>x → a⁻</sub> = L</div>
+<div class="formula">lim<sub>x → 0</sub> sin x / x = 1</div>
+<div class="formula">lim<sub>x → 0</sub> (1 − cos x)/x = 0</div>
+<div class="formula">lim<sub>x → ∞</sub> 1/x<sup>n</sup> = 0</div>
+<p>والدالة متصلة عند نقطة لما: معرّفة، والنهاية موجودة، والاتنين متساويين.</p>
+<h3>الوحدة الرابعة: حساب المثلثات</h3>
+<div class="formula">a / sin A = b / sin B = c / sin C</div>
+<div class="formula">a² = b² + c² − 2bc cos A</div>
+
+<h2>اختبر نفسك</h2>
+<div class="quiz q-inline">
+<details><summary>١) أوجد مجال الدالة <span dir="ltr">d(x) = 1/(x² − 9)</span>.</summary><div class="ans"><span dir="ltr">x² ≠ 9</span>، فالمجال <span dir="ltr">ℝ − {−3, 3}</span>.</div></details>
+<details><summary>٢) أوجد <span dir="ltr">d⁻¹</span> للدالة <span dir="ltr">d(x) = 3x − 2</span>.</summary><div class="ans"><span dir="ltr">y = 3x − 2</span> ⟹ <span dir="ltr">x = (y + 2)/3</span>، فـ <span dir="ltr">d⁻¹(x) = (x + 2)/3</span>.</div></details>
+<details><summary>٣) بسط <span dir="ltr">log₂ 24 − log₂ 3</span>.</summary><div class="ans"><span dir="ltr">log₂(24/3) = log₂ 8 = 3</span>.</div></details>
+<details><summary>٤) حل <span dir="ltr">2<sup>x+1</sup> = 32</span>.</summary><div class="ans"><span dir="ltr">32 = 2⁵</span>، فـ <span dir="ltr">x + 1 = 5</span> ⟹ <span dir="ltr">x = 4</span>.</div></details>
+<details><summary>٥) أوجد <span dir="ltr">lim<sub>x → 2</sub> (x² − 4)/(x − 2)</span>.</summary><div class="ans">بالتحليل: <span dir="ltr">(x − 2)(x + 2)/(x − 2) = x + 2 → 4</span>.</div></details>
+<details><summary>٦) أوجد <span dir="ltr">lim<sub>x → ∞</sub> (5x² + 3)/(2x² − 1)</span>.</summary><div class="ans">الدرجتان متساويتان، فالنهاية <span dir="ltr">= 5/2</span>.</div></details>
+<details><summary>٧) هل <span dir="ltr">d(x) = |x|/x</span> متصلة عند <span dir="ltr">x = 0</span>؟</summary><div class="ans">لا. غير معرّفة عند الصفر، والنهايتان اليمنى ١ واليسرى <span dir="ltr">−1</span> مختلفتان.</div></details>
+<details><summary>٨) في مثلث <span dir="ltr">A = 45°</span>، <span dir="ltr">B = 60°</span>، <span dir="ltr">a = 12</span> سم. أوجد <span dir="ltr">b</span>.</summary><div class="ans"><span dir="ltr">b = 12 × sin 60° / sin 45° ≈ 12 × 0.866 / 0.707 ≈ 14.7</span> سم.</div></details>
+<details><summary>٩) مثلث ضلعاه <span dir="ltr">a = 8</span> و<span dir="ltr">b = 10</span> والزاوية بينهما <span dir="ltr">120°</span>. أوجد الضلع الثالث.</summary><div class="ans"><span dir="ltr">c² = 64 + 100 − 2 × 80 × (−0.5) = 244</span>، فـ <span dir="ltr">c ≈ 15.62</span>.</div></details>
+<details><summary>١٠) أوجد <span dir="ltr">lim<sub>x → 0</sub> (sin 3x)/(sin 5x)</span>.</summary><div class="ans">نقسم على x: <span dir="ltr">3/5</span>.</div></details>
 </div>

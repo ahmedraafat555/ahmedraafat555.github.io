@@ -118,13 +118,13 @@
       var row=document.createElement('div');
       row.className='plan-row'+(it.d?' done':'');
       var time='<span class="plan-time">'+fmt(t)+' — '+fmt(t+it.m)+'</span>';
-      var name='<span class="plan-name">'+it.t.replace(/[<>&]/g,'')+'</span>';
+      var name='<span class="plan-name">'+it.t.replace(/[>&]/g,'')+'</span>';
       var mins='<span class="plan-mins">'+it.m+' د</span>';
       var done=document.createElement('button');
-      done.type='button'; done.className='plan-done'; done.textContent=it.d?'رجّع':'خلصت';
+      <bdi dir="ltr">done.type</bdi>='button'; done.className='plan-done'; done.textContent=it.d?'رجّع':'خلصت';
       done.onclick=function(){ it.d=!it.d; save(); render(); };
       var del=document.createElement('button');
-      del.type='button'; del.className='plan-del'; del.textContent='حذف';
+      <bdi dir="ltr">del.type</bdi>='button'; del.className='plan-del'; del.textContent='حذف';
       del.onclick=function(){ items.splice(i,1); save(); render(); };
       row.innerHTML=time+name+mins;
       row.appendChild(done); row.appendChild(del);
@@ -137,12 +137,12 @@
       : '';
   }
   document.getElementById('planAdd').onclick=function(){
-    var v=titleEl.value.trim();
-    if(!v){ titleEl.focus(); return; }
-    items.push({t:v, m:Number(minsEl.value)||30, d:false});
-    titleEl.value=''; save(); render();
+    var v=<bdi dir="ltr">titleEl.value</bdi>.trim();
+    if(!v){ <bdi dir="ltr">titleEl.focus</bdi>(); return; }
+    <bdi dir="ltr">items.push</bdi>({t:v, m:Number(<bdi dir="ltr">minsEl.value</bdi>)||30, d:false});
+    <bdi dir="ltr">titleEl.value</bdi>=''; save(); render();
   };
-  titleEl.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('planAdd').click(); } });
+  titleEl.addEventListener('keydown',function(e){ if(<bdi dir="ltr">e.key</bdi>==='Enter'){ e.preventDefault(); document.getElementById('planAdd').click(); } });
   startEl.addEventListener('change',function(){ save(); render(); });
   brkEl.addEventListener('change',function(){ save(); render(); });
   document.getElementById('planClear').onclick=function(){

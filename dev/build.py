@@ -533,8 +533,38 @@ def isolate_prose_maths(html):
 _WRITTEN = set()   # كل صفحة بتتكتب في التشغيل ده — أي html قديم مش هنا بيتشال
 
 
+FILE_TOK = re.compile(r"[A-Za-z0-9][A-Za-z0-9_\-]*_[A-Za-z0-9_.\-]*|[A-Za-z0-9][A-Za-z0-9_\-]*\.[A-Za-z]{2,5}\b")
+
+
+def wrap_filenames(html):
+    """ملف أو مسار أو دومين لاتيني جوه جملة عربية بيتلف: نقطة أو شرطة سفلية بتضيع في الترتيب.
+
+    بنلف التوكن في <bdi dir="ltr"> عشان يتعزل كوحدة، وأي حاجة جوّه عزل أو bdi بنسيبها.
+    """
+    out = []
+    safe = 0
+    for m in re.finditer(r"<[^>]+>|[^<]+", html):
+        seg = m.group(0)
+        if seg.startswith("<"):
+            low = seg.lower()
+            if low.startswith("<bdi") or "unicode-bidi:isolate" in low or "unicode-bidi: isolate" in low:
+                safe += 1
+            elif low.startswith("</bdi") and safe:
+                safe -= 1
+            elif low.startswith("</span") and safe:
+                safe -= 1
+            out.append(seg)
+            continue
+        if safe or not AR_LETTER.search(seg) or not FILE_TOK.search(seg):
+            out.append(seg)
+            continue
+        out.append(FILE_TOK.sub(lambda mm: '<bdi dir="ltr">%s</bdi>' % mm.group(0), seg))
+    return "".join(out)
+
+
 def write(name, text):
-    (SITE / name).write_text(isolate_prose_maths(fix_linear_notation(fix_formula_dir(strip_ltr_arabic(text)))), encoding="utf-8")
+    built = isolate_prose_maths(fix_linear_notation(fix_formula_dir(strip_ltr_arabic(text))))
+    (SITE / name).write_text(wrap_filenames(built), encoding="utf-8")
     _WRITTEN.add(name)
 
 
@@ -1775,6 +1805,7 @@ def main():
     caret_gate()
     bidi_gate()
     digit_span_gate()
+    filename_gate()
     visual_gate()
     wording_gate()
 
@@ -1890,6 +1921,38 @@ def wording_gate():
     print(f"wording gate: {pages} page(s), {hits} Arabic/Latin adjacency(ies) to review")
     if hits:
         print("wording gate: review only - these are not auto-fixed; a reader can misread the glued letter as Latin")
+
+
+def filename_gate():
+    """ملف أو مسار لاتيني فيه _ أو نقطة جوه جملة عربية من غير عزل = البناء يفشل.
+
+    الحالة اللي كشفها السيد: naho_general_TR1_1sec.pdf اتقرأ naho_generaTR1_1sec.pdf.
+    """
+    bad = 0
+    for f in sorted(SITE.glob("*.html")):
+        h = f.read_text(encoding="utf-8")
+        safe = 0
+        for m in re.finditer(r"<[^>]+>|[^<]+", h):
+            seg = m.group(0)
+            if seg.startswith("<"):
+                low = seg.lower()
+                if low.startswith("<bdi") or "unicode-bidi:isolate" in low or "unicode-bidi: isolate" in low:
+                    safe += 1
+                elif low.startswith("</bdi") and safe:
+                    safe -= 1
+                elif low.startswith("</span") and safe:
+                    safe -= 1
+                continue
+            if safe or not AR_LETTER.search(seg):
+                continue
+            for tm in FILE_TOK.finditer(seg):
+                bad += 1
+                if bad <= 12:
+                    line = h[:m.start()].count("\n") + 1
+                    print(f"FILENAME GATE FAIL {f.name}:{line} {tm.group(0)!r}")
+    print(f"filename gate: {bad} Latin filename/path token(s) unisolated inside Arabic prose")
+    if bad:
+        raise SystemExit(f"filename gate: {bad} filename token(s) can lose a dot or underscore in bidi reordering")
 
 
 def digit_span_gate():

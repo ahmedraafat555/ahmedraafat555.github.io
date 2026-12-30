@@ -185,10 +185,10 @@ GRADES = [
 ]
 
 ICONS = {"arabic": "ع", "english": "EN", "math": "∑", "math-general": "∑", "math-pure": "∑", "applied-math": "∑", "science": "⚛", "social": "د",
-         "history": "⌛", "philosophy": "؟", "chem": "⚗", "programming": "</>",
+         "history": "⌛", "philosophy": "؟", "chem": "⚗", "programming": "&lt;/&gt;",
          "physics": "⚡", "accounting": "٪", "business": "▤", "psychology": "ن", "financial": "م", "religion-islamic": "☾", "religion-christian": "✝",
          "lang-choice": "🌐", "lang2": "FR", "lang-fr": "FR", "lang-fr2": "FR", "lang-de": "DE", "lang-es": "ES", "lang-it": "IT", "lang-en2": "EN", "religion": "☾", "math-high": "∑", "physics-high": "⚡",
-         "programming": "</>", "biology-high": "ح", "chem-high": "⚗", "econ-high": "↑", "geo-high": "خ", "stats": "▦"}
+         "programming": "&lt;/&gt;", "biology-high": "ح", "chem-high": "⚗", "econ-high": "↑", "geo-high": "خ", "stats": "▦"}
 
 HEADER = """
 <header class="site-header">
@@ -318,6 +318,21 @@ def ar(n):
 
 
 AR_LETTER = re.compile(r"[\u0621-\u064A]")
+
+
+def _load_bidi_audit():
+    """bidi_audit.py هو مصدر قاعدة العزل الوحيدة — نفس القاعدة للمُعزِل وللبوابة."""
+    import importlib.util
+    path = pathlib.Path(__file__).resolve().parent / "bidi_audit.py"
+    if not path.exists():
+        raise SystemExit(f"bidi gate: {path} is missing; the gate and the isolator cannot run. Restore it from the repo (dev/bidi_audit.py).")
+    spec = importlib.util.spec_from_file_location("bidi_audit", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+bidi_audit = _load_bidi_audit()
 FORMULA_RE = re.compile(r'<div class="formula"([^>]*)>(.*?)</div>', re.S)
 
 
@@ -351,13 +366,14 @@ def fix_formula_dir(html):
 
 
 # توكن فيه حروف لاتينية + رقم لاتيني أو رقم سفلي جوه سطر عربي: بيتقلب أو قوسه بيتعكس في bidi
-PROSE_MATH = re.compile(r"[A-Za-z0-9\u2080-\u209C\u00B9\u00B2\u00B3()\[\]{}^\u221A\u00B7=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265.,\u0660-\u0669\u060C ]{2,}")
+PROSE_MATH = bidi_audit.RUN
 LATIN_LETTER = re.compile(r"[A-Za-z]")
 LATIN_NUM = re.compile(r"[0-9\u2080-\u209C\u00B9\u00B2\u00B3]")
 AR_LETTER = re.compile(r"[\u0600-\u06FF]")
 
 GUARDED_TAGS = {"script", "style", "code", "pre", "svg"}
-TOKEN_RE = re.compile(r"<[^>]+>|[^<]+")
+# علامة < في نص (زي «x < 0» من غير &lt;) مش وسم: الوسم لازم يبدأ بحرف أو / أو !
+TOKEN_RE = re.compile(r"<(?:/?[A-Za-z][^>]*|![^>]*)>|[^<]+|<")
 
 
 # علامة ^ أو _ فضلت في النص معناها تدوين خطي ما اتنضفش: نحوّلها لأس/رمز حقيقي
@@ -422,7 +438,7 @@ def isolate_prose_maths(html):
 
         def wrap(m):
             piece = m.group(0)
-            if not (LATIN_LETTER.search(piece) and LATIN_NUM.search(piece)):
+            if not bidi_audit.needs_isolation(piece):
                 return piece
             if "unicode-bidi" in piece:
                 return piece
@@ -1569,6 +1585,8 @@ def build_books():
 UNLISTED = [
     ("g2sb", ("lang-choice", "لغة أجنبية تانية", "اختيار تخصصي — ٦ حصص",
               "لغة أجنبية تانية — تانية ثانوي بكالوريا | ملخصاتي")),
+    # صفحة البرمجة اتشالت من قائمة مواد g2s لما دخلت ICT، لكن كارت بكالوريا لسه بيوصّل لها
+    ("g2s", ("programming", "برمجة وذكاء اصطناعي", "من كتاب الوزارة")),
 ]
 
 
@@ -1639,29 +1657,26 @@ def main():
         build_subject(g_by_id[gid], s, None)
     build_home()
     build_plan()
-    build_dev()
     # build_books()  # مؤقتًا: المحتوى بيتحط في صفحات المواد نفسها
     print("done: pages =", len(list(SITE.glob("*.html"))))
     bidi_gate()
 
 
 def bidi_gate():
-    """بوابة: أي رياضة لاتينية جوه نص عربي لازم تكون معزولة، وإلا البناء يفشل."""
-    import importlib.util
-    audit_path = pathlib.Path(__file__).resolve().parent / "bidi_audit.py"
-    if not audit_path.exists():
-        raise SystemExit(f"bidi gate: {audit_path} is missing; the gate cannot run. Restore it from the repo (dev/bidi_audit.py).")
-    spec = importlib.util.spec_from_file_location("bidi_audit", audit_path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    """بوابة: كل رياضة محتاجة عزل لازم تكون معزولة — بنعدّ اللي المُعزِل إنتجه، مش بنعيد تخمينه."""
     bad = 0
+    runs = guarded = spans = 0
     for f in sorted(SITE.glob("*.html")):
-        hits = mod.audit(str(f))
-        if hits:
-            bad += len(hits)
-            print(f"BIDI GATE FAIL {f.name}: {len(hits)}")
-            for lesson, tok, ctx in hits[:5]:
+        st = bidi_audit.scan(str(f))
+        runs += st["runs"]
+        guarded += st["guarded"]
+        spans += st["isolate_spans"]
+        if st["unguarded"]:
+            bad += len(st["unguarded"])
+            print(f"BIDI GATE FAIL {f.name}: {len(st['unguarded'])} unguarded of {st['runs']} runs")
+            for lesson, tok, ctx in st["unguarded"][:5]:
                 print(f"   [{lesson}] {tok!r} <- {ctx!r}")
+    print(f"bidi gate: {runs} maths run(s), {guarded} guarded, {spans} isolate span(s), {bad} unguarded")
     if bad:
         raise SystemExit(f"bidi gate: {bad} unguarded maths run(s); fix the content or the isolator")
 

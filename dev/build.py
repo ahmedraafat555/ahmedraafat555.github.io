@@ -320,6 +320,14 @@ def ar(n):
 AR_LETTER = re.compile(r"[\u0621-\u064A]")
 
 
+def _load_bidi_visual():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bidi_visual", str(pathlib.Path(__file__).with_name("bidi_visual.py")))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _load_bidi_audit():
     """bidi_audit.py هو مصدر قاعدة العزل الوحيدة — نفس القاعدة للمُعزِل وللبوابة."""
     import importlib.util
@@ -333,6 +341,7 @@ def _load_bidi_audit():
 
 
 bidi_audit = _load_bidi_audit()
+bidi_visual = _load_bidi_visual()
 FORMULA_RE = re.compile(r'<div class="formula"([^>]*)>(.*?)</div>', re.S)
 
 
@@ -1761,6 +1770,8 @@ def main():
     print("done: pages =", len(list(SITE.glob("*.html"))))
     caret_gate()
     bidi_gate()
+    visual_gate()
+    wording_gate()
 
 
 def visible_text(html):
@@ -1797,6 +1808,83 @@ def caret_gate():
                 break
     if bad:
         raise SystemExit(f"caret gate: {bad} visible caret(s); convert the notation or move it into code")
+
+
+def visual_gate():
+    """بوابة بصرية: كل رن dir="ltr" لازم يترسم بترتيبه المنطقي في متصفح حقيقي عند 390px.
+
+    البوابة الساكنة بتعدّ اللي المُعزِل إنتجه؛ البوابة دي بتشوف اللي الطالب بيشوفه:
+    بتقرأ مكان كل حرف جوه الرن وتقارن ترتيبه المرئي بترتيبه المنطقي.
+    """
+    import hashlib, json, os
+    cache_path = SITE.parent / ".visual_cache.json"
+    cache = {}
+    if cache_path.exists():
+        try:
+            cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            cache = {}
+    pages = [p for p in sorted(SITE.glob("*.html")) if 'dir="ltr"' in p.read_text(encoding="utf-8")]
+    if not pages:
+        return
+    if os.environ.get("SKIP_VISUAL") == "1":
+        print(f"visual gate: SKIPPED by SKIP_VISUAL ({len(pages)} page(s))")
+        return
+    force = os.environ.get("FORCE_VISUAL") == "1"
+    digests = {p.name: hashlib.sha1(p.read_bytes()).hexdigest() for p in pages}
+    todo = pages if force else [p for p in pages if cache.get(p.name) != digests[p.name]]
+    print(f"visual gate: {len(pages)} page(s) with dir=ltr, {len(todo)} to check")
+    if not todo:
+        return
+    pages = todo
+    import concurrent.futures
+    bad = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        results = list(pool.map(bidi_visual.check, [str(p) for p in pages]))
+    for f, res in zip(pages, results):
+        if res is None:
+            bad.append((f.name, [{"text": "page did not run", "sample": {"visual": "", "logical": ""}}]))
+        elif res:
+            bad.append((f.name, res))
+    for name, items in bad:
+        print(f"VISUAL GATE FAIL {name}: {len(items)} reordered run(s)")
+        for item in items[:3]:
+            print(f"   {item['text']!r}")
+            print(f"     visual : {item['sample']['visual']!r}")
+            print(f"     logical: {item['sample']['logical']!r}")
+    total = sum(len(i) for _, i in bad)
+    if not total:
+        for p in pages:
+            cache[p.name] = digests[p.name]
+        cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"visual gate: {len(pages)} page(s), {total} reordered run(s)")
+    if total:
+        raise SystemExit(f"visual gate: {total} dir=ltr run(s) render out of order; fix the isolator")
+
+
+AR_LETTER = re.compile(r"[\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF]")
+LAT_LETTER = re.compile(r"[A-Za-z]")
+
+
+def wording_gate():
+    """بوابة صياغة: حرف عربي ملزوق برن لاتيني من غير فاصل.
+
+    الواو الملزوقة بـ P بترسم «Pg»: الحرف صح، والترتيب صح، والقارئ بس هو اللي بيتلخبط.
+    مفيش فاحص حروف بيمسك الحالة دي، فبنطلعها للسيد البشري يقرر.
+    """
+    hits = 0
+    pages = 0
+    for f in sorted(SITE.glob("*.html")):
+        pages += 1
+        txt = visible_text(f.read_text(encoding="utf-8"))
+        for m in re.finditer(r"(?<![\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF])([\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF])(?![\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF])(?=[A-Za-z])|(?<=[A-Za-z])([\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF])(?![\u0621-\u064A\u0671-\u06D3\u06FA-\u06FF])", txt):
+            hits += 1
+            a = max(0, m.start() - 30)
+            ctx = re.sub(r"\s+", " ", txt[a:m.end() + 30]).strip()
+            print(f"WORDING WARN {f.name}: {m.group(0)!r} in ...{ctx}...")
+    print(f"wording gate: {pages} page(s), {hits} Arabic/Latin adjacency(ies) to review")
+    if hits:
+        print("wording gate: review only - these are not auto-fixed; a reader can misread the glued letter as Latin")
 
 
 def bidi_gate():

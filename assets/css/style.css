@@ -192,6 +192,7 @@ th{background:#F1F5F9;font-weight:800}
 td.num{direction:ltr;text-align:center;font-weight:700}
 .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
+.formula[dir="rtl"]{direction:rtl;text-align:center}
 .formula{
   direction:ltr;text-align:center;background:#0B1220;color:#E2E8F0;border-radius:12px;
   padding:12px;font-weight:800;font-size:15px;margin:12px 0;letter-spacing:.3px;

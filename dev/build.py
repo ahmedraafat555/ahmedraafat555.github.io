@@ -298,8 +298,33 @@ def ar(n):
     return str(n).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
 
 
+
+AR_LETTER = re.compile(r"[\u0621-\u064A]")
+FORMULA_RE = re.compile(r'<div class="formula"([^>]*)>(.*?)</div>', re.S)
+
+
+def fix_formula_dir(html):
+    """كل بلوك معادلة ياخد اتجاهه من محتواه: عربي (س، ص، د) → rtl، لاتيني → ltr."""
+    def repl(m):
+        attrs, body = m.group(1), m.group(2)
+        if "dir=" in attrs:
+            return m.group(0)
+        plain = re.sub(r"<[^>]+>", "", body)
+        if not AR_LETTER.search(plain):
+            return f'<div class="formula"{attrs} dir="ltr">{body}</div>'
+        # بلوك عربي: نعزل كل توكن لاتيني (H₂O، (CH₂)₂، n) عشان ما يتقلبش جوه السطر العربي
+        def iso(m):
+            tok = m.group(0)
+            if re.search(r"[A-Za-z]", tok) and len(tok.strip()) > 1:
+                return f'<span dir="ltr" style="unicode-bidi:isolate">{tok}</span>'
+            return tok
+        body2 = re.sub(r"[A-Za-z0-9₀-₉⁰-⁹\u2080-\u209C()+\-×÷=√.\s]{2,}", iso, body)
+        return f'<div class="formula"{attrs} dir="rtl">{body2}</div>'
+    return FORMULA_RE.sub(repl, html)
+
+
 def write(name, text):
-    (SITE / name).write_text(text, encoding="utf-8")
+    (SITE / name).write_text(fix_formula_dir(text), encoding="utf-8")
 
 
 def sid(g, s):

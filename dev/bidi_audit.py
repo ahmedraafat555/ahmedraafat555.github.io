@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """bidi_audit.py - find maths that sits in Arabic prose without a direction guard.
 
+NOTE: run this on BUILT pages (site/*.html), never on site/_content/*.html.
+Source files are pre-isolation on purpose, so auditing one exits 1 with a large
+count (g2s-chem.html: 131 of 486) that means "not built yet", not "damaged".
+
 A "defect" is a run of maths/Latin text that:
   - is not inside <div class="formula"> (those get their direction from the block logic),
   - is not inside any element with dir="ltr" (or an isolate span),

@@ -237,7 +237,7 @@ td.num{direction:ltr;text-align:center;font-weight:700}
 .en{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
 .code{
   direction:ltr;text-align:left;background:#0B1220;color:#E2E8F0;border-radius:14px;
-  padding:14px;overflow-x:auto;margin:12px 0;white-space:pre;tab-size:4;
+  padding:14px;overflow-x:auto;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-size:13px;line-height:1.75;
 }

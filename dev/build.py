@@ -306,7 +306,7 @@ def sid(g, s):
     return f"{g['id']}-{s[0]}"
 
 
-COMPLETE = {"g2s-chem", "g2s-physics"}  # مواد اتكتبت على القالب المعتمد كامل: شرح + تدريبات + أغلفة
+COMPLETE = {"g2s-chem", "g2s-physics", "g2s-religion-islamic"}  # مواد اتكتبت على القالب المعتمد كامل: شرح + تدريبات + أغلفة
 
 
 def has_content(i):

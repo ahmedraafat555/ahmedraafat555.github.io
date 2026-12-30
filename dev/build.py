@@ -548,12 +548,23 @@ def _h3_sections(body):
 
 
 
+_SUP = str.maketrans("0123456789+-=()ni", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱ")
+_SUB = str.maketrans("0123456789+-=()aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ")
+
+
+def _flat_math(m):
+    """<sup>2</sup> -> ² و<sub>1</sub> -> ₁ عشان السطر المختصر ما يبقاش 2x بدل 2ˣ."""
+    inner = re.sub(r"<[^>]+>", "", m.group(2))
+    return inner.translate(_SUP if m.group(1) == "sup" else _SUB)
+
+
 def _one_line(blocks, limit=130):
     """جملة واحدة من أول فقرة في الدرس."""
     for b in blocks:
         t = b.lstrip()
         if not t.startswith("<p"):
             continue
+        t = re.sub(r"<(sup|sub)>(.*?)</\1>", _flat_math, t, flags=re.S)
         txt = re.sub(r"<[^>]+>", "", t)
         txt = re.sub(r"\s+", " ", txt).strip()
         txt = re.sub(r"^(المصدر|ملخص)[^.]*?", "", txt).strip() if txt.startswith("المصدر") else txt
@@ -1574,7 +1585,10 @@ def main():
 def bidi_gate():
     """بوابة: أي رياضة لاتينية جوه نص عربي لازم تكون معزولة، وإلا البناء يفشل."""
     import importlib.util
-    spec = importlib.util.spec_from_file_location("bidi_audit", pathlib.Path(__file__).resolve().parent / "bidi_audit.py")
+    audit_path = pathlib.Path(__file__).resolve().parent / "bidi_audit.py"
+    if not audit_path.exists():
+        raise SystemExit(f"bidi gate: {audit_path} is missing; the gate cannot run. Restore it from the repo (dev/bidi_audit.py).")
+    spec = importlib.util.spec_from_file_location("bidi_audit", audit_path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     bad = 0

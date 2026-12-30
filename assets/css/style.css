@@ -196,6 +196,13 @@ td.num{direction:ltr;text-align:center;font-weight:700}
   padding:12px;font-weight:800;font-size:15px;margin:12px 0;letter-spacing:.3px;
 }
 
+.eqline{
+  display:block;direction:ltr;text-align:center;background:#EEF2F8;border:1px solid #DCE4F0;
+  border-radius:10px;padding:8px 10px;margin:8px 0;font-weight:800;font-size:14.5px;
+  letter-spacing:.2px;white-space:nowrap;overflow-x:auto;
+}
+.eqline b{font-weight:900}
+
 /* ===== quiz ===== */
 .quiz{margin-top:6px}
 .quiz details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}

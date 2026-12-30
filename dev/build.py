@@ -372,6 +372,16 @@ LATIN_NUM = re.compile(r"[0-9\u2080-\u209C\u00B9\u00B2\u00B3]")
 AR_LETTER = re.compile(r"[\u0600-\u06FF]")
 
 GUARDED_TAGS = {"script", "style", "code", "pre", "svg"}
+# أي عنصر class فيه code (زي <div class="code">) بيتعامل ككود: مفيش تحويل تدوين ولا عزل جواه
+CODE_CLASSES = {"code", "code-block", "codeblock", "snippet"}
+
+
+def tag_guard(name, tag_html):
+    """True لو العنصر ده كود/سكربت/تنسيق: محتواه ما يتلمسش."""
+    if name in GUARDED_TAGS:
+        return True
+    cls = re.search(r'class\s*=\s*"([^"]*)"', tag_html)
+    return bool(cls and CODE_CLASSES & set(cls.group(1).split()))
 # علامة < في نص (زي «x < 0» من غير &lt;) مش وسم: الوسم لازم يبدأ بحرف أو / أو !
 TOKEN_RE = re.compile(r"<(?:/?[A-Za-z][^>]*|![^>]*)>|[^<]+|<")
 
@@ -383,21 +393,28 @@ UNDER_PAREN = re.compile(r"([A-Za-z\u0621-\u064A]{1,12})_\(([^)<]{1,10})\)")
 
 
 def fix_linear_notation(html):
-    """^ و _ اللي فضلوا في النص بيتحولوا <sup>/<sub> عشان الطالب ما يشوفش علامة تدوين."""
+    """^ و _ اللي فضلوا في النص بيتحولوا <sup>/<sub> عشان الطالب ما يشوفش علامة تدوين.
+
+    مش بيتحوّل حاجة جوه الكود (code/pre أو class فيه code) ولا جوه العناوين:
+    العنوان بيان مش رياضة، واسم ملف زي add_term.php لازم يفضل زي ما هو.
+    """
     out = []
-    guarded = 0
+    stack = []   # (tag, guarded)
     for tok in TOKEN_RE.finditer(html):
         s = tok.group(0)
         if s.startswith("<"):
             name = re.match(r"</?\s*([A-Za-z0-9]+)", s)
             name = name.group(1).lower() if name else ""
             if s.startswith("</"):
-                guarded = max(0, guarded - 1) if name in GUARDED_TAGS else guarded
-            elif name in GUARDED_TAGS and not s.endswith("/>"):
-                guarded += 1
+                for i in range(len(stack) - 1, -1, -1):
+                    if stack[i][0] == name:
+                        del stack[i:]
+                        break
+            elif not s.endswith("/>") and name not in ("br", "img", "hr", "meta", "link", "input"):
+                stack.append((name, tag_guard(name, s) or name in ("h1", "h2", "h3", "h4")))
             out.append(s)
             continue
-        if guarded or ("^" not in s and "_" not in s):
+        if any(g for _, g in stack) or ("^" not in s and "_" not in s):
             out.append(s)
             continue
         s = CARET.sub(lambda m: f"{m.group(1)}<sup>{m.group(2)}</sup>", s)
@@ -426,7 +443,7 @@ def isolate_prose_maths(html):
                 d = re.search(r'dir\s*=\s*"([^"]*)"', s)
                 cls = re.search(r'class\s*=\s*"([^"]*)"', s)
                 g = (d and d.group(1).lower() == "ltr") or (cls and "formula" in cls.group(1).split()) \
-                    or name in GUARDED_TAGS or s.endswith("/>")
+                    or tag_guard(name, s) or s.endswith("/>")
                 if not s.endswith("/>") and name not in ("br", "img", "hr", "meta", "link", "input"):
                     stack.append((name, bool(g)))
             guarded = sum(1 for _, g in stack if g)
@@ -451,8 +468,23 @@ def isolate_prose_maths(html):
     return "".join(out)
 
 
+_WRITTEN = set()   # كل صفحة بتتكتب في التشغيل ده — أي html قديم مش هنا بيتشال
+
+
 def write(name, text):
     (SITE / name).write_text(isolate_prose_maths(fix_linear_notation(fix_formula_dir(text))), encoding="utf-8")
+    _WRITTEN.add(name)
+
+
+def sweep_stale_pages():
+    """صفحة html من تشغيل قديم مش بتتكتب دلوقتي = صفحة شبح: تتشال قبل البوابة."""
+    removed = []
+    for p in sorted(SITE.glob("*.html")):
+        if p.name not in _WRITTEN:
+            p.unlink()
+            removed.append(p.name)
+    if removed:
+        print("removed stale page(s):", ", ".join(removed))
 
 
 def sid(g, s):
@@ -582,7 +614,8 @@ SKIP_SUB = ("دروس الوحدة", "أفكار الوحدة", "أهم أفكا
 def _inner(m):
     inner = m.group(1) if m else ""
     inner = re.sub(r'^\s*<span class="n">.*?</span>', "", inner, flags=re.S).strip()
-    title = re.sub(r"<[^>]+>", "", inner).strip()
+    title = re.sub(r"<(sup|sub)>(.*?)</\1>", _flat_math, inner, flags=re.S)
+    title = re.sub(r"<[^>]+>", "", title).strip()
     title = re.sub(r"^[٠-٩\d]+\s*", "", title)
     return inner, title
 
@@ -718,10 +751,19 @@ def with_lessons(content, meta=None):
         """صفحة افتتاح وحدة: عنوان وحدة تحته دروس فعلية — مش درس."""
         return id(L) in _opener_ids
 
+    def _review_label(L):
+        """خلاصة سريعة / اختبر نفسك: صفحات مراجعة، مش دروس — ليها تسميتها مش رقم درس."""
+        t = re.sub(r"^[\u0660-\u0669\d\s\.\-]+", "", (L["title"] or "").strip())
+        if t.startswith("خلاصة"):
+            return "مراجعة سريعة"
+        if t.startswith("اختبر نفسك"):
+            return "اختبر نفسك"
+        return ""
+
     unit_counts, unit_seen = {}, {}
     lesson_num = {}
     for li, L in enumerate(lessons):
-        if _is_unit_opener(L):
+        if _is_unit_opener(L) or _review_label(L):
             continue
         unit_counts[L["unit"]] = unit_counts.get(L["unit"], 0) + 1
         unit_seen[L["unit"]] = unit_seen.get(L["unit"], 0) + 1
@@ -752,7 +794,12 @@ def with_lessons(content, meta=None):
         own_num = bool(re.match(r"^الدرس\b", L["title"]))
         c_unit = ar(unit_counts.get(L["unit"], L["num"]))
         opener = _is_unit_opener(L)
-        if opener:
+        review = _review_label(L)
+        if review:
+            badge = ""
+            facts = [f'<span class="cv-fact">{review}</span>',
+                     f'<span class="cv-fact">{total_l} صفحات</span>']
+        elif opener:
             badge = ""
             facts = [f'<span class="cv-fact">افتتاح الوحدة</span>']
             if L["unit_title"]:
@@ -799,7 +846,7 @@ def with_lessons(content, meta=None):
                     aid = f' id="{p["anchor"]}"' if p["anchor_on"] == "unit" else ""
                     head += f'<p class="unit-tag"{aid}>{p["unit_title"]}</p>\n'
                 hid = f' id="{p["anchor"]}"' if p["anchor_on"] == "h2" else ""
-                _bn = "" if _is_unit_opener(lessons[li]) else f'<span class="n">{ar(lesson_num.get(li, p["num"]))}</span>'
+                _bn = "" if (_is_unit_opener(lessons[li]) or _review_label(lessons[li])) else f'<span class="n">{ar(lesson_num.get(li, p["num"]))}</span>'
                 head += (f'<h2{hid}>{_bn}{p["inner"]}</h2>\n')
             put = (p["unit_title"] or "").replace('"', "&quot;")
             html_pages.append(
@@ -816,7 +863,7 @@ def with_lessons(content, meta=None):
             items.append(f'<li class="ln-unit" data-unit="{L["unit"]}">{L["unit_title"]}</li>')
             prev_unit = L["unit"]
         fp = first_page.get(li, 0)
-        lnb = "" if (re.match(r"^الدرس\b", L["title"]) or _is_unit_opener(L)) else f'<span class="ln-n">{ar(lesson_num.get(li, L["num"]))}</span>'
+        lnb = "" if (re.match(r"^الدرس\b", L["title"]) or _is_unit_opener(L) or _review_label(L)) else f'<span class="ln-n">{ar(lesson_num.get(li, L["num"]))}</span>'
         items.append(f'<li data-unit="{L["unit"]}"><a href="#{L["anchor"] or "pg-" + str(fp + 1)}" '
                      f'data-i="{fp}" data-sec="{L["anchor"]}" data-lesson="{li}">'
                      f'{lnb}{L["title"]}</a></li>')
@@ -1658,8 +1705,46 @@ def main():
     build_home()
     build_plan()
     # build_books()  # مؤقتًا: المحتوى بيتحط في صفحات المواد نفسها
+    sweep_stale_pages()
     print("done: pages =", len(list(SITE.glob("*.html"))))
+    caret_gate()
     bidi_gate()
+
+
+def visible_text(html):
+    """النص اللي الطالب بيشوفه فعلاً: بره الكود والسكربت والتنسيق."""
+    out = []
+    stack = []
+    for tok in TOKEN_RE.finditer(html):
+        t = tok.group(0)
+        if t.startswith("<"):
+            name = re.match(r"</?\s*([A-Za-z0-9]+)", t)
+            name = name.group(1).lower() if name else ""
+            if t.startswith("</"):
+                for i in range(len(stack) - 1, -1, -1):
+                    if stack[i][0] == name:
+                        del stack[i:]
+                        break
+            elif not t.endswith("/>") and name not in ("br", "img", "hr", "meta", "link", "input"):
+                stack.append((name, tag_guard(name, t)))
+            continue
+        if not any(g for _, g in stack):
+            out.append(t)
+    return "".join(out)
+
+
+def caret_gate():
+    """ممنوع أي ^ يوصل للطالب: أي علامة تدوين خطي فضلت في نص ظاهر = البناء يفشل."""
+    bad = 0
+    for f in sorted(SITE.glob("*.html")):
+        txt = visible_text(f.read_text(encoding="utf-8"))
+        for m in re.finditer(r"[^\n]{0,40}\^[^\n]{0,40}", txt):
+            bad += 1
+            print(f"CARET GATE FAIL {f.name}: {m.group(0).strip()!r}")
+            if bad >= 10:
+                break
+    if bad:
+        raise SystemExit(f"caret gate: {bad} visible caret(s); convert the notation or move it into code")
 
 
 def bidi_gate():

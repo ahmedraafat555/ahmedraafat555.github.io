@@ -73,7 +73,7 @@
 من تحت لفوق: ١١٠١١</div>
 <p>والعكس (من ثنائي لعشري) بنضرب كل رقم في ٢ أس موقعه، بداية من صفر على اليمين:</p>
 <div class="code">1 1 0 1 1
-x2<sup>4</sup>  x2<sup>3</sup>  x2<sup>2</sup>  x2<sup>1</sup>  x2<sup>0</sup>
+x2^4  x2^3  x2^2  x2^1  x2^0
 = 16 + 8 + 0 + 2 + 1 = 27</div>
 <p>ونفس الفكرة مع السداسي عشر، بس بأس ١٦، والرموز <span dir="ltr">A</span> إلى <span dir="ltr">F</span> بتساوي ١٠ إلى ١٥.</p>
 <div class="note note-tip"><b>طريقة سريعة للثنائي ↔ السداسي عشر:</b> قسّم البتات مجموعات كل ٤ بتات من اليمين، وحوّل كل مجموعة لرقم سداسي عشر واحد. مثال: <span dir="ltr">0001 1111 0011</span> = <span dir="ltr">1F3</span>.</div><button type="button" class="ln-finish" id="finish-1">إنهاء الدرس ← رجوع لدروس الوحدة</button></section><section class="pg pg-cover" id="pg-6" data-i="5" data-sec="" data-lesson="2" data-unit="0" data-utitle="الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية" style="--sc1:#0B1220;--sc2:#334155"><div class="cv-head"><span class="cv-icon">📘</span><span class="cv-meta">تالتة ثانوي عام · تكنولوجيا المعلومات والاتصال</span></div><p class="cv-unit">الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية</p><h2 class="cv-title"><span class="n">٣</span>الموضوع الثاني: تنفيذ المشروع باستخدام <span dir="ltr">VB.NET</span></h2><div class="cv-facts"><span class="cv-fact">الدرس ٣ من ٤</span><span class="cv-fact">٢ صفحات</span></div><div class="cv-learn"><strong>إيه اللي هتتعلمه في الدرس ده</strong><p>المشروع بيطلب من المستخدم: الرقم، والنظام المحوّل منه، والنظام المحوّل إليه، وبعدها يعرض الناتج. وده بيتنفذ على أربع خطوات:</p></div><p class="pg-foot"><span>غلاف الدرس</span></p></section><section class="pg" id="pg-7" data-i="6" data-sec="" data-lesson="2" data-unit="0" data-utitle="الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية"><h2><span class="n">٣</span>الموضوع الثاني: تنفيذ المشروع باستخدام <span dir="ltr">VB.NET</span></h2>
@@ -105,20 +105,20 @@ lblResult.Text = result</div>
 <div class="note note-warn"><b>خد بالك:</b> الدالة <span dir="ltr">Convert.ToInt32</span> بتحوّل من النظام العشري. لو الرقم داخل بنظام تاني لازم تحدد الأساس، وإلا الناتج هيبقى غلط أو هيرمي خطأ.</div><button type="button" class="ln-finish" id="finish-2">إنهاء الدرس ← رجوع لدروس الوحدة</button></section><section class="pg pg-cover" id="pg-8" data-i="7" data-sec="" data-lesson="3" data-unit="0" data-utitle="الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية" style="--sc1:#0B1220;--sc2:#334155"><div class="cv-head"><span class="cv-icon">📘</span><span class="cv-meta">تالتة ثانوي عام · تكنولوجيا المعلومات والاتصال</span></div><p class="cv-unit">الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية</p><h2 class="cv-title"><span class="n">٤</span>الموضوع الثالث: إنتاج المشروع باستخدام <span dir="ltr">PHP</span></h2><div class="cv-facts"><span class="cv-fact">الدرس ٤ من ٤</span><span class="cv-fact">٢ صفحات</span></div><div class="cv-learn"><strong>إيه اللي هتتعلمه في الدرس ده</strong><p>هنا المشروع بيبقى صفحة ويب: الفورم بيبعت البيانات للسيرفر، والـPHP بيحوّل ويعرض النتيجة في نفس الصفحة.</p></div><p class="pg-foot"><span>غلاف الدرس</span></p></section><section class="pg" id="pg-9" data-i="8" data-sec="" data-lesson="3" data-unit="0" data-utitle="الوحدة الأولى: مشروع إنتاج برمجية لتحويل عدد بين النظم العددية"><h2><span class="n">٤</span>الموضوع الثالث: إنتاج المشروع باستخدام <span dir="ltr">PHP</span></h2>
 
 <p>هنا المشروع بيبقى صفحة ويب: الفورم بيبعت البيانات للسيرفر، والـ<span dir="ltr">PHP</span> بيحوّل ويعرض النتيجة في نفس الصفحة.</p>
-<div class="code"><span dir="ltr" style="unicode-bidi:isolate">&lt;form method=</span>"post" <span dir="ltr" style="unicode-bidi:isolate">action=</span>""<span dir="ltr" style="unicode-bidi:isolate">&gt;
-  &lt;input type=</span>"text" <span dir="ltr" style="unicode-bidi:isolate">name=</span>"value"<span dir="ltr" style="unicode-bidi:isolate">&gt;
-  &lt;select name=</span>"from"<span dir="ltr" style="unicode-bidi:isolate">&gt;
-    &lt;option value=</span>"10"&gt;عشري<span dir="ltr" style="unicode-bidi:isolate">&lt;/option&gt;
-    &lt;option value=</span>"2"&gt;ثنائي<span dir="ltr" style="unicode-bidi:isolate">&lt;/option&gt;
-    &lt;option value=</span>"16"&gt;سداسي عشر<span dir="ltr" style="unicode-bidi:isolate">&lt;/option&gt;
+<div class="code">&lt;form method="post" action=""&gt;
+  &lt;input type="text" name="value"&gt;
+  &lt;select name="from"&gt;
+    &lt;option value="10"&gt;عشري&lt;/option&gt;
+    &lt;option value="2"&gt;ثنائي&lt;/option&gt;
+    &lt;option value="16"&gt;سداسي عشر&lt;/option&gt;
   &lt;/select&gt;
-  &lt;input type=</span>"submit" <span dir="ltr" style="unicode-bidi:isolate">value=</span>"حوّل"<span dir="ltr" style="unicode-bidi:isolate">&gt;
-&lt;/form&gt;</span></div>
+  &lt;input type="submit" value="حوّل"&gt;
+&lt;/form&gt;</div>
 <div class="code">&lt;?php
   $v = $_POST["value"];
   $f = intval($_POST["from"]);
-  $dec = base<sub>conver</sub>t($v, $<span dir="ltr" style="unicode-bidi:isolate">f, 10)</span>;   // الأول: للعشري
-  echo base<sub>conver</sub>t($<span dir="ltr" style="unicode-bidi:isolate">dec, 10, 2)</span>;    // بعدها: للنظام المطلوب
+  $dec = base_convert($v, $f, 10);   // الأول: للعشري
+  echo base_convert($dec, 10, 2);    // بعدها: للنظام المطلوب
 ?&gt;</div>
 <p>ودالة <span dir="ltr">base<sub>conver</sub>t</span> بتاخد الرقم، والأساس اللي هو منه، والأساس اللي عايز تحوّل له. والفكرة إنك تعدي بالعشري كمرحلة وسيطة لو التحويل بين نظامين مش عشريين.</p>
 <div class="note note-tip"><b>فرق مهم:</b> <span dir="ltr">GET</span> بيبعت البيانات في العنوان وبيبان فيها، فبيستخدم للبحث؛ و<span dir="ltr">POST</span> بيبعتها في جسم الطلب ومش بتبان، فبيستخدم في البيانات الحساسة والملفات الكبيرة.</div><button type="button" class="ln-finish" id="finish-3">إنهاء الدرس ← رجوع لدروس الوحدة</button></section><section class="pg pg-cover" id="pg-10" data-i="9" data-sec="sec-2" data-lesson="4" data-unit="1" data-utitle="الوحدة الثانية: البوابات المنطقية" style="--sc1:#0B1220;--sc2:#334155"><div class="cv-head"><span class="cv-icon">📘</span><span class="cv-meta">تالتة ثانوي عام · تكنولوجيا المعلومات والاتصال</span></div><h2 class="cv-title">الوحدة الثانية: البوابات المنطقية</h2><div class="cv-facts"><span class="cv-fact">افتتاح الوحدة</span><span class="cv-fact">الوحدة فيها ١ دروس</span><span class="cv-fact">٢ صفحات</span></div><div class="cv-learn"><strong>إيه اللي هتتعلمه في الدرس ده</strong><p>البوابة المنطقية دائرة إلكترونية بتاخد مدخل واحد أو أكثر وبتطلع مخرج واحد حسب قاعدة منطقية. وهي اللبنة الأساسية للدوائر الرقمية،…</p></div><p class="pg-foot"><span>غلاف الدرس</span></p></section><section class="pg" id="pg-11" data-i="10" data-sec="sec-2" data-lesson="4" data-unit="1" data-utitle="الوحدة الثانية: البوابات المنطقية"><p class="unit-tag">الوحدة الثانية: البوابات المنطقية</p>

@@ -29,13 +29,15 @@ AR_DIGIT = re.compile(r"[\u0660-\u0669]")
 
 ENTITY = r"&(?:lt|gt|amp|nbsp|quot|#\d{1,5}|#x[0-9a-fA-F]{1,5});"
 MATH_CHARS = (r"A-Za-z0-9\u0660-\u0669\u2080-\u209C\u00B9\u00B2\u00B3"
-              r"()\[\]{}^√·=<>+\-\u00D7\u00F7*/.,\u2212\u2264\u2265%\s")
+              r"()\[\]{}^√·=<>+\-\u00D7\u00F7*/.,\u2212\u2264\u2265%"
+              r"\u00B0\u2032\u2033\u2030\s")
 RUN = re.compile(r"(?:(?:[" + MATH_CHARS + r"])|" + ENTITY + r"){2,}")
 
-OP = re.compile(r"[=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265.,%^\u221A\u00B7()\[\]{}]")
+OP = re.compile(r"[=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265.,%^\u221A\u00B7()\[\]{}\u00B0]")
 STRONG_OP = re.compile(r"[=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265^\u221A\u00B7]")
 
 GUARDED_TAGS = {"script", "style", "code", "pre", "svg"}
+CODE_CLASSES = {"code", "code-block", "codeblock", "snippet"}
 
 
 def needs_isolation(tok):
@@ -77,7 +79,8 @@ class Scan(HTMLParser):
         cls = a.get("class") or ""
         style = a.get("style") or ""
         g = (d == "ltr" or "formula" in cls.split() or "ltr" in cls.split()
-             or "unicode-bidi" in style or tag in GUARDED_TAGS)
+             or "unicode-bidi" in style or tag in GUARDED_TAGS
+             or bool(CODE_CLASSES & set(cls.split())))
         if tag in ("br", "img", "hr", "meta", "link", "input"):
             return
         if tag in ("h2", "h3"):

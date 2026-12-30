@@ -53,7 +53,7 @@ window.addEventListener('load', function(){
 """
 
 
-def check(path):
+def check_once(path):
     src = pathlib.Path(path).read_text(encoding="utf-8")
     src = re.sub(r"<script.*?</script>", "", src, flags=re.S)
     src = src.replace("<head>", '<head><base href="file://%s/">' % pathlib.Path(path).resolve().parent, 1)
@@ -62,15 +62,25 @@ def check(path):
     tmp.write(src)
     tmp.close()
     dom = subprocess.run(
-        ["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars", "--disable-dev-shm-usage",
-         "--no-first-run", "--disable-extensions", "--single-process", "--blink-settings=imagesEnabled=false",
-         "--virtual-time-budget=2500", "--window-size=390,1200", "--dump-dom", "file://" + tmp.name],
+        ["google-chrome", "--headless=new", "--disable-gpu", "--hide-scrollbars",
+         "--disable-dev-shm-usage", "--no-first-run", "--disable-extensions",
+         "--virtual-time-budget=8000", "--window-size=390,1200", "--dump-dom",
+         "file://" + tmp.name],
         capture_output=True, text=True).stdout
     m = re.search(r'<pre id="bidi-report">(.*?)</pre>', dom, flags=re.S)
     if not m:
         return None
     txt = m.group(1).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
     return json.loads(txt)
+
+
+def check(path, retries=1):
+    """يفحص صفحة، وبيعيد مرة واحدة لو الصفحة مارجعتش تقرير (مش عشان نتيجة حمراء)."""
+    for _ in range(retries + 1):
+        res = check_once(path)
+        if res is not None:
+            return res
+    return None
 
 
 def main():

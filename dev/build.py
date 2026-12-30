@@ -377,7 +377,9 @@ def strip_ltr_arabic(html):
         tag, attrs, body = m.group(1), m.group(2), m.group(3)
         if "unicode-bidi" in attrs:
             return m.group(0)
-        if not AR_LETTER.search(re.sub(r"<[^>]+>", "", body)):
+        plain = re.sub(r"<[^>]+>", "", body)
+        # الأرقام العربية-هندية جوه عزل LTR بتتقلب زي الحروف العربية بالظبط (٣√-٢ -> ٢-√٣)
+        if not AR_LETTER.search(plain) and not re.search(r"[\u0660-\u0669\u06F0-\u06F9]", plain):
             return m.group(0)
         attrs2 = re.sub(r'\s*dir="ltr"', "", attrs)
         return f"<{tag}{attrs2}>{body}</{tag}>"
@@ -593,7 +595,7 @@ def subject_card(g, s, track=None):
         <span class="subject-body">
           <strong>{s[1]}</strong>
           <span>{s[2]}</span>
-          {tag}
+          {tag}<span class="tag tag-term">الترم الأول</span>
         </span>"""
     if cls == " soon":
         # مفيش صفحة ورا الكارت، فمفيش رابط: الكارت بيقول الحقيقة بس
@@ -1104,6 +1106,7 @@ def build_home():
     <span class="eyebrow"><span class="dot"></span> النسخة الأولى — بنكمّل المواد واحدة واحدة</span>
     <h1>ملخصات ومراجعات<br><span class="accent">من أولى إعدادي لثالثة ثانوي</span></h1>
     <p>اختار صفك، وبعدها مادتك، واقرأ ملخص قصير تقدر تراجع منه قبل الامتحان.</p>
+    <p class="term-line">الملخصات دي مبنية على كتب الترم الأول اللي الوزارة نزّلتها. لما ينزل كتاب الترم التاني هنضيفه.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#grades">اختار صفك</a>
       <a class="btn btn-ghost" href="#ready">شوف اللي متاح دلوقتي</a>
@@ -1381,6 +1384,7 @@ def build_subject(g, s, track):
   <div class="page-head" style="--c1:{g['c1']};--c2:{g['c2']}">
     <span class="stage">{s[1]}</span>
     <h1>{s[1] if 'src-line' in article else s[2]}</h1>
+    <p class="term-line">الملخص ده على كتاب الترم الأول.</p>
     <div class="chips">{chips}<span class="chip">آخر تحديث: {UPDATED}</span></div>
   </div>
 </div>
@@ -1770,6 +1774,7 @@ def main():
     print("done: pages =", len(list(SITE.glob("*.html"))))
     caret_gate()
     bidi_gate()
+    digit_span_gate()
     visual_gate()
     wording_gate()
 
@@ -1885,6 +1890,22 @@ def wording_gate():
     print(f"wording gate: {pages} page(s), {hits} Arabic/Latin adjacency(ies) to review")
     if hits:
         print("wording gate: review only - these are not auto-fixed; a reader can misread the glued letter as Latin")
+
+
+def digit_span_gate():
+    """بوابة: ممنوع dir="ltr" حوالين أرقام عربية-هندية — الأرقام بتتقلب جوه العزل."""
+    bad = 0
+    for f in sorted(SITE.glob("*.html")):
+        h = f.read_text(encoding="utf-8")
+        for m in re.finditer(r'<[a-zA-Z]+[^>]*dir="ltr"[^>]*>(.*?)</[a-zA-Z]+>', h, flags=re.S):
+            plain = re.sub(r"<[^>]+>", "", m.group(1))
+            if re.search(r"[\u0660-\u0669\u06F0-\u06F9]", plain):
+                bad += 1
+                line = h[:m.start()].count("\n") + 1
+                print(f"DIGIT SPAN FAIL {f.name}:{line} {plain.strip()[:80]!r}")
+    print(f"digit-span gate: {bad} dir=ltr element(s) carrying Arabic-Indic digits")
+    if bad:
+        raise SystemExit(f"digit-span gate: {bad} span(s) put Arabic-Indic digits inside an LTR isolate")
 
 
 def bidi_gate():

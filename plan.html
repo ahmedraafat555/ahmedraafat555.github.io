@@ -118,7 +118,7 @@
       var row=document.createElement('div');
       row.className='plan-row'+(it.d?' done':'');
       var time='<span class="plan-time">'+fmt(t)+' — '+fmt(t+it.m)+'</span>';
-      var name='<span class="plan-name">'+it.t.replace(/[<>&]/g,'')+'</span>';
+      var name='<span class="plan-name">'+it.t.replace(/[>&]/g,'')+'</span>';
       var mins='<span class="plan-mins">'+it.m+' د</span>';
       var done=document.createElement('button');
       done.type='button'; done.className='plan-done'; done.textContent=it.d?'رجّع':'خلصت';

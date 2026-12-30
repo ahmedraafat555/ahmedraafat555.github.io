@@ -324,26 +324,62 @@ def fix_formula_dir(html):
 
 
 
-# قوس مقفول متبوع برقم سفلي/علوي جوه سطر عربي بيتقلب في bidi (يبقى ٢(CH₂))
-BRACKET_NUM = re.compile(r"\([A-Za-z0-9\u2080-\u209C\u00B9\u00B2\u00B3]{1,12}\)[\u2080-\u209C\u00B9\u00B2\u00B3]{1,3}")
+# توكن فيه حروف لاتينية + رقم لاتيني أو رقم سفلي جوه سطر عربي: بيتقلب أو قوسه بيتعكس في bidi
+PROSE_MATH = re.compile(r"[A-Za-z0-9\u2080-\u209C\u00B9\u00B2\u00B3()\[\]{}^\u221A\u00B7=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265.,\u0660-\u0669\u060C ]{2,}")
+LATIN_LETTER = re.compile(r"[A-Za-z]")
+LATIN_NUM = re.compile(r"[0-9\u2080-\u209C\u00B9\u00B2\u00B3]")
+AR_LETTER = re.compile(r"[\u0600-\u06FF]")
 
-def fix_bidi_tokens(html):
-    """يعزل كل توكن لاتيني قوسه متبوع برقم سفلي عشان ما يتقلبش جوه نص عربي."""
-    def iso(m):
-        tok = m.group(0)
-        if "unicode-bidi" in tok:
-            return tok
-        return f'<span dir="ltr" style="unicode-bidi:isolate">{tok}</span>'
+GUARDED_TAGS = {"script", "style", "code", "pre", "svg"}
+TOKEN_RE = re.compile(r"<[^>]+>|[^<]+")
+
+
+def isolate_prose_maths(html):
+    """يعزل أي رياضة لاتينية جوه نص عربي (بره .formula وبره أي عنصر dir=ltr)."""
     out = []
-    for chunk in re.split(r'(<div class="formula"[^>]*>.*?</div>)', html, flags=re.S):
-        if chunk.startswith('<div class="formula"'):
-            out.append(chunk)
-        else:
-            out.append(BRACKET_NUM.sub(iso, chunk))
+    stack = []  # (tag, guarded)
+    guarded = 0
+    for tok in TOKEN_RE.finditer(html):
+        s = tok.group(0)
+        if s.startswith("<"):
+            name = re.match(r"</?\s*([A-Za-z0-9]+)", s)
+            name = name.group(1).lower() if name else ""
+            if s.startswith("</"):
+                for i in range(len(stack) - 1, -1, -1):
+                    if stack[i][0] == name:
+                        del stack[i:]
+                        break
+            else:
+                d = re.search(r'dir\s*=\s*"([^"]*)"', s)
+                cls = re.search(r'class\s*=\s*"([^"]*)"', s)
+                g = (d and d.group(1).lower() == "ltr") or (cls and "formula" in cls.group(1).split()) \
+                    or name in GUARDED_TAGS or s.endswith("/>")
+                if not s.endswith("/>") and name not in ("br", "img", "hr", "meta", "link", "input"):
+                    stack.append((name, bool(g)))
+            guarded = sum(1 for _, g in stack if g)
+            out.append(s)
+            continue
+        if guarded or not AR_LETTER.search(s):
+            out.append(s)
+            continue
+
+        def wrap(m):
+            piece = m.group(0)
+            if not (LATIN_LETTER.search(piece) and LATIN_NUM.search(piece)):
+                return piece
+            if "unicode-bidi" in piece:
+                return piece
+            lead = piece[: len(piece) - len(piece.lstrip())]
+            trail = piece[len(piece.rstrip()):]
+            core = piece.strip()
+            return f'{lead}<span dir="ltr" style="unicode-bidi:isolate">{core}</span>{trail}'
+
+        out.append(PROSE_MATH.sub(wrap, s))
     return "".join(out)
 
+
 def write(name, text):
-    (SITE / name).write_text(fix_bidi_tokens(fix_formula_dir(text)), encoding="utf-8")
+    (SITE / name).write_text(isolate_prose_maths(fix_formula_dir(text)), encoding="utf-8")
 
 
 def sid(g, s):
@@ -1499,6 +1535,25 @@ def main():
     build_dev()
     # build_books()  # مؤقتًا: المحتوى بيتحط في صفحات المواد نفسها
     print("done: pages =", len(list(SITE.glob("*.html"))))
+    bidi_gate()
+
+
+def bidi_gate():
+    """بوابة: أي رياضة لاتينية جوه نص عربي لازم تكون معزولة، وإلا البناء يفشل."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bidi_audit", pathlib.Path(__file__).resolve().parent / "bidi_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    bad = 0
+    for f in sorted(SITE.glob("*.html")):
+        hits = mod.audit(str(f))
+        if hits:
+            bad += len(hits)
+            print(f"BIDI GATE FAIL {f.name}: {len(hits)}")
+            for lesson, tok, ctx in hits[:5]:
+                print(f"   [{lesson}] {tok!r} <- {ctx!r}")
+    if bad:
+        raise SystemExit(f"bidi gate: {bad} unguarded maths run(s); fix the content or the isolator")
 
 
 if __name__ == "__main__":

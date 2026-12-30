@@ -73,5 +73,15 @@
   "src": "assets/img/lessons/hist-dome.jpg",
   "alt": "قبة السلسلة بالمسجد الأقصى",
   "credit": "قبة السلسلة بالمسجد الأقصى — ويكيميديا كومنز، رخصة CC BY-SA 4.0"
+ },
+ "حضارات شبه الجزيرة العربية قبيل ظهور الإسلام": {
+  "src": "assets/img/lessons/hist-marib.jpg",
+  "alt": "سد مأرب في اليمن",
+  "credit": "سد مأرب في اليمن — Bernard Gagnon، ويكيميديا كومنز، رخصة CC BY-SA 3.0"
+ },
+ "ظهور الإسلام": {
+  "src": "assets/img/lessons/hist-hira.jpg",
+  "alt": "مدخل غار حراء بجبل النور في مكة",
+  "credit": "غار حراء بجبل النور في مكة — saudipics، ويكيميديا كومنز، رخصة CC BY-SA 4.0"
  }
 }

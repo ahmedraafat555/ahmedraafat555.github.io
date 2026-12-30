@@ -563,8 +563,29 @@ def wrap_filenames(html):
 
 
 def write(name, text):
+    """bdi مقدّس: أي ملف أو مسار جوّه ممنوع أي مُحوِّل تدوين يلمسه.
+
+    الحالة: naho_general_TR1_1sec.pdf كان بيطلع naho<sub>genera</sub>l<sub>TR1</sub>.
+    بنخزنه مؤقتًا بمكان شاغر، وبعد كل المُحوِّلات بنرجّعه زي ما هو.
+    """
+    keep = []
+
+    def _stash(m):
+        keep.append(m.group(0))
+        return "{{BDI%d}}" % (len(keep) - 1)
+
+    text = re.sub(r"<bdi\b[^>]*>.*?</bdi>", _stash, text, flags=re.S)
     built = isolate_prose_maths(fix_linear_notation(fix_formula_dir(strip_ltr_arabic(text))))
-    (SITE / name).write_text(wrap_filenames(built), encoding="utf-8")
+    built = wrap_filenames(built)
+
+    def _restore(m):
+        block = keep[int(m.group(1))]
+        if not re.match(r"<bdi\b[^>]*dir=", block):
+            block = block.replace("<bdi", '<bdi dir="ltr"', 1)
+        return block
+
+    built = re.sub(r"\{\{BDI(\d+)\}\}", _restore, built)
+    (SITE / name).write_text(built, encoding="utf-8")
     _WRITTEN.add(name)
 
 
@@ -583,7 +604,7 @@ def sid(g, s):
     return f"{g['id']}-{s[0]}"
 
 
-COMPLETE = {"g2s-chem", "g2s-physics", "g2s-religion-islamic",
+COMPLETE = {"g2s-arabic", "g2s-chem", "g2s-physics", "g2s-religion-islamic",
             "g2s-ict", "g2s-math", "g2s-math-general", "g2s-history", "g2s-english"}  # مواد اتكتبت على القالب المعتمد كامل: شرح + تدريبات + أغلفة
 
 

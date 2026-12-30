@@ -336,6 +336,50 @@ bidi_audit = _load_bidi_audit()
 FORMULA_RE = re.compile(r'<div class="formula"([^>]*)>(.*?)</div>', re.S)
 
 
+def _wrap_runs(text):
+    """يعزل كل رن رياضة محتاج عزل جوه نص عربي — نفس قاعدة bidi_audit بالظبط."""
+    def wrap(m):
+        piece = m.group(0)
+        if "unicode-bidi" in piece or not bidi_audit.needs_isolation(piece):
+            return piece
+        lead = piece[: len(piece) - len(piece.lstrip())]
+        trail = piece[len(piece.rstrip()):]
+        core = piece.strip()
+        mark = ""
+        while core and core[0] in ":;،":
+            mark += core[0]
+            core = core[1:]
+        if not core:
+            return piece
+        return f'{lead}{mark}<span dir="ltr" style="unicode-bidi:isolate">{core}</span>{trail}'
+    return bidi_audit.RUN.sub(wrap, text)
+
+
+LTR_AR_TAG = re.compile(r'<(span|div|td|th|p|li|b|strong)([^>]*\bdir="ltr"[^>]*)>(.*?)</\1>', re.S)
+
+
+def strip_ltr_arabic(html):
+    """قناع: <span dir="ltr"> جواه كلام عربي بيلف الكلام العربي مقلوب.
+
+    بنشيل dir="ltr" من العنصر ونسيبه للمُعزِل، اللي بيعزل الرموز اللاتينية جواه.
+    عناصر العزل بتاعتنا (اللي فيها unicode-bidi) مش بتتلمس.
+    """
+    def repl(m):
+        tag, attrs, body = m.group(1), m.group(2), m.group(3)
+        if "unicode-bidi" in attrs:
+            return m.group(0)
+        if not AR_LETTER.search(re.sub(r"<[^>]+>", "", body)):
+            return m.group(0)
+        attrs2 = re.sub(r'\s*dir="ltr"', "", attrs)
+        return f"<{tag}{attrs2}>{body}</{tag}>"
+    for _ in range(4):
+        new = LTR_AR_TAG.sub(repl, html)
+        if new == html:
+            break
+        html = new
+    return html
+
+
 def fix_formula_dir(html):
     """كل بلوك معادلة ياخد اتجاهه من محتواه: عربي (س، ص، د) → rtl، لاتيني → ltr."""
     def repl(m):
@@ -358,7 +402,7 @@ def fix_formula_dir(html):
             if s.startswith("<"):
                 out.append(s)
             else:
-                out.append(re.sub(r"[A-Za-z0-9₀-₉⁰-⁹\u2080-\u209C()+\-×÷=√.\s]{2,}", iso, s))
+                out.append(_wrap_runs(s))
         body2 = "".join(out)
         return f'<div class="formula"{attrs} dir="rtl">{body2}</div>'
     return FORMULA_RE.sub(repl, html)
@@ -383,7 +427,7 @@ def tag_guard(name, tag_html):
     cls = re.search(r'class\s*=\s*"([^"]*)"', tag_html)
     return bool(cls and CODE_CLASSES & set(cls.group(1).split()))
 # علامة < في نص (زي «x < 0» من غير &lt;) مش وسم: الوسم لازم يبدأ بحرف أو / أو !
-TOKEN_RE = re.compile(r"<(?:/?[A-Za-z][^>]*|![^>]*)>|[^<]+|<")
+TOKEN_RE = re.compile(r"<(?:/?[A-Za-z][^>]*|![^>]*)>|(?:[^<]|<(?![A-Za-z/!]))+")
 
 
 # علامة ^ أو _ فضلت في النص معناها تدوين خطي ما اتنضفش: نحوّلها لأس/رمز حقيقي
@@ -449,7 +493,7 @@ def isolate_prose_maths(html):
             guarded = sum(1 for _, g in stack if g)
             out.append(s)
             continue
-        if guarded or not AR_LETTER.search(s):
+        if guarded:
             out.append(s)
             continue
 
@@ -462,7 +506,14 @@ def isolate_prose_maths(html):
             lead = piece[: len(piece) - len(piece.lstrip())]
             trail = piece[len(piece.rstrip()):]
             core = piece.strip()
-            return f'{lead}<span dir="ltr" style="unicode-bidi:isolate">{core}</span>{trail}'
+            # نقطة أو فاصلة أو نقطتين في أول الرن: علامة ترقيم عربي، مش رياضة — تفضل بره العزل
+            mark = ""
+            while core and core[0] in ":;،":
+                mark += core[0]
+                core = core[1:]
+            if not core:
+                return piece
+            return f'{lead}{mark}<span dir="ltr" style="unicode-bidi:isolate">{core}</span>{trail}'
 
         out.append(PROSE_MATH.sub(wrap, s))
     return "".join(out)
@@ -472,7 +523,7 @@ _WRITTEN = set()   # كل صفحة بتتكتب في التشغيل ده — أ�
 
 
 def write(name, text):
-    (SITE / name).write_text(isolate_prose_maths(fix_linear_notation(fix_formula_dir(text))), encoding="utf-8")
+    (SITE / name).write_text(isolate_prose_maths(fix_linear_notation(fix_formula_dir(strip_ltr_arabic(text)))), encoding="utf-8")
     _WRITTEN.add(name)
 
 
@@ -1760,8 +1811,8 @@ def bidi_gate():
         if st["unguarded"]:
             bad += len(st["unguarded"])
             print(f"BIDI GATE FAIL {f.name}: {len(st['unguarded'])} unguarded of {st['runs']} runs")
-            for lesson, tok, ctx in st["unguarded"][:5]:
-                print(f"   [{lesson}] {tok!r} <- {ctx!r}")
+            for line, lesson, tok, ctx in st["unguarded"][:5]:
+                print(f"   {f.name}:{line} [{lesson}] {tok!r} <- {ctx!r}")
     print(f"bidi gate: {runs} maths run(s), {guarded} guarded, {spans} isolate span(s), {bad} unguarded")
     if bad:
         raise SystemExit(f"bidi gate: {bad} unguarded maths run(s); fix the content or the isolator")

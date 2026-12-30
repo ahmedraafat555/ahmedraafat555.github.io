@@ -4,7 +4,8 @@
 A "defect" is a run of maths/Latin text that:
   - is not inside <div class="formula"> (those get their direction from the block logic),
   - is not inside any element with dir="ltr" (or an isolate span),
-  - sits in Arabic text (the surrounding text has Arabic letters),
+  - sits in an RTL context (no Arabic letter is required: a pure-maths line or
+    a maths-only table cell counts too),
   - and needs isolation: a Latin letter together with a digit, a Latin letter
     together with a strong operator (= < > + × ÷ ≤ ≥ ^ √ ·) written either as a
     character or as an entity (&lt; &gt;), or a Latin-digit run that carries an
@@ -28,13 +29,25 @@ LATIN_DIGIT = re.compile(r"[0-9]")
 AR_DIGIT = re.compile(r"[\u0660-\u0669]")
 
 ENTITY = r"&(?:lt|gt|amp|nbsp|quot|#\d{1,5}|#x[0-9a-fA-F]{1,5});"
-MATH_CHARS = (r"A-Za-z0-9\u0660-\u0669\u2080-\u209C\u00B9\u00B2\u00B3"
-              r"()\[\]{}^√·=<>+\-\u00D7\u00F7*/.,\u2212\u2264\u2265%"
-              r"\u00B0\u2032\u2033\u2030\s")
-RUN = re.compile(r"(?:(?:[" + MATH_CHARS + r"])|" + ENTITY + r"){2,}")
+MATH_CHARS = (r"\x20-\x7E"          # ASCII كله: حروف وأرقام وعلامات
+              r"\u00A0-\u00FF"        # × ÷ ± ° ¼ ½ ¾ ² ³ µ
+              r"\u0370-\u03FF"        # يوناني: π θ α β
+              r"\u0660-\u0669"        # أرقام عربية-هندية
+              r"\u2000-\u206F"        # ′ ″ ‰ … شرطات
+              r"\u2070-\u209F"        # أسس ورموز سفلية
+              r"\u2100-\u214F"        # ℝ ℕ ℤ ℚ ℂ
+              r"\u2190-\u21FF"        # أسهم
+              r"\u2200-\u22FF"        # ∞ ∪ ∩ ∈ ⊂ ∅ ∘ ∑ ∏ ∫ ≠ ≈ ≤ ≥ − √
+              r"\u2300-\u23FF\u27E8-\u27EF\u2A00-\u2AFF"
+              r"\s")
+LONE_SYM = (r"∞∪∩∈∉⊂⊆⊃⊇∅→←↔⇒⇔∀∃ℝℕℤℚℂπθαβγλμσΔ∑∏∫∛∜∘≠≈±⌊⌋⟨⟩≤≥\u2212×÷√·°′″¼½¾⅓⅔")
+# توكن من حرف واحد (زي «≤» واقف لوحده) برضه بيتقلب في سياق عربي: يتعزل زي أي رن رياضة
+RUN = re.compile(r"(?:(?:[" + MATH_CHARS + r"])|" + ENTITY + r"){2,}|[" + LONE_SYM + r"]")
 
-OP = re.compile(r"[=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265.,%^\u221A\u00B7()\[\]{}\u00B0]")
-STRONG_OP = re.compile(r"[=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265^\u221A\u00B7]")
+OP = re.compile(r"[=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265.,%^\u221A\u00B7()\[\]{}\u00B0|‖]")
+STRONG_OP = re.compile(r"[=<>+\-\u00D7\u00F7*/\u2212\u2264\u2265^\u221A\u00B7|‖]")
+# رموز بيدي: أي توكن فيه واحد منها لازم يتعزل في سياق عربي، سواء فيه حرف لاتيني أو لأ
+BIDI_SYM = re.compile(r"[∞∪∩∈∉⊂⊆⊃⊇∅|‖→←↔⇒⇔∀∃ℝℕℤℚℂπθαβγλμσΔ∑∏∫∛∜∘≠≈±⌊⌋⟨⟩≤≥\u2212×÷√·°′″¼½¾⅓⅔]")
 
 GUARDED_TAGS = {"script", "style", "code", "pre", "svg"}
 CODE_CLASSES = {"code", "code-block", "codeblock", "snippet"}
@@ -45,6 +58,12 @@ def needs_isolation(tok):
     t = tok.strip()
     if len(t) < 2:
         return False
+    # رن فيه أرقام عربية-هندية بيتقري صح في سياق عربي (من اليمين)؛ عزله LTR بيقلب
+    # ترتيب مقاطعه (٢٨ ÷ ١٤ = ٢ بتطلع ٢ = ١٤ ÷ ٢٨). فمفيش عزل LTR ليه خالص.
+    if AR_DIGIT.search(t):
+        return False
+    if BIDI_SYM.search(t):
+        return True
     letter = bool(LATIN_LETTER.search(t))
     digit = bool(LATIN_DIGIT.search(t))
     ardig = bool(AR_DIGIT.search(t))
@@ -101,8 +120,7 @@ class Scan(HTMLParser):
     def handle_data(self, data):
         if self.heading:
             self.buf.append(data)
-        if not AR.search(data):
-            return
+        line = self.getpos()[0]
         for m in RUN.finditer(data):
             tok = m.group(0)
             if not needs_isolation(tok):
@@ -112,7 +130,7 @@ class Scan(HTMLParser):
                 self.guarded_runs += 1
                 continue
             ctx = re.sub(r"\s+", " ", data.strip())
-            self.hits.append((self.lesson, tok.strip()[:40], ctx[:70]))
+            self.hits.append((line, self.lesson, tok.strip()[:40], ctx[:70]))
 
 
 def scan(path):
@@ -137,8 +155,8 @@ if __name__ == "__main__":
         if st["unguarded"]:
             print(f"\n== {f}: {len(st['unguarded'])} unguarded maths run(s)"
                   f" of {st['runs']} (guarded {st['guarded']})")
-            for lesson, tok, ctx in st["unguarded"][:200]:
-                print(f"  [{lesson}] {tok!r}  <- {ctx!r}")
+            for line, lesson, tok, ctx in st["unguarded"][:200]:
+                print(f"  {f}:{line} [{lesson}] {tok!r}  <- {ctx!r}")
         total += len(st["unguarded"])
     print(f"\nTOTAL unguarded {total} | isolate spans {spans}")
     sys.exit(1 if total else 0)

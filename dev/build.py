@@ -336,7 +336,15 @@ def fix_formula_dir(html):
             if re.search(r"[A-Za-z]", tok) and len(tok.strip()) > 1:
                 return f'<span dir="ltr" style="unicode-bidi:isolate">{tok}</span>'
             return tok
-        body2 = re.sub(r"[A-Za-z0-9₀-₉⁰-⁹\u2080-\u209C()+\-×÷=√.\s]{2,}", iso, body)
+        # العزل بيتشغل على النص بس: الوسوم (<sub>، <sup>، <b>) بتفضل زي ما هي
+        out = []
+        for tok in TOKEN_RE.finditer(body):
+            s = tok.group(0)
+            if s.startswith("<"):
+                out.append(s)
+            else:
+                out.append(re.sub(r"[A-Za-z0-9₀-₉⁰-⁹\u2080-\u209C()+\-×÷=√.\s]{2,}", iso, s))
+        body2 = "".join(out)
         return f'<div class="formula"{attrs} dir="rtl">{body2}</div>'
     return FORMULA_RE.sub(repl, html)
 

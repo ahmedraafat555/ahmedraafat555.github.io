@@ -670,13 +670,13 @@ def with_lessons(content, meta=None):
                 lessons.append(dict(unit=unit_i, unit_title=unit_title, title=t, inner=i2,
                                     anchor=f"sec-{k + 1}" if first else "",
                                     anchor_on="unit" if first else "", num=n_in_unit,
-                                    blocks=_blocks(intro + html)))
+                                    head=False, blocks=_blocks(intro + html)))
                 intro, first = "", False
         else:
             n_in_unit += 1
             lessons.append(dict(unit=unit_i, unit_title=unit_title, title=title, inner=inner,
                                 anchor=f"sec-{k + 1}", anchor_on="h2", num=n_in_unit,
-                                blocks=_blocks(body)))
+                                head=bool(is_unit), blocks=_blocks(body)))
 
     pages = []
     for li, L in enumerate(lessons):
@@ -691,8 +691,16 @@ def with_lessons(content, meta=None):
     for p in pages:
         by_lesson.setdefault(p["lesson"], []).append(p)
     # صفحة افتتاح الوحدة مش درس: مش بتتحسب في عدّاد الوحدة ولا في ترقيم الدروس
+    _body_in_unit = {}
+    for L in lessons:
+        if not L.get("head"):
+            _body_in_unit[L["unit"]] = _body_in_unit.get(L["unit"], 0) + 1
+    _opener_ids = {id(L) for L in lessons
+                   if L.get("head") and _body_in_unit.get(L["unit"], 0) > 0}
+
     def _is_unit_opener(L):
-        return bool(re.match(r"^الوحدة\b", (L["title"] or "").strip()))
+        """صفحة افتتاح وحدة: عنوان وحدة تحته دروس فعلية — مش درس."""
+        return id(L) in _opener_ids
 
     unit_counts, unit_seen = {}, {}
     lesson_num = {}
@@ -727,17 +735,25 @@ def with_lessons(content, meta=None):
         total_l = ar(len(bps) + 1)
         own_num = bool(re.match(r"^الدرس\b", L["title"]))
         c_unit = ar(unit_counts.get(L["unit"], L["num"]))
-        if own_num:
+        opener = _is_unit_opener(L)
+        if opener:
+            badge = ""
+            facts = [f'<span class="cv-fact">افتتاح الوحدة</span>']
+            if L["unit_title"]:
+                facts.append(f'<span class="cv-fact">الوحدة فيها {c_unit} دروس</span>')
+            facts.append(f'<span class="cv-fact">{total_l} صفحات</span>')
+        elif own_num:
             badge = ""
             facts = [f'<span class="cv-fact">{total_l} صفحات</span>']
             if L["unit_title"]:
                 facts.append(f'<span class="cv-fact">الوحدة فيها {c_unit} دروس</span>')
         else:
-            badge = f'<span class="n">{ar(L["num"])}</span>'
+            badge = f'<span class="n">{ar(lesson_num.get(li, L["num"]))}</span>'
             facts = [f'<span class="cv-fact">الدرس {ar(lesson_num.get(li, L["num"]))} من {c_unit}</span>',
                      f'<span class="cv-fact">{total_l} صفحات</span>']
         facts_html = "".join(facts)
-        unit_html = f'<p class="cv-unit">{L["unit_title"]}</p>' if L["unit_title"] else ""
+        unit_html = (f'<p class="cv-unit">{L["unit_title"]}</p>'
+                     if (L["unit_title"] and not opener) else "")
         learn = _one_line(L["blocks"])
         learn_html = (f'<div class="cv-learn"><strong>إيه اللي هتتعلمه في الدرس ده</strong>'
                       f'<p>{learn}</p></div>') if learn else ""
@@ -767,7 +783,8 @@ def with_lessons(content, meta=None):
                     aid = f' id="{p["anchor"]}"' if p["anchor_on"] == "unit" else ""
                     head += f'<p class="unit-tag"{aid}>{p["unit_title"]}</p>\n'
                 hid = f' id="{p["anchor"]}"' if p["anchor_on"] == "h2" else ""
-                head += (f'<h2{hid}><span class="n">{ar(p["num"])}</span>{p["inner"]}</h2>\n')
+                _bn = "" if _is_unit_opener(lessons[li]) else f'<span class="n">{ar(lesson_num.get(li, p["num"]))}</span>'
+                head += (f'<h2{hid}>{_bn}{p["inner"]}</h2>\n')
             put = (p["unit_title"] or "").replace('"', "&quot;")
             html_pages.append(
                 f'<section class="pg" id="pg-{i + 1}" data-i="{i}" '
@@ -783,12 +800,12 @@ def with_lessons(content, meta=None):
             items.append(f'<li class="ln-unit" data-unit="{L["unit"]}">{L["unit_title"]}</li>')
             prev_unit = L["unit"]
         fp = first_page.get(li, 0)
-        lnb = "" if re.match(r"^الدرس\b", L["title"]) else f'<span class="ln-n">{ar(L["num"])}</span>'
+        lnb = "" if (re.match(r"^الدرس\b", L["title"]) or _is_unit_opener(L)) else f'<span class="ln-n">{ar(lesson_num.get(li, L["num"]))}</span>'
         items.append(f'<li data-unit="{L["unit"]}"><a href="#{L["anchor"] or "pg-" + str(fp + 1)}" '
                      f'data-i="{fp}" data-sec="{L["anchor"]}" data-lesson="{li}">'
                      f'{lnb}{L["title"]}</a></li>')
     total = ar(len(pages))
-    n_lessons = ar(len(lessons))
+    n_lessons = ar(len(lesson_num))
     nav = ('<aside class="lesson-nav"><strong>دروس المادة</strong>'
            '<div class="ln-now" id="lnNow"></div>'
            '<details class="ln-menu" id="lnMenu">'

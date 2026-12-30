@@ -88,6 +88,7 @@ GRADES = [
          core=[("arabic", "لغة عربية", "من كتاب الوزارة — تانية ثانوي"),
                ("english", "لغة إنجليزية — أولى", "من كتاب الوزارة — تانية ثانوي"),
                ("math", "رياضيات بحتة", "من كتاب الوزارة — تانية ثانوي"),
+               ("math-general", "رياضيات عامة", "من كتاب الوزارة — تانية ثانوي"),
                ("history", "تاريخ", "من كتاب الوزارة — تانية ثانوي")],
          extra=[("chem", "كيمياء", "من كتاب الوزارة — تانية ثانوي"),
                 ("physics", "فيزياء", "من كتاب الوزارة — تانية ثانوي"),
@@ -165,7 +166,7 @@ GRADES = [
          tracks=[]),
 ]
 
-ICONS = {"arabic": "ع", "english": "EN", "math": "∑", "science": "⚛", "social": "د",
+ICONS = {"arabic": "ع", "english": "EN", "math": "∑", "math-general": "∑", "math-pure": "∑", "applied-math": "∑", "science": "⚛", "social": "د",
          "history": "⌛", "philosophy": "؟", "chem": "⚗", "programming": "</>",
          "physics": "⚡", "accounting": "٪", "business": "▤", "psychology": "ن", "financial": "م", "religion-islamic": "☾", "religion-christian": "✝",
          "lang-choice": "🌐", "lang2": "FR", "lang-fr": "FR", "lang-fr2": "FR", "lang-de": "DE", "lang-es": "ES", "lang-it": "IT", "lang-en2": "EN", "religion": "☾", "math-high": "∑", "physics-high": "⚡",

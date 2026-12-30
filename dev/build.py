@@ -4,6 +4,7 @@
 import json
 import pathlib
 import re
+import sys
 
 SITE = pathlib.Path(__file__).resolve().parent / "site"
 CONTENT = SITE / "_content"
@@ -279,8 +280,8 @@ def page(title, desc, body):
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/logo-icon.png">
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261231i">
-<link rel="stylesheet" href="assets/css/style.css?v=20261231i">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261231j">
+<link rel="stylesheet" href="assets/css/style.css?v=20261231j">
 </head>
 <body>
 {HEADER}
@@ -645,7 +646,7 @@ var unitNow=document.getElementById('lnNow');
 var menu=document.getElementById('lnMenu');
 var menuCur=document.getElementById('lnCur');
 var isMobile=window.matchMedia('(max-width:900px)').matches;
-if(menu&&!isMobile){menu.open=true;}
+if(menu){menu.open=true;}
 var prev=document.getElementById('pgPrev'),next=document.getElementById('pgNext');
 var nowEl=document.getElementById('pgNow'),allEl=document.getElementById('pgAll');
 var prog=document.getElementById('lnProg');
@@ -677,12 +678,14 @@ var idx=0;
 function render(push){
   pgs.forEach(function(p,k){p.classList.toggle('is-on',k===idx);});
   var sp=lessonSpan(idx);
-  if(prev)prev.disabled=(idx===sp[2]);
-  if(next)next.disabled=(idx===sp[3]);
+  if(prev)prev.disabled=(idx===0);
+  if(next)next.disabled=(idx===pgs.length-1);
   var span=lessonSpan(idx);
   if(nowEl)nowEl.textContent=String(span[0]);
   if(allEl)allEl.textContent=String(span[1]);
-  if(prog)prog.textContent='صفحة '+span[0]+' من '+span[1]+' في الدرس';
+  if(prog)prog.textContent=(span[1]===1
+    ? 'صفحة '+ar(idx+1)+' من '+ar(pgs.length)+' في المادة'
+    : 'صفحة '+span[0]+' من '+span[1]+' في الدرس');
   var cur=pgs[idx];
   var u=cur.getAttribute('data-unit'),ut=cur.getAttribute('data-utitle')||'';
   var L=cur.getAttribute('data-lesson');
@@ -1358,7 +1361,22 @@ def build_books():
         body))
 
 
+# صفحات مش مربوطة بقائمة صف (ورقة أساسيات مثلًا) — بتتبني، ومش بتظهر ككارت
+UNLISTED = [
+    ("g2s", ("lang2", "فرنساوي — نطق وأساسيات", "ورقة من الموقع — مش من كتاب الوزارة",
+             "فرنساوي — نطق وأساسيات | ملخصاتي")),
+    ("g2sb", ("lang-choice", "لغة أجنبية تانية", "اختيار تخصصي — ٦ حصص",
+              "لغة أجنبية تانية — تانية ثانوي بكالوريا | ملخصاتي")),
+]
+
+
 def main():
+    only = None
+    argv = sys.argv[1:]
+    if "--only" in argv:
+        k = argv.index("--only")
+        if k + 1 < len(argv):
+            only = argv[k + 1].strip()
     css = SITE / "assets" / "css" / "style.css"
     txt = css.read_text(encoding="utf-8")
     marker = "/* ===== بوابة الاشتراك ====="
@@ -1383,6 +1401,20 @@ def main():
         "g2s-financial": ("financial", "ثقافة مالية", "شرح عام للمادة — مفيش كتاب وزارة منشور"),
     }
     g_by_id = {g["id"]: g for g in GRADES}
+    if only:
+        for g in GRADES:
+            for s_, track in all_subjects(g):
+                i = (g.get("link_to") or {}).get(s_[0]) or sid(g, s_)
+                if i == only:
+                    build_subject(g, s_, track)
+                    print("built:", i)
+                    return
+        for gid, s_ in UNLISTED:
+            if gid == only:
+                build_subject(g_by_id[gid], s_, None)
+                print("built:", gid)
+                return
+        raise SystemExit("no subject with id: " + only)
     for g in GRADES:
         for s, track in all_subjects(g):
             tgt = (g.get("link_to") or {}).get(s[0])
@@ -1395,13 +1427,6 @@ def main():
         for t in g["tracks"]:
             build_track(g, t)
         build_grade(g)
-    # صفحات مش مربوطة بقائمة صف (ورقة أساسيات مثلًا) — بتتبني، ومش بتظهر ككارت
-    UNLISTED = [
-        ("g2s", ("lang2", "فرنساوي — نطق وأساسيات", "ورقة من الموقع — مش من كتاب الوزارة",
-                 "فرنساوي — نطق وأساسيات | ملخصاتي")),
-        ("g2sb", ("lang-choice", "لغة أجنبية تانية", "اختيار تخصصي — ٦ حصص",
-                  "لغة أجنبية تانية — تانية ثانوي بكالوريا | ملخصاتي")),
-    ]
     for gid, s in UNLISTED:
         build_subject(g_by_id[gid], s, None)
     build_home()

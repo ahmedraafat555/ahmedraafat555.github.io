@@ -323,8 +323,27 @@ def fix_formula_dir(html):
     return FORMULA_RE.sub(repl, html)
 
 
+
+# قوس مقفول متبوع برقم سفلي/علوي جوه سطر عربي بيتقلب في bidi (يبقى ٢(CH₂))
+BRACKET_NUM = re.compile(r"\([A-Za-z0-9\u2080-\u209C\u00B9\u00B2\u00B3]{1,12}\)[\u2080-\u209C\u00B9\u00B2\u00B3]{1,3}")
+
+def fix_bidi_tokens(html):
+    """يعزل كل توكن لاتيني قوسه متبوع برقم سفلي عشان ما يتقلبش جوه نص عربي."""
+    def iso(m):
+        tok = m.group(0)
+        if "unicode-bidi" in tok:
+            return tok
+        return f'<span dir="ltr" style="unicode-bidi:isolate">{tok}</span>'
+    out = []
+    for chunk in re.split(r'(<div class="formula"[^>]*>.*?</div>)', html, flags=re.S):
+        if chunk.startswith('<div class="formula"'):
+            out.append(chunk)
+        else:
+            out.append(BRACKET_NUM.sub(iso, chunk))
+    return "".join(out)
+
 def write(name, text):
-    (SITE / name).write_text(fix_formula_dir(text), encoding="utf-8")
+    (SITE / name).write_text(fix_bidi_tokens(fix_formula_dir(text)), encoding="utf-8")
 
 
 def sid(g, s):
